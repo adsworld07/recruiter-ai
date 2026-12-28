@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <svg class="brand-mark" viewBox="0 0 104 104" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="popup-twin-light" x1="0" y1="0" x2="1" y2="1">
+              <stop class="mark-stop-1" offset="0" />
+              <stop class="mark-stop-2" offset="0.55" />
+              <stop class="mark-stop-3" offset="1" />
+            </linearGradient>
+          </defs>
+          <rect class="mark-twin" x="6" y="6" width="92" height="92" rx="25" />
+          <rect class="mark-ink" x="14" y="14" width="76" height="76" rx="18" />
+          <path class="mark-y" d="M32 46 L47 61 L73 33 M34 77 L70 77" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <h1 class="brand-title">Recruiter <span class="wordmark-product">AI</span></h1>
+            <span id="env-badge" class="env-badge local">Local</span>
+          </div>
+          <span class="brand-subtitle">Add people to your roles</span>
+        </div>
+      </div>
+      <div id="header-actions" class="header-actions hidden">
+        <span id="connection-status" class="status-pill connected">Connected</span>
+        <button id="btn-logout" class="btn-text" type="button" title="Sign out">Sign out</button>
+      </div>
+    </header>
+
+    <!-- Error/Notice Bar -->
+    <div id="global-alert" class="alert hidden">
+      <span id="alert-message"></span>
+      <button id="btn-dismiss-alert" class="alert-close" type="button" aria-label="Dismiss">×</button>
+    </div>
+
+    <!-- Screen 1: Auth Screen -->
+    <main id="auth-screen" class="screen">
+      <div class="auth-card">
+        <h2 class="card-title">Sign in to Recruiter AI</h2>
+        <p class="card-desc">Use your Recruiter AI account to add people to your roles.</p>
+
+        <form id="form-login" class="form">
+          <div class="form-group" id="api-url-group">
+            <label for="input-api-url">Server address</label>
+            <input type="url" id="input-api-url" value="http://localhost:8000" required>
+            <p id="api-url-help" class="form-help">For local development.</p>
+          </div>
+          <div class="form-group">
+            <label for="input-email">Work email</label>
+            <input type="email" id="input-email" placeholder="you@company.example" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="input-password">Password</label>
+            <input type="password" id="input-password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" id="btn-login" class="btn btn-primary btn-block">Sign in</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Screen 2: Sourcing & Import Screen -->
+    <main id="main-screen" class="screen hidden">
+      <!-- Target Configuration -->
+      <section class="section config-section">
+        <div class="form-group">
+          <div class="label-row">
+            <label for="select-goal">Role</label>
+            <button id="btn-refresh-goals" class="btn-text" type="button">Refresh</button>
+          </div>
+          <select id="select-goal" class="select" required>
+            <option value="">Choose a role…</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="select-run">Sourcing run</label>
+            <button id="btn-new-run" class="btn-text" type="button">New run</button>
+          </div>
+          <select id="select-run" class="select" required>
+            <option value="">Choose a run…</option>
+          </select>
+        </div>
+
+        <!-- Inactive run alert banner -->
+        <div id="run-warning" class="alert alert-warning hidden">
+          <span id="run-warning-text">This sourcing run is closed. Choose an open run or start a new one.</span>
+        </div>
+      </section>
+
+      <!-- Candidate Import Form -->
+      <form id="form-import" class="form import-form">
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="select-platform">Found on</label>
+            <select id="select-platform" class="select" required>
+              <option value="custom">Other</option>
+              <option value="github">GitHub</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="naukri">Naukri</option>
+            </select>
+          </div>
+          <div class="form-group flex-2">
+            <label for="input-cand-name">Name</label>
+            <input type="text" id="input-cand-name" placeholder="Full name">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="input-cand-email">Email</label>
+            <input type="email" id="input-cand-email" placeholder="name@example.com">
+          </div>
+          <div class="form-group flex-1">
+            <label for="input-cand-phone">Phone</label>
+            <input type="tel" id="input-cand-phone" placeholder="+44 20 7946 0958">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="input-cand-title">Current title</label>
+            <input type="text" id="input-cand-title" placeholder="Backend engineer">
+          </div>
+          <div class="form-group flex-1">
+            <label for="input-cand-company">Company</label>
+            <input type="text" id="input-cand-company" placeholder="Current company">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-profile-url">Profile link</label>
+          <input type="url" id="input-profile-url" placeholder="https://example.com/their-profile">
+        </div>
+
+        <div class="form-group">
+          <label for="input-skills">Skills <span class="form-help-inline">comma separated</span></label>
+          <input type="text" id="input-skills" placeholder="Python, Spark, Airflow">
+        </div>
+
+        <div class="form-group">
+          <label for="input-cand-about">About <span class="form-help-inline">optional</span></label>
+          <textarea id="input-cand-about" rows="3" placeholder="What they've told you about their work"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="input-recruiter-notes">Your notes <span class="form-help-inline">only your team sees these</span></label>
+          <textarea id="input-recruiter-notes" rows="2" placeholder="Anything worth remembering about this person…"></textarea>
+        </div>
+
+        <!-- Resume File Upload -->
+        <div class="form-group">
+          <label for="input-resume">Resume <span class="form-help-inline">optional</span></label>
+          <div class="file-dropzone" id="dropzone">
+            <input type="file" id="input-resume" accept=".pdf,.docx">
+            <div id="file-label" class="file-label">Choose a PDF or Word file, up to 10 MB</div>
+          </div>
+        </div>
+
+        <!-- Import Button -->
+        <button type="submit" id="btn-import" class="btn btn-primary btn-block">
+          Add to Recruiter AI
+        </button>
+        <p class="form-footnote">Nobody is contacted.</p>
+      </form>
+
+      <!-- Import Progress & Success View -->
+      <div id="import-result-card" class="result-card hidden">
+        <div class="result-header">
+          <span id="result-icon" class="result-icon">✓</span>
+          <div class="result-meta">
+            <h4 id="result-status-title">Added</h4>
+            <p id="result-line" class="result-line twin-line"><span class="twin-glyph" aria-hidden="true"><svg viewBox="0 0 104 104" width="14" height="14" fill="none" focusable="false"><rect class="mark-twin" x="6" y="6" width="92" height="92" rx="25" /><rect class="mark-ink" x="14" y="14" width="76" height="76" rx="18" /><path class="mark-y" d="M32 46 L47 61 L73 33 M34 77 L70 77" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span id="result-message">I'm reading their profile.</span></p>
+          </div>
+        </div>
+        <div class="result-actions">
+          <a id="link-search-room" href="#" target="_blank" class="btn btn-secondary btn-sm">
+            Open the role ↗
+          </a>
+          <button id="btn-reset-import" class="btn btn-text btn-sm" type="button">
+            Add another
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>

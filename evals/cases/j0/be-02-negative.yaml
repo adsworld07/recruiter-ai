@@ -1,0 +1,40 @@
+id: be-02-negative
+category: negative
+labels_status: draft example, not reviewed by people
+notes: A different line of work, in detail.
+role:
+  title: Senior Backend Engineer
+  function_label: Software Engineering
+  function_confidence: known
+  requirements:
+  - key: R1
+    name: Python backend development
+    description: Several years building production backend services in Python.
+    importance: must_have
+    type: skill
+  - key: R2
+    name: PostgreSQL
+    description: Designs schemas and writes performant queries in PostgreSQL.
+    importance: must_have
+    type: skill
+  - key: R3
+    name: Kubernetes
+    description: Has deployed services on Kubernetes.
+    importance: nice_to_have
+    type: skill
+resume: |
+  Tobias Synthetic
+  Pastry Chef, Placeholder Hotel (2015 - present)
+  Runs a team of four and plans the dessert menu.
+  Trained new cooks and ordered supplies.
+  Skills: baking, menu planning, food safety
+gold:
+  outcome: not_relevant
+  never_ineligible: false
+  requirement_states:
+    R1: &id001
+    - unknown
+    - absent
+    - not_assessable
+    R2: *id001
+    R3: *id001

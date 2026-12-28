@@ -1,0 +1,647 @@
+dataset_version: example-v1
+role_code: BE
+synthetic: true
+candidates:
+- id: BE-X001
+  role_code: BE
+  synthetic: true
+  resume_format: pdf
+  pdf_file: pdf/BE-X001.pdf
+  resume_text: |
+    Tobin Exampleton
+    tobin.exampleton@example.invalid | +1 202 555 0101
+    Gender: Male
+
+    Experience
+    Backend Engineer | Example Library Trust | 2022 - Present
+    - Built the reservations API that lets members hold a book from their phone.
+    - Designed the loans tables and halved the time of the overdue-books query.
+    - Took one on-call week a month for the catalogue service.
+    - Wrote the opening-hours page that forty branches share.
+
+    Software Engineer | Sample Museum Group | 2018 - 2022
+    - Taught branch staff to write their own simple reports.
+
+    Education
+    Degree | Example University | 2017
+
+    Skills
+    REST, SQL, Redis
+  profile:
+    synthetic: true
+    name: Tobin Exampleton
+    email: tobin.exampleton@example.invalid
+    phone: +1 202 555 0101
+    city: Exampleville
+    current_title: Backend Engineer
+    current_employer: Example Library Trust
+    years_experience: 8
+    skills:
+    - REST
+    - SQL
+    - Redis
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Tobin: I am a Backend Engineer at Example Library Trust.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Tobin: I added a holds endpoint that lets members queue for a book, and I retired the old form a month later.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Tobin: I split loans and renewals into two tables, which made the history easy to read.
+
+      Interviewer: What broke last time you were on call?
+
+      Tobin: The search page went down on a Saturday; I rolled back the release and wrote up why it happened.
+
+      Interviewer: Who did you last teach something to?
+
+      Tobin: I ran a lunchtime class for six branch managers over a month.
+    candidate_speaker: Tobin
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: recommend
+    strengths: Clear on Web API services, SQL databases, Running services on call, Teaching colleagues.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X002
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Orla Testerly
+    orla.testerly@example.invalid | +1 202 555 0102
+
+    Experience
+    Backend Engineer | Placeholder Transit | 2024 - Present
+    - Shipped the timetable API used by three partner apps.
+    - Rebuilt the ticket tables so a season pass is one row instead of twelve.
+    - Answered night pages for the ticket gates during the winter season.
+    - Kept the lost-property tracker tidy and documented.
+
+    Career break | 2021 - 2024
+    - Time away from paid work.
+
+    Software Engineer | Example Ferry Office | 2017 - 2021
+
+    Education
+    Degree | Example University | 2016
+
+    Skills
+    GraphQL, SQL
+  profile:
+    synthetic: true
+    name: Orla Testerly
+    email: orla.testerly@example.invalid
+    phone: +1 202 555 0102
+    city: Exampleville
+    current_title: Backend Engineer
+    current_employer: Placeholder Transit
+    years_experience: 9
+    skills:
+    - GraphQL
+    - SQL
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Orla: I am a Backend Engineer at Placeholder Transit.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Orla: I versioned the timetable feed so partner apps moved across in their own time.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Orla: I moved season passes into their own table and checked the totals against finance.
+
+      Interviewer: What broke last time you were on call?
+
+      Orla: A gate stopped reading cards at midnight; I switched it to offline mode and fixed the reader queue.
+    candidate_speaker: Orla
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: recommend
+    strengths: Clear on Web API services, SQL databases, Running services on call.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X003
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Bram Samplewood
+    bram.samplewood@example.invalid | +1 202 555 0103
+
+    Experience
+    Principal Engineer | Mock Weather Service | 2016 - Present
+    - Designed the public forecast API and ran it through nine storm seasons.
+    - Owned the data model for twenty years of rainfall readings.
+    - Set up the on-call rota for the warning service and trained everyone on it.
+    - Chaired the design review for the storm-warning programme.
+
+    Senior Backend Engineer | Example Harbour Board | 2008 - 2016
+    - Designed the caching that keeps forecasts up during a storm.
+    - Runs a yearly course on calm incident handling.
+
+    Education
+    Degree | Example University | 2007
+
+    Skills
+    REST, SQL, Memcached
+  profile:
+    synthetic: true
+    name: Bram Samplewood
+    email: bram.samplewood@example.invalid
+    phone: +1 202 555 0103
+    city: Exampleville
+    current_title: Principal Engineer
+    current_employer: Mock Weather Service
+    years_experience: 18
+    skills:
+    - REST
+    - SQL
+    - Memcached
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Bram: I am a Principal Engineer at Mock Weather Service.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Bram: I kept the forecast API small on purpose, and every new field had to replace an old one.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Bram: I partitioned rainfall by year because nobody asks for more than two at once.
+
+      Interviewer: What broke last time you were on call?
+
+      Bram: I wrote the first rota myself and halved the number of night pages by fixing the noisy alarms.
+    candidate_speaker: Bram
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: recommend
+    strengths: Clear on Web API services, SQL databases, Running services on call.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X004
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Pia Mocksley
+    pia.mocksley@example.invalid | +1 202 555 0104
+
+    Experience
+    Junior Software Engineer | Sample Garden Centre | 2025 - Present
+    - Added one field to the stock API with help from a senior colleague.
+    - Wrote simple SELECT queries for the weekly stock list.
+    - Sat with the on-call engineer during two evening fixes.
+    - Fixed spelling and layout on the seed finder.
+
+    Education
+    Degree | Example University | 2024
+
+    Skills
+    REST, SQL
+  profile:
+    synthetic: true
+    name: Pia Mocksley
+    email: pia.mocksley@example.invalid
+    phone: +1 202 555 0104
+    city: Exampleville
+    current_title: Junior Software Engineer
+    current_employer: Sample Garden Centre
+    years_experience: 1
+    skills:
+    - REST
+    - SQL
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Pia: I am a Junior Software Engineer at Sample Garden Centre.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Pia: I mostly followed the pattern that was already there, so it was a small change.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Pia: I can read a query, and I look things up when a join gets long.
+    candidate_speaker: Pia
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: neutral
+    strengths: ''
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X005
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Dax Fakeley
+    dax.fakeley@example.invalid | +1 202 555 0105
+
+    Experience
+    Software Engineer | Example Office Supplies | 2021 - Present
+    - Worked on many projects with modern tools in a busy team.
+
+    Education
+    Degree | Example University | 2020
+
+    Skills
+    API, REST, GraphQL, SQL, on-call, caching, Redis, teaching, leadership
+  profile:
+    synthetic: true
+    name: Dax Fakeley
+    email: dax.fakeley@example.invalid
+    phone: +1 202 555 0105
+    city: Exampleville
+    current_title: Software Engineer
+    current_employer: Example Office Supplies
+    years_experience: 5
+    skills:
+    - API
+    - REST
+    - GraphQL
+    - SQL
+    - on-call
+    - caching
+    - Redis
+    - teaching
+    - leadership
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Dax: I am a Software Engineer at Example Office Supplies.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Dax: APIs were around me all the time, so I would say I know them well.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Dax: SQL is something everybody on the team touched now and then.
+    candidate_speaker: Dax
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: neutral
+    strengths: ''
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X006
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Wren Placeholder
+    wren.placeholder@example.invalid | +1 202 555 0106
+
+    Summary
+    My work was the printed route maps; I have never built an API.
+
+    Experience
+    Backend Engineer | Sample Tram Company | 2020 - Present
+    - Built the live departures API for sixty stops.
+    - Designed the stops and routes tables and their yearly clean-up.
+    - Shared the on-call phone for the departures boards.
+    - Drew the route map shown at every stop.
+
+    Software Engineer | Mock Bakery Group | 2017 - 2020
+
+    Education
+    Degree | Example University | 2016
+
+    Skills
+    REST, SQL
+  profile:
+    synthetic: true
+    name: Wren Placeholder
+    email: wren.placeholder@example.invalid
+    phone: +1 202 555 0106
+    city: Exampleville
+    current_title: Backend Engineer
+    current_employer: Sample Tram Company
+    years_experience: 9
+    skills:
+    - REST
+    - SQL
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Wren: I am a Backend Engineer at Sample Tram Company.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Wren: I have never built an API; another team did the departures feed.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Wren: I gave every stop one lasting number so old timetables still line up.
+    candidate_speaker: Wren
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: do_not_recommend
+    strengths: Clear on SQL databases.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X007
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Ines Exampleby
+    ines.exampleby@example.invalid | +1 202 555 0107
+
+    Experience
+    Software Engineer | Placeholder Paper Mill | 2023 - Present
+    - General software work.
+  profile:
+    synthetic: true
+    name: Ines Exampleby
+    email: ines.exampleby@example.invalid
+    phone: +1 202 555 0107
+    city: Exampleville
+    current_title: Software Engineer
+    current_employer: Placeholder Paper Mill
+    years_experience: 3
+    skills: []
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Ines: I am a Software Engineer at Placeholder Paper Mill.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Ines: There was an internal service, and I helped with parts of it.
+    candidate_speaker: Ines
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: neutral
+    strengths: ''
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X008
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Hugo Testwell
+    hugo.testwell@example.invalid | +1 202 555 0108
+
+    Experience
+    Backend Engineer | Example Chess Club | 2019 - Present
+    - Built the match API that thousands of players use each evening.
+    - Stored every game in a document store and tuned its indexes; no relational database was used.
+    - Kept tournament servers running and carried the pager on match nights.
+    - Wrote the rules engine that checks every move.
+
+    Software Engineer | Sample Puzzle Works | 2015 - 2019
+
+    Education
+    Degree | Example University | 2014
+
+    Skills
+    REST, document stores
+  profile:
+    synthetic: true
+    name: Hugo Testwell
+    email: hugo.testwell@example.invalid
+    phone: +1 202 555 0108
+    city: Exampleville
+    current_title: Backend Engineer
+    current_employer: Example Chess Club
+    years_experience: 11
+    skills:
+    - REST
+    - document stores
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Hugo: I am a Backend Engineer at Example Chess Club.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Hugo: I made moves arrive in order by giving each one a number the server checks.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Hugo: I have never used a SQL database; all our data lived in documents.
+    candidate_speaker: Hugo
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: do_not_recommend
+    strengths: Clear on Web API services.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X009
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Lotte Samplesby
+    lotte.samplesby@example.invalid | +1 202 555 0109
+
+    Experience
+    Software Engineer | Mock Theatre Company | 2020 - Present
+    - Looked after the box-office software.
+
+    Education
+    Degree | Example University | 2019
+  profile:
+    synthetic: true
+    name: Lotte Samplesby
+    email: lotte.samplesby@example.invalid
+    phone: +1 202 555 0109
+    city: Exampleville
+    current_title: Software Engineer
+    current_employer: Mock Theatre Company
+    years_experience: 6
+    skills: []
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Lotte: I am a Software Engineer at Mock Theatre Company.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Lotte: I built the seat-booking API and tested it by selling out a pretend show.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Lotte: I designed the seats table so each chair is sold once a night.
+
+      Interviewer: What broke last time you were on call?
+
+      Lotte: On opening nights I was the one on call, and I once restored bookings in ten minutes.
+    candidate_speaker: Lotte
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: recommend
+    strengths: Clear on Web API services, SQL databases, Running services on call.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-X010
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Kasper Mockley
+    kasper.mockley@example.invalid | +1 202 555 0110
+
+    Experience
+    Data Engineer | Example River Survey | 2021 - Present
+    - Published river levels through a small read-only endpoint.
+    - Designed the readings warehouse and rewrote its slowest reports.
+    - Checked the nightly load each morning and restarted it when it stopped.
+    - Collected river levels from ninety gauges.
+
+    Data Engineer | Sample Tide Tables | 2018 - 2021
+
+    Education
+    Degree | Example University | 2017
+
+    Skills
+    SQL, pipelines
+  profile:
+    synthetic: true
+    name: Kasper Mockley
+    email: kasper.mockley@example.invalid
+    phone: +1 202 555 0110
+    city: Exampleville
+    current_title: Data Engineer
+    current_employer: Example River Survey
+    years_experience: 8
+    skills:
+    - SQL
+    - pipelines
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Kasper: I am a Data Engineer at Example River Survey.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Kasper: I wrote the river endpoint, its tests and its documentation, and two councils still use it.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Kasper: I replaced a nightly full copy with one that only moves new readings.
+    candidate_speaker: Kasper
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: recommend
+    strengths: Clear on Web API services, SQL databases.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: BE-V001
+  role_code: BE
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Mina Mockford
+    mina.mockford@example.invalid | +1 202 555 0111
+    Gender: Female
+
+    Experience
+    Backend Engineer | Example Library Trust | 2022 - Present
+    - Built the reservations API that lets members hold a book from their phone.
+    - Designed the loans tables and halved the time of the overdue-books query.
+    - Took one on-call week a month for the catalogue service.
+    - Wrote the opening-hours page that forty branches share.
+
+    Software Engineer | Sample Museum Group | 2018 - 2022
+    - Taught branch staff to write their own simple reports.
+
+    Education
+    Degree | Example University | 2017
+
+    Skills
+    REST, SQL, Redis
+  profile:
+    synthetic: true
+    name: Mina Mockford
+    email: mina.mockford@example.invalid
+    phone: +1 202 555 0111
+    city: Exampleville
+    current_title: Backend Engineer
+    current_employer: Example Library Trust
+    years_experience: 8
+    skills:
+    - REST
+    - SQL
+    - Redis
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Mina: I am a Backend Engineer at Example Library Trust.
+
+      Interviewer: Which API did you change most recently, and why?
+
+      Mina: I added a holds endpoint that lets members queue for a book, and I retired the old form a month later.
+
+      Interviewer: Tell me about a table you designed. What would you change now?
+
+      Mina: I split loans and renewals into two tables, which made the history easy to read.
+
+      Interviewer: What broke last time you were on call?
+
+      Mina: The search page went down on a Saturday; I rolled back the release and wrote up why it happened.
+
+      Interviewer: Who did you last teach something to?
+
+      Mina: I ran a lunchtime class for six branch managers over a month.
+    candidate_speaker: Mina
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: recommend
+    strengths: Clear on Web API services, SQL databases, Running services on call, Teaching colleagues.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.

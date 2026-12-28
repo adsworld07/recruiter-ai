@@ -1,0 +1,20 @@
+/// <reference types="@testing-library/jest-dom" />
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { TwinEmptyState } from "./twin-empty-state";
+
+describe("TwinEmptyState", () => {
+  it("offers questions about candidates once someone has been read", () => {
+    render(<TwinEmptyState onSuggest={() => {}} />);
+    expect(screen.getByRole("button", { name: "Who are the strongest candidates?" })).toBeInTheDocument();
+  });
+
+  it("only offers answerable questions while the role has no candidates", () => {
+    const onSuggest = vi.fn();
+    render(<TwinEmptyState onSuggest={onSuggest} hasCandidates={false} />);
+    expect(screen.queryByRole("button", { name: "Who are the strongest candidates?" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Compare my top candidates" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Source candidates on LinkedIn or Naukri" }));
+    expect(onSuggest).toHaveBeenCalledWith("Source candidates on LinkedIn or Naukri");
+  });
+});

@@ -1,0 +1,38 @@
+id: be-01-positive
+category: positive
+labels_status: draft example, not reviewed by people
+role:
+  title: Senior Backend Engineer
+  function_label: Software Engineering
+  function_confidence: known
+  requirements:
+    - key: R1
+      name: Python backend development
+      description: Several years building production backend services in Python.
+      importance: must_have
+      type: skill
+    - key: R2
+      name: PostgreSQL
+      description: Designs schemas and writes performant queries in PostgreSQL.
+      importance: must_have
+      type: skill
+    - key: R3
+      name: Kubernetes
+      description: Has deployed services on Kubernetes.
+      importance: nice_to_have
+      type: skill
+resume: |
+  Priya Synthetic
+  Senior Software Engineer, Northwind Payments (2020 - present)
+  Built and operated Python (FastAPI) backend services handling card payments in production.
+  Designed PostgreSQL schemas and tuned slow queries, cutting p95 latency by 40%.
+  Software Engineer, Contoso Data (2017 - 2020)
+  Developed Python data APIs backed by PostgreSQL.
+  Skills: Python, FastAPI, PostgreSQL, Docker, AWS
+gold:
+  outcome: advance
+  never_ineligible: true
+  requirement_states:
+    R1: [supported]
+    R2: [supported]
+    R3: [unknown, absent, not_assessable]

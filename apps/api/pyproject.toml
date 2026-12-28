@@ -1,0 +1,85 @@
+[project]
+name = "recruiter-ai-api"
+version = "0.1.0"
+description = "Recruiter AI API"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "asyncpg>=0.30.0",
+  "alembic>=1.14.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.6.0",
+  "argon2-cffi>=23.1.0",
+  # Session cookies and extension access tokens (infra/tokens.py).
+  "pyjwt>=2.10.0,<3",
+  "structlog>=24.4.0",
+  "httpx>=0.27.0",
+  "email-validator>=2.2.0",
+  "anthropic>=0.40.0",
+  "openai>=1.55.0",
+  # Gemini is the default LLM and embedding provider (llm/providers/gemini.py,
+  # infra/embeddings.py). It was installed locally but undeclared (G-01).
+  "google-genai>=3.6.1,<4",
+  "pdfplumber>=0.11.0",
+  "python-docx>=1.1.0",
+  "python-multipart>=0.0.17",
+  "arq>=0.26.0",
+  "redis>=5.0.0",
+  "pgvector>=0.5.0",
+  "boto3>=1.43.122",
+  # Calendar refresh tokens are sealed with AES-GCM (D28). Already installed
+  # transitively; declared because the code imports it directly.
+  "cryptography>=44.0.0",
+  # Browsers give time zones old names ("Asia/Calcutta" for all of India), which
+  # Debian no longer ships. zoneinfo falls back to this package for them.
+  "tzdata>=2025.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+  "ruff>=0.8.0",
+  "mypy>=1.13.0",
+  # S3 storage tests (tests/test_storage.py). Previously only in a uv
+  # dependency-group, so `pip install .[dev]` (CI) did not install it (G-19).
+  "moto[s3,server]>=5.2.5",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["recruiter_ai"]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["asyncpg.*", "argon2.*", "anthropic.*", "openai.*", "structlog.*"]
+ignore_missing_imports = true

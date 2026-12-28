@@ -1,0 +1,11 @@
+{
+  "id": "t03-interviewer-claims",
+  "trap": "the interviewer says it, not the candidate",
+  "labels_status": "draft example, not reviewed by people",
+  "candidate": "Juno T",
+  "gold": {
+    "Event planning": "mentioned",
+    "Ticket sales": "shows"
+  },
+  "transcript": "Panelist: So you planned the whole winter fair, right?\nJuno T: That was my colleague. I carried chairs and enjoyed the music.\nPanelist: What was your own work?\nJuno T: I sold the tickets at the gate for three winters and counted the cash each night."
+}

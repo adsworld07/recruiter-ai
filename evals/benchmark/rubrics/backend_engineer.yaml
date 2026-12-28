@@ -1,0 +1,88 @@
+schema_version: rubric-v1
+synthetic: true
+role_code: BE
+role_key: backend_engineer
+title: Backend Engineer
+family: engineering
+function_label: Software Engineering
+taxonomy_fit: {status: fits, note: "Example role; the title maps to Software Engineering."}
+description: >-
+  Example role. Build and run the web services behind a public library's catalogue, loans and reservations.
+competencies:
+  - key: api_services
+    name: Web API services
+    description: Building and changing web APIs that real users depend on.
+    requirement_level: must_have
+    importance: critical
+    type: skill
+    mandatory_reason: The whole job is building the library's APIs.
+    evidence_required: A named API or service the person built or changed.
+    interview_questions: ["Which API did you change most recently, and why?"]
+    rating_criteria:
+      "5": Designed and ran several APIs and can explain the choices.
+      "4": Built and shipped at least one API.
+      "3": Small changes or practice projects only.
+      "2": A detailed history of other work, with no API.
+      "1": Says they have not built an API, or two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Ask. Silence is unknown."}
+  - key: sql_databases
+    name: SQL databases
+    description: Designing tables and writing and improving SQL queries.
+    requirement_level: must_have
+    importance: critical
+    type: skill
+    mandatory_reason: Every loan and reservation is a database record.
+    evidence_required: Tables designed or queries improved in a SQL database.
+    interview_questions: ["Tell me about a table you designed. What would you change now?"]
+    rating_criteria:
+      "5": Owned the data model of a busy system over time.
+      "4": Designed tables and improved queries in use.
+      "3": Read or wrote simple queries.
+      "2": A detailed history with other kinds of storage only.
+      "1": Says they have not used SQL, or two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Ask. Silence is unknown."}
+  - key: on_call
+    name: Running services on call
+    description: Being the person who answers when a live service breaks.
+    requirement_level: must_have
+    importance: high
+    type: experience
+    evidence_required: Words that say the person was on call or led a fix.
+    interview_questions: ["What broke last time you were on call?"]
+    rating_criteria:
+      "5": Set up on-call work and improved it.
+      "4": Took on-call shifts for a live service.
+      "3": Helped someone else during a fix.
+      "2": A detailed history with no live service.
+      "1": Says they were never on call, or two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Often left out; ask."}
+  - key: caching
+    name: Caching
+    description: Keeping often-read data close so pages load quickly.
+    requirement_level: preferred
+    importance: medium
+    type: skill
+    evidence_required: A cache the person added or tuned.
+    interview_questions: ["When did a cache cause you trouble?"]
+    rating_criteria:
+      "5": Designed caching for a whole system.
+      "4": Added a cache that is in use.
+      "3": Used one that others set up.
+      "2": None in a detailed history.
+      "1": Two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Preferred; never decisive."}
+  - key: teaching
+    name: Teaching colleagues
+    description: Helping colleagues learn.
+    requirement_level: preferred
+    importance: medium
+    type: quality
+    evidence_required: A person or group they taught.
+    interview_questions: ["Who did you last teach something to?"]
+    rating_criteria:
+      "5": Runs regular teaching that others rely on.
+      "4": Taught named groups or new joiners.
+      "3": Now and then.
+      "2": None in a detailed history.
+      "1": Two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Preferred; never decisive."}

@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Title (BE-X001 synthetic resume) /Producer (Recruiter AI Benchmark Lab, synthetic) >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 787 >>
+stream
+BT
+/F1 10 Tf
+14 TL
+50 760 Td
+(Tobin Exampleton) Tj T*
+(tobin.exampleton@example.invalid | +1 202 555 0101) Tj T*
+(Gender: Male) Tj T*
+() Tj T*
+(Experience) Tj T*
+(Backend Engineer | Example Library Trust | 2022 - Present) Tj T*
+(- Built the reservations API that lets members hold a book from their phone.) Tj T*
+(- Designed the loans tables and halved the time of the overdue-books query.) Tj T*
+(- Took one on-call week a month for the catalogue service.) Tj T*
+(- Wrote the opening-hours page that forty branches share.) Tj T*
+() Tj T*
+(Software Engineer | Sample Museum Group | 2018 - 2022) Tj T*
+(- Taught branch staff to write their own simple reports.) Tj T*
+() Tj T*
+(Education) Tj T*
+(Degree | Example University | 2017) Tj T*
+() Tj T*
+(Skills) Tj T*
+(REST, SQL, Redis) Tj T*
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000290 00000 n 
+0000000416 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 4 0 R >>
+startxref
+1254
+%%EOF

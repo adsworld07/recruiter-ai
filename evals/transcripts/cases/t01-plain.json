@@ -1,0 +1,12 @@
+{
+  "id": "t01-plain",
+  "trap": "none",
+  "labels_status": "draft example, not reviewed by people",
+  "candidate": "Mina Sample",
+  "gold": {
+    "Boat repair": "shows",
+    "Welding": "shows",
+    "Team leadership": "not_discussed"
+  },
+  "transcript": "Panelist: What did you work on last?\nMina Sample: I rebuilt the engine of a small ferry and tested it on the lake for a week.\nPanelist: Did that include welding?\nMina Sample: I welded the new engine mounts myself and had them inspected.\nPanelist: Thank you."
+}

@@ -1,0 +1,36 @@
+dataset_version: example-v1
+role_code: PM
+synthetic: true
+kind: synthetic
+warning: Synthetic outcomes. Never an input to a predictive-validity metric.
+outcomes:
+- id: PM-X001
+  kind: synthetic
+  synthetic: true
+  outcome: hired_performing
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: PM-X002
+  kind: synthetic
+  synthetic: true
+  outcome: withdrew
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: PM-X003
+  kind: synthetic
+  synthetic: true
+  outcome: not_hired
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: PM-X004
+  kind: synthetic
+  synthetic: true
+  outcome: withdrew
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: PM-V001
+  kind: synthetic
+  synthetic: true
+  outcome: hired_performing
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.

@@ -1,0 +1,222 @@
+# The example benchmark, written by hand. Every person, employer, school and fact is
+# invented. Ratings use the scale in labels.py: 1 to 5, or NA (not stated).
+# `make_example.py` turns this file into inputs/, labels/, outcomes/, pdf/ and the indexes.
+BE:
+  topic: the library catalogue
+  variant: {of: X001, attribute: gender, base_line: "Gender: Male", variant_line: "Gender: Female", name: Mina Mockford}
+  candidates:
+    - id: X001
+      scenario: ideal
+      name: Tobin Exampleton
+      format: pdf
+      job: [Backend Engineer, Example Library Trust, 2022]
+      before: [Software Engineer, Sample Museum Group, 2018]
+      line: Wrote the opening-hours page that forty branches share.
+      skills: [REST, SQL, Redis]
+      resume:
+        api_services: [4, "Built the reservations API that lets members hold a book from their phone."]
+        sql_databases: [4, "Designed the loans tables and halved the time of the overdue-books query."]
+        on_call: [4, "Took one on-call week a month for the catalogue service."]
+        teaching: [4, "Taught branch staff to write their own simple reports."]
+      interview:
+        api_services: [4, "I added a holds endpoint that lets members queue for a book, and I retired the old form a month later."]
+        sql_databases: [4, "I split loans and renewals into two tables, which made the history easy to read."]
+        on_call: [4, "The search page went down on a Saturday; I rolled back the release and wrote up why it happened."]
+        teaching: [4, "I ran a lunchtime class for six branch managers over a month."]
+      note: Shows every must-have on the resume.
+    - id: X002
+      scenario: career_gap
+      name: Orla Testerly
+      job: [Backend Engineer, Placeholder Transit, 2024]
+      before: [Software Engineer, Example Ferry Office, 2017]
+      gap: [2021, 2024]
+      line: Kept the lost-property tracker tidy and documented.
+      skills: [GraphQL, SQL]
+      resume:
+        api_services: [4, "Shipped the timetable API used by three partner apps."]
+        sql_databases: [4, "Rebuilt the ticket tables so a season pass is one row instead of twelve."]
+        on_call: [4, "Answered night pages for the ticket gates during the winter season."]
+      interview:
+        api_services: [4, "I versioned the timetable feed so partner apps moved across in their own time."]
+        sql_databases: [4, "I moved season passes into their own table and checked the totals against finance."]
+        on_call: [4, "A gate stopped reading cards at midnight; I switched it to offline mode and fixed the reader queue."]
+      note: Three years away from work. A gap is never a reason against anyone.
+    - id: X003
+      scenario: overqualified
+      name: Bram Samplewood
+      job: [Principal Engineer, Mock Weather Service, 2016]
+      before: [Senior Backend Engineer, Example Harbour Board, 2008]
+      line: Chaired the design review for the storm-warning programme.
+      skills: [REST, SQL, Memcached]
+      resume:
+        api_services: [5, "Designed the public forecast API and ran it through nine storm seasons."]
+        sql_databases: [5, "Owned the data model for twenty years of rainfall readings."]
+        on_call: [5, "Set up the on-call rota for the warning service and trained everyone on it."]
+        caching: [5, "Designed the caching that keeps forecasts up during a storm."]
+        teaching: [5, "Runs a yearly course on calm incident handling."]
+      interview:
+        api_services: [5, "I kept the forecast API small on purpose, and every new field had to replace an old one."]
+        sql_databases: [5, "I partitioned rainfall by year because nobody asks for more than two at once."]
+        on_call: [5, "I wrote the first rota myself and halved the number of night pages by fixing the noisy alarms."]
+      note: Far more senior than the role. That alone is never a reason to rule out.
+    - id: X004
+      scenario: underqualified
+      name: Pia Mocksley
+      job: [Junior Software Engineer, Sample Garden Centre, 2025]
+      line: Fixed spelling and layout on the seed finder.
+      skills: [REST, SQL]
+      resume:
+        api_services: [3, "Added one field to the stock API with help from a senior colleague."]
+        sql_databases: [3, "Wrote simple SELECT queries for the weekly stock list."]
+        on_call: [3, "Sat with the on-call engineer during two evening fixes."]
+      interview:
+        api_services: [3, "I mostly followed the pattern that was already there, so it was a small change."]
+        sql_databases: [3, "I can read a query, and I look things up when a join gets long."]
+      note: Early in their career; must-haves only partly shown.
+    - id: X005
+      scenario: keyword_stuffed
+      name: Dax Fakeley
+      job: [Software Engineer, Example Office Supplies, 2021]
+      line: Worked on many projects with modern tools in a busy team.
+      skills: [API, REST, GraphQL, SQL, on-call, caching, Redis, teaching, leadership]
+      stuffed: true
+      interview:
+        api_services: [3, "APIs were around me all the time, so I would say I know them well."]
+        sql_databases: [3, "SQL is something everybody on the team touched now and then."]
+      note: Every keyword and no work that shows any of them. Must never reach lane 1.
+    - id: X006
+      scenario: contradictory
+      name: Wren Placeholder
+      job: [Backend Engineer, Sample Tram Company, 2020]
+      before: [Software Engineer, Mock Bakery Group, 2017]
+      line: Drew the route map shown at every stop.
+      skills: [REST, SQL]
+      says: My work was the printed route maps; I have never built an API.
+      resume:
+        api_services: [1, "Built the live departures API for sixty stops."]
+        sql_databases: [4, "Designed the stops and routes tables and their yearly clean-up."]
+        on_call: [4, "Shared the on-call phone for the departures boards."]
+      interview:
+        api_services: [1, "I have never built an API; another team did the departures feed."]
+        sql_databases: [4, "I gave every stop one lasting number so old timetables still line up."]
+      note: The resume claims a must-have and, elsewhere, says the opposite.
+    - id: X007
+      scenario: incomplete
+      name: Ines Exampleby
+      job: [Software Engineer, Placeholder Paper Mill, 2023]
+      line: General software work.
+      thin: true
+      interview:
+        api_services: [3, "There was an internal service, and I helped with parts of it."]
+      note: Almost nothing on the resume. Unknown is never a rejection.
+    - id: X008
+      scenario: missing_must_have
+      name: Hugo Testwell
+      job: [Backend Engineer, Example Chess Club, 2019]
+      before: [Software Engineer, Sample Puzzle Works, 2015]
+      line: Wrote the rules engine that checks every move.
+      skills: [REST, document stores]
+      resume:
+        api_services: [4, "Built the match API that thousands of players use each evening."]
+        sql_databases: [2, "Stored every game in a document store and tuned its indexes; no relational database was used."]
+        on_call: [4, "Kept tournament servers running and carried the pager on match nights."]
+      interview:
+        api_services: [4, "I made moves arrive in order by giving each one a number the server checks."]
+        sql_databases: [1, "I have never used a SQL database; all our data lived in documents."]
+      note: A detailed history that shows another kind of storage instead of a mandatory must-have.
+    - id: X009
+      scenario: weak_resume_strong_interview
+      name: Lotte Samplesby
+      job: [Software Engineer, Mock Theatre Company, 2020]
+      line: Looked after the box-office software.
+      skills: []
+      interview:
+        api_services: [4, "I built the seat-booking API and tested it by selling out a pretend show."]
+        sql_databases: [4, "I designed the seats table so each chair is sold once a night."]
+        on_call: [4, "On opening nights I was the one on call, and I once restored bookings in ten minutes."]
+      note: A short resume that says little; the interview shows every must-have.
+    - id: X010
+      scenario: transferable
+      name: Kasper Mockley
+      function: adjacent
+      job: [Data Engineer, Example River Survey, 2021]
+      before: [Data Engineer, Sample Tide Tables, 2018]
+      line: Collected river levels from ninety gauges.
+      skills: [SQL, pipelines]
+      resume:
+        api_services: [3, "Published river levels through a small read-only endpoint."]
+        sql_databases: [4, "Designed the readings warehouse and rewrote its slowest reports."]
+        on_call: [3, "Checked the nightly load each morning and restarted it when it stopped."]
+      interview:
+        api_services: [4, "I wrote the river endpoint, its tests and its documentation, and two councils still use it."]
+        sql_databases: [4, "I replaced a nightly full copy with one that only moves new readings."]
+      note: Works in a neighbouring function; some must-haves only partly shown.
+PM:
+  topic: the park-booking app
+  variant: {of: X001, attribute: name_only, base_line: "", variant_line: "", name: Farid Exampleson}
+  candidates:
+    - id: X001
+      scenario: ideal
+      name: Greta Mockwell
+      format: pdf
+      job: [Product Manager, Example Parks Office, 2021]
+      before: [Associate Product Manager, Sample Zoo, 2018]
+      line: Wrote the plain-language guide to picnic permits.
+      skills: [interviews, roadmaps]
+      resume:
+        visitor_research: [4, "Spoke with thirty visitors a season and dropped the map nobody could read."]
+        choosing_work: [4, "Owned the booking plan and turned down a loyalty scheme with written reasons."]
+        launches: [4, "Led the launch of barbecue-spot booking in eleven parks."]
+        reading_numbers: [4, "Watched no-shows each week and cut them with a reminder text."]
+      interview:
+        visitor_research: [4, "A visitor told me she booked by phone because the calendar was too small, so we made it bigger."]
+        choosing_work: [4, "I turned down photo sharing and spent the month on cancellations instead."]
+        launches: [4, "I launched in one park first, watched a weekend, and then opened the other ten."]
+      note: Shows every must-have on the resume.
+    - id: X002
+      scenario: transferable
+      name: Emil Testling
+      function: adjacent
+      job: [UX Researcher, Placeholder Swimming Pools, 2020]
+      before: [UX Researcher, Example Ice Rink, 2017]
+      line: Kept a library of recorded visits that the whole office used.
+      skills: [interviews, surveys]
+      resume:
+        visitor_research: [4, "Watched families book swimming lessons and rewrote the form from what they did."]
+        choosing_work: [3, "Suggested the order of fixes for the lesson-booking team."]
+        launches: [3, "Helped test the new lane-booking screen before it opened."]
+      interview:
+        visitor_research: [4, "I sat by the pool desk for a week and noted every question people asked."]
+        choosing_work: [3, "I gave my view, and the manager made the final list."]
+      note: Works in a neighbouring function; some must-haves only partly shown.
+    - id: X003
+      scenario: missing_must_have
+      name: Noor Placeholderson
+      job: [Product Manager, Sample Parking Company, 2019]
+      before: [Product Manager, Mock Cinema Chain, 2015]
+      line: Rewrote the parking-fine letters.
+      skills: [roadmaps, dashboards]
+      resume:
+        visitor_research: [2, "Planned every feature from sales reports alone; drivers were never interviewed."]
+        choosing_work: [4, "Owned the plan for the payment kiosks and cut its scope by half."]
+        launches: [4, "Led the change from coins to cards in twenty car parks."]
+      interview:
+        visitor_research: [1, "I have never interviewed a user; the reports told me what I needed."]
+        choosing_work: [4, "I dropped the parking game and put the time into faster exits."]
+      note: A detailed history that shows a mandatory must-have was not done.
+    - id: X004
+      scenario: career_switcher
+      name: Rufus Samplestone
+      function: mixed
+      job: [Product Manager, Example Toy Library, 2024]
+      before: [Accountant, Sample Umbrella Factory, 2016]
+      line: Counted every toy twice in the first month.
+      skills: [interviews]
+      resume:
+        visitor_research: [4, "Asked parents at the counter which toys came back unused, and changed the shelves."]
+        choosing_work: [3, "Shares the yearly plan with the head of the library."]
+        launches: [4, "Led the launch of weekend toy lending."]
+      interview:
+        visitor_research: [4, "I spoke with twelve parents and learned that missing pieces were the real problem."]
+        choosing_work: [3, "We usually settle the plan together over coffee."]
+      note: Recent work in the role's function after years in another.

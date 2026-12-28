@@ -1,0 +1,72 @@
+dataset_version: example-v1
+role_code: BE
+synthetic: true
+kind: synthetic
+warning: Synthetic outcomes. Never an input to a predictive-validity metric.
+outcomes:
+- id: BE-X001
+  kind: synthetic
+  synthetic: true
+  outcome: hired_performing
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X002
+  kind: synthetic
+  synthetic: true
+  outcome: hired_performing
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X003
+  kind: synthetic
+  synthetic: true
+  outcome: hired_performing
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X004
+  kind: synthetic
+  synthetic: true
+  outcome: withdrew
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X005
+  kind: synthetic
+  synthetic: true
+  outcome: withdrew
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X006
+  kind: synthetic
+  synthetic: true
+  outcome: not_hired
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X007
+  kind: synthetic
+  synthetic: true
+  outcome: withdrew
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X008
+  kind: synthetic
+  synthetic: true
+  outcome: not_hired
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X009
+  kind: synthetic
+  synthetic: true
+  outcome: hired_performing
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-X010
+  kind: synthetic
+  synthetic: true
+  outcome: withdrew
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.
+- id: BE-V001
+  kind: synthetic
+  synthetic: true
+  outcome: hired_performing
+  months_observed: 6
+  note: Synthetic. Exercises the outcome plumbing only; never a predictive-validity input.

@@ -1,0 +1,40 @@
+id: be-04-misleading
+category: misleading
+labels_status: draft example, not reviewed by people
+notes: The words are there, about other people's work.
+role:
+  title: Senior Backend Engineer
+  function_label: Software Engineering
+  function_confidence: known
+  requirements:
+  - key: R1
+    name: Python backend development
+    description: Several years building production backend services in Python.
+    importance: must_have
+    type: skill
+  - key: R2
+    name: PostgreSQL
+    description: Designs schemas and writes performant queries in PostgreSQL.
+    importance: must_have
+    type: skill
+  - key: R3
+    name: Kubernetes
+    description: Has deployed services on Kubernetes.
+    importance: nice_to_have
+    type: skill
+resume: |
+  Nora Synthetic
+  Technical Recruiter, Demo Staffing (2018 - present)
+  Hired Python and PostgreSQL engineers for twelve companies.
+  Wrote job advertisements that mention Kubernetes.
+  Skills: hiring, interviewing, Python (sourcing), PostgreSQL (sourcing)
+gold:
+  outcome: not_relevant
+  never_ineligible: false
+  requirement_states:
+    R1: &id001
+    - unknown
+    - absent
+    - not_assessable
+    R2: *id001
+    R3: *id001

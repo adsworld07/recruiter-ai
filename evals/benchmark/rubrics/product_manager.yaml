@@ -1,0 +1,73 @@
+schema_version: rubric-v1
+synthetic: true
+role_code: PM
+role_key: product_manager
+title: Product Manager
+family: product_design
+function_label: Product Management
+taxonomy_fit: {status: fits, note: "Example role; the title maps to Product Management."}
+description: >-
+  Example role. Decide what a city's park-booking app should do next, and see it through to visitors.
+competencies:
+  - key: visitor_research
+    name: Talking to users
+    description: Learning what people need by asking and watching them.
+    requirement_level: must_have
+    importance: critical
+    type: skill
+    mandatory_reason: Decisions here start from what visitors say.
+    evidence_required: Interviews or visits the person ran, and what changed.
+    interview_questions: ["What did a visitor tell you that surprised you?"]
+    rating_criteria:
+      "5": Runs research all year and others use it.
+      "4": Ran interviews that changed a product.
+      "3": Read research done by others.
+      "2": A detailed history with no contact with users.
+      "1": Says they have not done it, or two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Ask. Silence is unknown."}
+  - key: choosing_work
+    name: Choosing what to build
+    description: Deciding what comes first and saying no with reasons.
+    requirement_level: must_have
+    importance: critical
+    type: skill
+    mandatory_reason: One small team serves every park, so choosing is the job.
+    evidence_required: A plan the person owned and something they turned down.
+    interview_questions: ["What did you say no to last quarter?"]
+    rating_criteria:
+      "5": Owned the plan for several teams.
+      "4": Owned a plan and its trade-offs.
+      "3": Suggested items for someone else's plan.
+      "2": A detailed history of carrying out others' plans.
+      "1": Says someone else chose, or two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Ask. Silence is unknown."}
+  - key: launches
+    name: Launching
+    description: Taking a feature from idea to visitors.
+    requirement_level: must_have
+    importance: high
+    type: experience
+    evidence_required: A launch the person led.
+    interview_questions: ["Walk me through a launch that went badly."]
+    rating_criteria:
+      "5": Led many launches, some of them hard.
+      "4": Led one launch end to end.
+      "3": Helped with a launch.
+      "2": None in a detailed history.
+      "1": Two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Ask. Silence is unknown."}
+  - key: reading_numbers
+    name: Reading numbers
+    description: Using simple counts and charts to check whether something worked.
+    requirement_level: preferred
+    importance: medium
+    type: skill
+    evidence_required: A measure the person watched and acted on.
+    interview_questions: ["Which number do you look at first on a Monday?"]
+    rating_criteria:
+      "5": Sets the measures others use.
+      "4": Watches a measure and acts on it.
+      "3": Reads reports others make.
+      "2": None in a detailed history.
+      "1": Two claims conflict.
+    missing_information: {resume_silent: unknown, handling: "Preferred; never decisive."}

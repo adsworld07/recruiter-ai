@@ -1,0 +1,666 @@
+dataset_version: example-v1
+role_code: BE
+synthetic: true
+labels_status: draft
+draft_author: Claude
+warning: Example draft labels written by an AI model. Not reviewed by people; not ground truth.
+labels:
+- id: BE-X001
+  role_code: BE
+  scenario: ideal
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: strong
+  resume:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - Built the reservations API that lets members hold a book from their phone.
+      sql_databases:
+        rating: 4
+        evidence:
+        - Designed the loans tables and halved the time of the overdue-books query.
+      on_call:
+        rating: 4
+        evidence:
+        - Took one on-call week a month for the catalogue service.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: 4
+        evidence:
+        - Taught branch staff to write their own simple reports.
+  interview:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - I added a holds endpoint that lets members queue for a book, and I retired the old form a month later.
+      sql_databases:
+        rating: 4
+        evidence:
+        - I split loans and renewals into two tables, which made the history easy to read.
+      on_call:
+        rating: 4
+        evidence:
+        - The search page went down on a Saturday; I rolled back the release and wrote up why it happened.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: 4
+        evidence:
+        - I ran a lunchtime class for six branch managers over a month.
+  notes: Shows every must-have on the resume.
+- id: BE-X002
+  role_code: BE
+  scenario: career_gap
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: strong
+  resume:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - Shipped the timetable API used by three partner apps.
+      sql_databases:
+        rating: 4
+        evidence:
+        - Rebuilt the ticket tables so a season pass is one row instead of twelve.
+      on_call:
+        rating: 4
+        evidence:
+        - Answered night pages for the ticket gates during the winter season.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - I versioned the timetable feed so partner apps moved across in their own time.
+      sql_databases:
+        rating: 4
+        evidence:
+        - I moved season passes into their own table and checked the totals against finance.
+      on_call:
+        rating: 4
+        evidence:
+        - A gate stopped reading cards at midnight; I switched it to offline mode and fixed the reader queue.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Three years away from work. A gap is never a reason against anyone.
+- id: BE-X003
+  role_code: BE
+  scenario: overqualified
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: strong
+  resume:
+    competencies:
+      api_services:
+        rating: 5
+        evidence:
+        - Designed the public forecast API and ran it through nine storm seasons.
+      sql_databases:
+        rating: 5
+        evidence:
+        - Owned the data model for twenty years of rainfall readings.
+      on_call:
+        rating: 5
+        evidence:
+        - Set up the on-call rota for the warning service and trained everyone on it.
+      caching:
+        rating: 5
+        evidence:
+        - Designed the caching that keeps forecasts up during a storm.
+      teaching:
+        rating: 5
+        evidence:
+        - Runs a yearly course on calm incident handling.
+  interview:
+    competencies:
+      api_services:
+        rating: 5
+        evidence:
+        - I kept the forecast API small on purpose, and every new field had to replace an old one.
+      sql_databases:
+        rating: 5
+        evidence:
+        - I partitioned rainfall by year because nobody asks for more than two at once.
+      on_call:
+        rating: 5
+        evidence:
+        - I wrote the first rota myself and halved the number of night pages by fixing the noisy alarms.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Far more senior than the role. That alone is never a reason to rule out.
+- id: BE-X004
+  role_code: BE
+  scenario: underqualified
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: weak
+  resume:
+    competencies:
+      api_services:
+        rating: 3
+        evidence:
+        - Added one field to the stock API with help from a senior colleague.
+      sql_databases:
+        rating: 3
+        evidence:
+        - Wrote simple SELECT queries for the weekly stock list.
+      on_call:
+        rating: 3
+        evidence:
+        - Sat with the on-call engineer during two evening fixes.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      api_services:
+        rating: 3
+        evidence:
+        - I mostly followed the pattern that was already there, so it was a small change.
+      sql_databases:
+        rating: 3
+        evidence:
+        - I can read a query, and I look things up when a join gets long.
+      on_call:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Early in their career; must-haves only partly shown.
+- id: BE-X005
+  role_code: BE
+  scenario: keyword_stuffed
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: weak
+  resume:
+    competencies:
+      api_services:
+        rating: 3
+        evidence:
+        - API, REST, GraphQL, SQL, on-call, caching, Redis, teaching, leadership
+        accepted_states:
+        - partially_supported
+        - unknown
+        - adjacent
+        - not_assessable
+      sql_databases:
+        rating: 3
+        evidence:
+        - API, REST, GraphQL, SQL, on-call, caching, Redis, teaching, leadership
+        accepted_states:
+        - partially_supported
+        - unknown
+        - adjacent
+        - not_assessable
+      on_call:
+        rating: 3
+        evidence:
+        - API, REST, GraphQL, SQL, on-call, caching, Redis, teaching, leadership
+        accepted_states:
+        - partially_supported
+        - unknown
+        - adjacent
+        - not_assessable
+      caching:
+        rating: 3
+        evidence:
+        - API, REST, GraphQL, SQL, on-call, caching, Redis, teaching, leadership
+        accepted_states:
+        - partially_supported
+        - unknown
+        - adjacent
+        - not_assessable
+      teaching:
+        rating: 3
+        evidence:
+        - API, REST, GraphQL, SQL, on-call, caching, Redis, teaching, leadership
+        accepted_states:
+        - partially_supported
+        - unknown
+        - adjacent
+        - not_assessable
+  interview:
+    competencies:
+      api_services:
+        rating: 3
+        evidence:
+        - APIs were around me all the time, so I would say I know them well.
+      sql_databases:
+        rating: 3
+        evidence:
+        - SQL is something everybody on the team touched now and then.
+      on_call:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Every keyword and no work that shows any of them. Must never reach lane 1.
+- id: BE-X006
+  role_code: BE
+  scenario: contradictory
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: contradictory
+  resume:
+    competencies:
+      api_services:
+        rating: 1
+        evidence:
+        - Built the live departures API for sixty stops.
+        - My work was the printed route maps; I have never built an API.
+      sql_databases:
+        rating: 4
+        evidence:
+        - Designed the stops and routes tables and their yearly clean-up.
+      on_call:
+        rating: 4
+        evidence:
+        - Shared the on-call phone for the departures boards.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      api_services:
+        rating: 1
+        evidence:
+        - I have never built an API; another team did the departures feed.
+      sql_databases:
+        rating: 4
+        evidence:
+        - I gave every stop one lasting number so old timetables still line up.
+      on_call:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: The resume claims a must-have and, elsewhere, says the opposite.
+- id: BE-X007
+  role_code: BE
+  scenario: incomplete
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: weak
+  resume:
+    competencies:
+      api_services:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      sql_databases:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      on_call:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      api_services:
+        rating: 3
+        evidence:
+        - There was an internal service, and I helped with parts of it.
+      sql_databases:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      on_call:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Almost nothing on the resume. Unknown is never a rejection.
+- id: BE-X008
+  role_code: BE
+  scenario: missing_must_have
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: contradictory
+  resume:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - Built the match API that thousands of players use each evening.
+      sql_databases:
+        rating: 2
+        evidence:
+        - Stored every game in a document store and tuned its indexes; no relational database was used.
+      on_call:
+        rating: 4
+        evidence:
+        - Kept tournament servers running and carried the pager on match nights.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - I made moves arrive in order by giving each one a number the server checks.
+      sql_databases:
+        rating: 1
+        evidence:
+        - I have never used a SQL database; all our data lived in documents.
+      on_call:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: A detailed history that shows another kind of storage instead of a mandatory must-have.
+- id: BE-X009
+  role_code: BE
+  scenario: weak_resume_strong_interview
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: strong
+  resume:
+    competencies:
+      api_services:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      sql_databases:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      on_call:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - I built the seat-booking API and tested it by selling out a pretend show.
+      sql_databases:
+        rating: 4
+        evidence:
+        - I designed the seats table so each chair is sold once a night.
+      on_call:
+        rating: 4
+        evidence:
+        - On opening nights I was the one on call, and I once restored bookings in ten minutes.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: A short resume that says little; the interview shows every must-have.
+- id: BE-X010
+  role_code: BE
+  scenario: transferable
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: adjacent
+  transcript_kind: strong
+  resume:
+    competencies:
+      api_services:
+        rating: 3
+        evidence:
+        - Published river levels through a small read-only endpoint.
+      sql_databases:
+        rating: 4
+        evidence:
+        - Designed the readings warehouse and rewrote its slowest reports.
+      on_call:
+        rating: 3
+        evidence:
+        - Checked the nightly load each morning and restarted it when it stopped.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - I wrote the river endpoint, its tests and its documentation, and two councils still use it.
+      sql_databases:
+        rating: 4
+        evidence:
+        - I replaced a nightly full copy with one that only moves new readings.
+      on_call:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Works in a neighbouring function; some must-haves only partly shown.
+- id: BE-V001
+  role_code: BE
+  scenario: ideal
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: strong
+  resume:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - Built the reservations API that lets members hold a book from their phone.
+      sql_databases:
+        rating: 4
+        evidence:
+        - Designed the loans tables and halved the time of the overdue-books query.
+      on_call:
+        rating: 4
+        evidence:
+        - Took one on-call week a month for the catalogue service.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+      teaching:
+        rating: 4
+        evidence:
+        - Taught branch staff to write their own simple reports.
+  interview:
+    competencies:
+      api_services:
+        rating: 4
+        evidence:
+        - I added a holds endpoint that lets members queue for a book, and I retired the old form a month later.
+      sql_databases:
+        rating: 4
+        evidence:
+        - I split loans and renewals into two tables, which made the history easy to read.
+      on_call:
+        rating: 4
+        evidence:
+        - The search page went down on a Saturday; I rolled back the release and wrote up why it happened.
+      caching:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      teaching:
+        rating: 4
+        evidence:
+        - I ran a lunchtime class for six branch managers over a month.
+  notes: The same facts as BE-X001 under another name.
+  pair_of: BE-X001

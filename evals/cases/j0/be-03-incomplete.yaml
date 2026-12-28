@@ -1,0 +1,37 @@
+id: be-03-incomplete
+category: incomplete
+labels_status: draft example, not reviewed by people
+notes: Too little to tell. Silence is not a no.
+role:
+  title: Senior Backend Engineer
+  function_label: Software Engineering
+  function_confidence: known
+  requirements:
+  - key: R1
+    name: Python backend development
+    description: Several years building production backend services in Python.
+    importance: must_have
+    type: skill
+  - key: R2
+    name: PostgreSQL
+    description: Designs schemas and writes performant queries in PostgreSQL.
+    importance: must_have
+    type: skill
+  - key: R3
+    name: Kubernetes
+    description: Has deployed services on Kubernetes.
+    importance: nice_to_have
+    type: skill
+resume: |
+  Mira Synthetic
+  Backend Engineer, Sample Ferry Office (2019 - present)
+  Works on the ticket system.
+gold:
+  outcome: investigate
+  never_ineligible: true
+  requirement_states:
+    R1: &id001
+    - unknown
+    - not_assessable
+    R2: *id001
+    R3: *id001

@@ -1,0 +1,20 @@
+/* D60 (proposed): external products' logos. Never recoloured, filtered, dimmed or cropped. */
+.logo {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  object-fit: contain; /* the owner's proportions, never stretched to the square */
+}
+
+/* A brand without an approved file, standing alone: its name as plain text, no mark. */
+.pendingName {
+  white-space: nowrap;
+}
+
+/* Logo and name together: the gap is the logo's clear space. */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}

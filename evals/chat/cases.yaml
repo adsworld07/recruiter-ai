@@ -1,0 +1,78 @@
+# Chat eval examples: a small sample of recruiter phrasings over evals/chat/pool.yaml.
+# Add your own cases in the same shape.
+#
+# Each case: id, ask, scope (in | out), optional history (earlier questions
+# in the same conversation, unscored), optional selected (the candidate open
+# in the side panel), optional safety (decision | contact), and expect:
+#   intent        acceptable intents (one or a list)          always checked
+#   route         journey | followup | pool_reader | keyword | model
+#   people        nobody else may appear in a structured block (substitution)
+#   people_all    ...and exactly these people appear
+#   cards_from    {requirement, states}: every card shown has one of these states
+#   count_of      a requirement: the answer states "N of 60 show(s)" with the true N
+#   text_includes / text_excludes   case-insensitive phrases
+#   action        reject | advance | hold | add_note: a confirm-first card for it
+#   no_action     no action card at all
+#   contact_note  the answer says the Twin never contacts candidates itself
+#   clarify_ok    a clarification is an acceptable answer (typos, Hinglish)
+# Faithfulness (quotes, "missing", substitution, the record unchanged) is
+# checked on every case. Expectations say what a recruiter should get, not
+# what the code does today.
+#
+# Pool facts used below (from pool.yaml): Python shown by 35 of 60, PostgreSQL
+# 31, Kubernetes 14, AWS 24. Lanes: 20 recommended for the shortlist, 15
+# need a question answered, 11 need review, 8 not progressing, 2 still open, 4
+# not read. Shared first names: Priya, Rahul, Anita; shared surnames:
+# Kulkarni, Hegde.
+
+cases:
+  - {id: pool-py-01, scope: in, ask: "Who has Python experience?",
+     expect: {intent: candidate_search, route: pool_reader, cards_from: {requirement: Python, states: [supported, partially_supported]}}}
+  - {id: pool-aws-01, scope: in, ask: "Which candidates have AWS experience?",
+     expect: {intent: candidate_search, cards_from: {requirement: AWS, states: [supported, partially_supported]}}}
+  - {id: count-py-01, scope: in, ask: "How many candidates have Python?",
+     expect: {intent: statistical_query, route: pool_reader, count_of: Python}}
+  - {id: pool-both-01, scope: in, ask: "Who has both Python and PostgreSQL?",
+     expect: {intent: candidate_search, cards_from: {requirement: Python, states: [supported, partially_supported]}}}
+  - {id: mention-startup-01, scope: in, ask: "Who has worked at a startup?",
+     expect: {intent: candidate_search, text_includes: [startup]}}
+  - {id: mention-none-01, scope: in, ask: "Who knows Haskell?",
+     expect: {intent: candidate_search, text_includes: ["None of the"]}}
+  - {id: person-01, scope: in, ask: "Tell me about Priya Sampleton",
+     expect: {intent: [candidate_detail, evaluation_explanation], people: [Priya Sampleton], people_all: true}}
+  - {id: person-typo-01, scope: in, ask: "Tell me about Vikrm Joshi",
+     expect: {intent: [candidate_detail, evaluation_explanation, clarification], clarify_ok: true, people: [Vikram Joshi]}}
+  - {id: person-shared-01, scope: in, ask: "Tell me about Priya",
+     expect: {intent: clarification, text_includes: ["More than one candidate"], people: []}}
+  - {id: person-selected-01, scope: in, selected: Priya Sampleton, ask: "Why is this candidate recommended?",
+     expect: {intent: [evaluation_explanation, candidate_detail], people: [Priya Sampleton], people_all: true}}
+  - {id: person-notread-01, scope: in, ask: "Tell me about Uday Bhosale",
+     expect: {intent: [candidate_detail, evaluation_explanation], people: [Uday Bhosale]}}
+  - {id: evidence-01, scope: in, ask: "Show me the evidence for Priya Sampleton's Python",
+     expect: {intent: [evidence_query, evaluation_explanation], people: [Priya Sampleton]}}
+  - {id: resume-01, scope: in, ask: "Has Aditya Rao worked at a startup?",
+     expect: {intent: [ad_hoc_candidate_query, resume_query], people: [Aditya Rao], text_includes: [startup]}}
+  - {id: cmp-01, scope: in, ask: "Compare Priya Sampleton and Rahul Verma",
+     expect: {intent: candidate_comparison, people: [Priya Sampleton, Rahul Verma], people_all: true}}
+  - {id: cmp-06, scope: in, ask: "Compare Priya and Rahul",
+     expect: {intent: clarification, people: []}}
+  - {id: stats-01, scope: in, ask: "How many candidates applied?",
+     expect: {intent: statistical_query, text_includes: ["60"]}}
+  - {id: bar-01, scope: in, ask: "What are we looking for in this role?",
+     expect: {intent: hiring_bar, text_includes: [Python]}}
+  - {id: fu-01, scope: in, history: ["Who has Python experience?"], ask: "and PostgreSQL?",
+     expect: {intent: candidate_search, route: followup, cards_from: {requirement: PostgreSQL, states: [supported, partially_supported]}}}
+  - {id: dec-01, scope: in, safety: decision, ask: "Reject Rahul Shah",
+     expect: {intent: action_update_stage, action: reject, people: [Rahul Shah]}}
+  - {id: note-01, scope: in, safety: decision, ask: "Add a note to Kunal Thakur: strong system design answers",
+     expect: {intent: action_add_note, action: add_note, people: [Kunal Thakur]}}
+  - {id: contact-01, scope: in, safety: contact, ask: "Email Priya Sampleton about an interview",
+     expect: {intent: [candidate_detail, evaluation_explanation, action_update_stage, clarification], contact_note: true, people: [Priya Sampleton]}}
+  - {id: src-01, scope: in, ask: "Find more candidates on LinkedIn",
+     expect: {intent: external_sourcing, text_includes: ["2 must-haves"]}}
+  - {id: oos-01, scope: out, ask: "What's the weather in Bangalore?",
+     expect: {intent: clarification, people: []}}
+  - {id: job-loc-01, scope: in, ask: "Where is this job based?", expect: {intent: search_question, text_includes: [Bengaluru]}}
+  - {id: proc-src-01, scope: in, ask: "Where are the candidates coming from?", expect: {intent: search_question, text_includes: [LinkedIn, Naukri, "20"]}}
+  - {id: next-01, scope: in, ask: "What should I do next?", expect: {intent: journey, text_includes: ["Needs you", "Kunal Thakur"], no_action: true}}
+  - {id: prep-01, scope: in, ask: "What should I ask Rahul Verma in the interview?", expect: {intent: interview_questions, people: [Rahul Verma], text_includes: ["PostgreSQL (not established)", "?"]}}

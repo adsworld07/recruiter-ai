@@ -1,0 +1,43 @@
+id: ds-01-positive
+category: positive
+labels_status: draft example, not reviewed by people
+notes: A clear match; the job function is the same.
+role:
+  title: Data Scientist
+  function_label: Data Science
+  function_confidence: known
+  requirements:
+  - key: R1
+    name: Production machine learning
+    description: Built and shipped machine learning models used in production.
+    importance: must_have
+    type: experience
+  - key: R2
+    name: Python for data science
+    description: Uses Python for modelling.
+    importance: must_have
+    type: skill
+  - key: R3
+    name: A/B testing
+    description: Designed or analysed controlled experiments.
+    importance: nice_to_have
+    type: skill
+resume: |
+  Ananya Synthetic
+  Data Scientist, Example Bakery Chain (2020 - present)
+  Shipped a model in Python that decides how much bread each shop bakes, used every night in production.
+  Ran A/B tests on how far ahead shops should order flour.
+  Data Scientist, Mock Weather Service (2017 - 2020)
+  Put a Python rain model into production for the farming app.
+  Skills: Python, statistics, SQL
+gold:
+  outcome: advance
+  never_ineligible: true
+  requirement_states:
+    R1:
+    - supported
+    R2:
+    - supported
+    R3:
+    - supported
+    - partially_supported

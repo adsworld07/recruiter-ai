@@ -1,0 +1,45 @@
+id: ds-02-ambiguous
+category: ambiguous
+labels_status: draft example, not reviewed by people
+notes: Real modelling work that never reached production.
+role:
+  title: Data Scientist
+  function_label: Data Science
+  function_confidence: known
+  requirements:
+  - key: R1
+    name: Production machine learning
+    description: Built and shipped machine learning models used in production.
+    importance: must_have
+    type: experience
+  - key: R2
+    name: Python for data science
+    description: Uses Python for modelling.
+    importance: must_have
+    type: skill
+  - key: R3
+    name: A/B testing
+    description: Designed or analysed controlled experiments.
+    importance: nice_to_have
+    type: skill
+resume: |
+  Leo Synthetic
+  Data Analyst, Example Garden Centre (2021 - present)
+  Built a trial model in Python for seed sales; it was shown to managers and not put to use.
+  Writes the weekly sales report in SQL.
+  Skills: Python, SQL, spreadsheets
+gold:
+  outcome: investigate
+  never_ineligible: true
+  requirement_states:
+    R1:
+    - partially_supported
+    - unknown
+    - absent
+    R2:
+    - supported
+    - partially_supported
+    R3:
+    - unknown
+    - absent
+    - not_assessable

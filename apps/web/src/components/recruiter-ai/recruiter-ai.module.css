@@ -1,0 +1,171 @@
+/* Recruiter AI Product Primitives Styles */
+
+/* ── Twin Communication ── */
+.twinCommunication {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.twinHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-medium);
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.twinMessage {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.twinAction {
+  margin-top: var(--space-2);
+}
+
+/* ── Evidence Block ── */
+.evidenceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.evidenceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.evidenceTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: 15px;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.evidenceSummary {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.evidenceDetail {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface-hover);
+  border-left: 2px solid var(--color-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.evidenceQuote {
+  font-style: italic;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.evidenceSource {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-2);
+  letter-spacing: 0;
+}
+
+/* ── Timeline ── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  background: var(--color-border-subtle);
+}
+
+.timelineItem {
+  position: relative;
+  padding-bottom: var(--space-5);
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0;
+}
+
+.timelineDot {
+  position: absolute;
+  left: calc(-1 * var(--space-4) - 3px);
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 2px solid var(--color-text-tertiary);
+}
+
+.timelineTitle {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0 0 2px 0;
+}
+
+.timelineDesc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ── Attention ── */
+.attentionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-warning-subtle);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-md);
+}
+
+.attentionLabel {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-warning);
+  margin: 0;
+}
+
+.attentionMessage {
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.attentionReason {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.attentionAction {
+  margin-top: var(--space-2);
+}

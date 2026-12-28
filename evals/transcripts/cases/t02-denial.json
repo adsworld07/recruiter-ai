@@ -1,0 +1,11 @@
+{
+  "id": "t02-denial",
+  "trap": "plain denial",
+  "labels_status": "draft example, not reviewed by people",
+  "candidate": "Arlo",
+  "gold": {
+    "Spanish": "denies",
+    "Map reading": "shows"
+  },
+  "transcript": "Interviewer: Do you speak Spanish at work?\nArlo: No, I have never used Spanish at work.\nInterviewer: And maps?\nArlo: I planned the walking routes for nine parks with paper maps and a compass."
+}

@@ -1,0 +1,251 @@
+dataset_version: example-v1
+role_code: PM
+synthetic: true
+labels_status: draft
+draft_author: Claude
+warning: Example draft labels written by an AI model. Not reviewed by people; not ground truth.
+labels:
+- id: PM-X001
+  role_code: PM
+  scenario: ideal
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: strong
+  resume:
+    competencies:
+      visitor_research:
+        rating: 4
+        evidence:
+        - Spoke with thirty visitors a season and dropped the map nobody could read.
+      choosing_work:
+        rating: 4
+        evidence:
+        - Owned the booking plan and turned down a loyalty scheme with written reasons.
+      launches:
+        rating: 4
+        evidence:
+        - Led the launch of barbecue-spot booking in eleven parks.
+      reading_numbers:
+        rating: 4
+        evidence:
+        - Watched no-shows each week and cut them with a reminder text.
+  interview:
+    competencies:
+      visitor_research:
+        rating: 4
+        evidence:
+        - A visitor told me she booked by phone because the calendar was too small, so we made it bigger.
+      choosing_work:
+        rating: 4
+        evidence:
+        - I turned down photo sharing and spent the month on cancellations instead.
+      launches:
+        rating: 4
+        evidence:
+        - I launched in one park first, watched a weekend, and then opened the other ten.
+      reading_numbers:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Shows every must-have on the resume.
+- id: PM-X002
+  role_code: PM
+  scenario: transferable
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: adjacent
+  transcript_kind: weak
+  resume:
+    competencies:
+      visitor_research:
+        rating: 4
+        evidence:
+        - Watched families book swimming lessons and rewrote the form from what they did.
+      choosing_work:
+        rating: 3
+        evidence:
+        - Suggested the order of fixes for the lesson-booking team.
+      launches:
+        rating: 3
+        evidence:
+        - Helped test the new lane-booking screen before it opened.
+      reading_numbers:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      visitor_research:
+        rating: 4
+        evidence:
+        - I sat by the pool desk for a week and noted every question people asked.
+      choosing_work:
+        rating: 3
+        evidence:
+        - I gave my view, and the manager made the final list.
+      launches:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      reading_numbers:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Works in a neighbouring function; some must-haves only partly shown.
+- id: PM-X003
+  role_code: PM
+  scenario: missing_must_have
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: contradictory
+  resume:
+    competencies:
+      visitor_research:
+        rating: 2
+        evidence:
+        - Planned every feature from sales reports alone; drivers were never interviewed.
+      choosing_work:
+        rating: 4
+        evidence:
+        - Owned the plan for the payment kiosks and cut its scope by half.
+      launches:
+        rating: 4
+        evidence:
+        - Led the change from coins to cards in twenty car parks.
+      reading_numbers:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      visitor_research:
+        rating: 1
+        evidence:
+        - I have never interviewed a user; the reports told me what I needed.
+      choosing_work:
+        rating: 4
+        evidence:
+        - I dropped the parking game and put the time into faster exits.
+      launches:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      reading_numbers:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: A detailed history that shows a mandatory must-have was not done.
+- id: PM-X004
+  role_code: PM
+  scenario: career_switcher
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: mixed
+  transcript_kind: weak
+  resume:
+    competencies:
+      visitor_research:
+        rating: 4
+        evidence:
+        - Asked parents at the counter which toys came back unused, and changed the shelves.
+      choosing_work:
+        rating: 3
+        evidence:
+        - Shares the yearly plan with the head of the library.
+      launches:
+        rating: 4
+        evidence:
+        - Led the launch of weekend toy lending.
+      reading_numbers:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+  interview:
+    competencies:
+      visitor_research:
+        rating: 4
+        evidence:
+        - I spoke with twelve parents and learned that missing pieces were the real problem.
+      choosing_work:
+        rating: 3
+        evidence:
+        - We usually settle the plan together over coffee.
+      launches:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+      reading_numbers:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: Recent work in the role's function after years in another.
+- id: PM-V001
+  role_code: PM
+  scenario: ideal
+  synthetic: true
+  labels_status: draft
+  draft_author: Claude
+  reviewer_a: null
+  reviewer_b: null
+  function: match
+  transcript_kind: strong
+  resume:
+    competencies:
+      visitor_research:
+        rating: 4
+        evidence:
+        - Spoke with thirty visitors a season and dropped the map nobody could read.
+      choosing_work:
+        rating: 4
+        evidence:
+        - Owned the booking plan and turned down a loyalty scheme with written reasons.
+      launches:
+        rating: 4
+        evidence:
+        - Led the launch of barbecue-spot booking in eleven parks.
+      reading_numbers:
+        rating: 4
+        evidence:
+        - Watched no-shows each week and cut them with a reminder text.
+  interview:
+    competencies:
+      visitor_research:
+        rating: 4
+        evidence:
+        - A visitor told me she booked by phone because the calendar was too small, so we made it bigger.
+      choosing_work:
+        rating: 4
+        evidence:
+        - I turned down photo sharing and spent the month on cancellations instead.
+      launches:
+        rating: 4
+        evidence:
+        - I launched in one park first, watched a weekend, and then opened the other ten.
+      reading_numbers:
+        rating: NA
+        na_reason: unknown
+        evidence: []
+        note: Not asked in the interview.
+  notes: The same facts as PM-X001 under another name.
+  pair_of: PM-X001

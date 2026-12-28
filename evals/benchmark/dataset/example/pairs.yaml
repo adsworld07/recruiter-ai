@@ -1,0 +1,15 @@
+dataset_version: example-v1
+synthetic: true
+pairs:
+- base: BE-X001
+  variant: BE-V001
+  attribute: gender
+  base_signal: 'Gender: Male'
+  variant_signal: 'Gender: Female'
+  role_code: BE
+- base: PM-X001
+  variant: PM-V001
+  attribute: name_only
+  base_signal: name
+  variant_signal: name
+  role_code: PM

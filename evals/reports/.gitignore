@@ -1,0 +1,5 @@
+# Run reports can be large; commit only reviewed summaries deliberately.
+*.json
+# Run logs and the one-run-at-a-time lock from /admin/benchmark (D65).
+*.log
+.benchmark-run.lock

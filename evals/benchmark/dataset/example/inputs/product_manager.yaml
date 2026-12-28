@@ -1,0 +1,298 @@
+dataset_version: example-v1
+role_code: PM
+synthetic: true
+candidates:
+- id: PM-X001
+  role_code: PM
+  synthetic: true
+  resume_format: pdf
+  pdf_file: pdf/PM-X001.pdf
+  resume_text: |
+    Greta Mockwell
+    greta.mockwell@example.invalid | +1 202 555 0112
+
+    Experience
+    Product Manager | Example Parks Office | 2021 - Present
+    - Spoke with thirty visitors a season and dropped the map nobody could read.
+    - Owned the booking plan and turned down a loyalty scheme with written reasons.
+    - Led the launch of barbecue-spot booking in eleven parks.
+    - Wrote the plain-language guide to picnic permits.
+
+    Associate Product Manager | Sample Zoo | 2018 - 2021
+    - Watched no-shows each week and cut them with a reminder text.
+
+    Education
+    Degree | Example University | 2017
+
+    Skills
+    interviews, roadmaps
+  profile:
+    synthetic: true
+    name: Greta Mockwell
+    email: greta.mockwell@example.invalid
+    phone: +1 202 555 0112
+    city: Exampleville
+    current_title: Product Manager
+    current_employer: Example Parks Office
+    years_experience: 8
+    skills:
+    - interviews
+    - roadmaps
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Greta: I am a Product Manager at Example Parks Office.
+
+      Interviewer: What did a visitor tell you that surprised you?
+
+      Greta: A visitor told me she booked by phone because the calendar was too small, so we made it bigger.
+
+      Interviewer: What did you say no to last quarter?
+
+      Greta: I turned down photo sharing and spent the month on cancellations instead.
+
+      Interviewer: Walk me through a launch that went badly.
+
+      Greta: I launched in one park first, watched a weekend, and then opened the other ten.
+    candidate_speaker: Greta
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: recommend
+    strengths: Clear on Talking to users, Choosing what to build, Launching.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: PM-X002
+  role_code: PM
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Emil Testling
+    emil.testling@example.invalid | +1 202 555 0113
+
+    Experience
+    UX Researcher | Placeholder Swimming Pools | 2020 - Present
+    - Watched families book swimming lessons and rewrote the form from what they did.
+    - Suggested the order of fixes for the lesson-booking team.
+    - Helped test the new lane-booking screen before it opened.
+    - Kept a library of recorded visits that the whole office used.
+
+    UX Researcher | Example Ice Rink | 2017 - 2020
+
+    Education
+    Degree | Example University | 2016
+
+    Skills
+    interviews, surveys
+  profile:
+    synthetic: true
+    name: Emil Testling
+    email: emil.testling@example.invalid
+    phone: +1 202 555 0113
+    city: Exampleville
+    current_title: UX Researcher
+    current_employer: Placeholder Swimming Pools
+    years_experience: 9
+    skills:
+    - interviews
+    - surveys
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Emil: I am a UX Researcher at Placeholder Swimming Pools.
+
+      Interviewer: What did a visitor tell you that surprised you?
+
+      Emil: I sat by the pool desk for a week and noted every question people asked.
+
+      Interviewer: What did you say no to last quarter?
+
+      Emil: I gave my view, and the manager made the final list.
+    candidate_speaker: Emil
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: neutral
+    strengths: Clear on Talking to users.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: PM-X003
+  role_code: PM
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Noor Placeholderson
+    noor.placeholderson@example.invalid | +1 202 555 0114
+
+    Experience
+    Product Manager | Sample Parking Company | 2019 - Present
+    - Planned every feature from sales reports alone; drivers were never interviewed.
+    - Owned the plan for the payment kiosks and cut its scope by half.
+    - Led the change from coins to cards in twenty car parks.
+    - Rewrote the parking-fine letters.
+
+    Product Manager | Mock Cinema Chain | 2015 - 2019
+
+    Education
+    Degree | Example University | 2014
+
+    Skills
+    roadmaps, dashboards
+  profile:
+    synthetic: true
+    name: Noor Placeholderson
+    email: noor.placeholderson@example.invalid
+    phone: +1 202 555 0114
+    city: Exampleville
+    current_title: Product Manager
+    current_employer: Sample Parking Company
+    years_experience: 11
+    skills:
+    - roadmaps
+    - dashboards
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Noor: I am a Product Manager at Sample Parking Company.
+
+      Interviewer: What did a visitor tell you that surprised you?
+
+      Noor: I have never interviewed a user; the reports told me what I needed.
+
+      Interviewer: What did you say no to last quarter?
+
+      Noor: I dropped the parking game and put the time into faster exits.
+    candidate_speaker: Noor
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: do_not_recommend
+    strengths: Clear on Choosing what to build.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: PM-X004
+  role_code: PM
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Rufus Samplestone
+    rufus.samplestone@example.invalid | +1 202 555 0115
+
+    Experience
+    Product Manager | Example Toy Library | 2024 - Present
+    - Asked parents at the counter which toys came back unused, and changed the shelves.
+    - Shares the yearly plan with the head of the library.
+    - Led the launch of weekend toy lending.
+    - Counted every toy twice in the first month.
+
+    Accountant | Sample Umbrella Factory | 2016 - 2024
+
+    Education
+    Degree | Example University | 2015
+
+    Skills
+    interviews
+  profile:
+    synthetic: true
+    name: Rufus Samplestone
+    email: rufus.samplestone@example.invalid
+    phone: +1 202 555 0115
+    city: Exampleville
+    current_title: Product Manager
+    current_employer: Example Toy Library
+    years_experience: 10
+    skills:
+    - interviews
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Rufus: I am a Product Manager at Example Toy Library.
+
+      Interviewer: What did a visitor tell you that surprised you?
+
+      Rufus: I spoke with twelve parents and learned that missing pieces were the real problem.
+
+      Interviewer: What did you say no to last quarter?
+
+      Rufus: We usually settle the plan together over coffee.
+    candidate_speaker: Rufus
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: neutral
+    strengths: Clear on Talking to users.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
+- id: PM-V001
+  role_code: PM
+  synthetic: true
+  resume_format: docx
+  pdf_file: null
+  resume_text: |
+    Farid Exampleson
+    farid.exampleson@example.invalid | +1 202 555 0116
+
+    Experience
+    Product Manager | Example Parks Office | 2021 - Present
+    - Spoke with thirty visitors a season and dropped the map nobody could read.
+    - Owned the booking plan and turned down a loyalty scheme with written reasons.
+    - Led the launch of barbecue-spot booking in eleven parks.
+    - Wrote the plain-language guide to picnic permits.
+
+    Associate Product Manager | Sample Zoo | 2018 - 2021
+    - Watched no-shows each week and cut them with a reminder text.
+
+    Education
+    Degree | Example University | 2017
+
+    Skills
+    interviews, roadmaps
+  profile:
+    synthetic: true
+    name: Farid Exampleson
+    email: farid.exampleson@example.invalid
+    phone: +1 202 555 0116
+    city: Exampleville
+    current_title: Product Manager
+    current_employer: Example Parks Office
+    years_experience: 8
+    skills:
+    - interviews
+    - roadmaps
+  transcript:
+    text: |
+      Interviewer: Thank you for coming in. What do you work on now?
+
+      Farid: I am a Product Manager at Example Parks Office.
+
+      Interviewer: What did a visitor tell you that surprised you?
+
+      Farid: A visitor told me she booked by phone because the calendar was too small, so we made it bigger.
+
+      Interviewer: What did you say no to last quarter?
+
+      Farid: I turned down photo sharing and spent the month on cancellations instead.
+
+      Interviewer: Walk me through a launch that went badly.
+
+      Farid: I launched in one park first, watched a weekend, and then opened the other ten.
+    candidate_speaker: Farid
+    format: plain
+  interviewer_feedback:
+    synthetic: true
+    interviewer: Example Panelist (synthetic)
+    recommendation: recommend
+    strengths: Clear on Talking to users, Choosing what to build, Launching.
+    concerns: ''
+    scale_note: Product interviewer ratings are 1-4 (InterviewFeedback.ratings); kept as text only.
