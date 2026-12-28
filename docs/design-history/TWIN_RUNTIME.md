@@ -1,7 +1,7 @@
 # Twin Runtime — Recruiter AI
 
 > The original design, written before the code. Names and scope have moved on ("slice 1" was the first version built).
-> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](ARCHITECTURE.md).
+> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 One intelligence entity: the **Recruiter Twin**. Internal engines are capabilities, not product personalities.
 
@@ -94,7 +94,7 @@ Requirement-aware. Produces RequirementJudgment objects with evidence_ids. Must 
 
 Combines judgments with a **deterministic eligibility gate**, then optional LLM synthesis for recruiter-facing reason and next action **inside the allowed set**.
 
-See `DECISION_MODEL.md`.
+See `../DECISION_MODEL.md`.
 
 ## Action Planner + Policy + Tools
 

@@ -1,7 +1,7 @@
 # Tool Model — Recruiter AI
 
 > The original design, written before the code. Names and scope have moved on ("slice 1" was the first version built).
-> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](ARCHITECTURE.md).
+> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 The Twin interacts with the world through tools. Tools are not the intelligence.
 

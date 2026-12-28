@@ -1,7 +1,7 @@
 # FRONTEND SEARCH ROOM SPEC
 
 > The original design, written before the code. Names and scope have moved on ("slice 1" was the first version built).
-> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](ARCHITECTURE.md).
+> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## 1. Product Intent
 The Search Room is the core AI workspace for recruiters to interact with their Recruiter Twin. It is not a passive analytics dashboard nor a traditional ATS pipeline. It is an active workspace where the recruiter understands the Twin's investigations, reviews judgments based on evidence, and takes action when the Twin requests human attention.

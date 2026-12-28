@@ -1,7 +1,7 @@
 # Domain Model — Recruiter AI
 
 > The original design, written before the code. Names and scope have moved on ("slice 1" was the first version built).
-> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](ARCHITECTURE.md).
+> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 The domain is recruiting, not scoring.
 
@@ -92,7 +92,7 @@ Participation of a person in a hiring goal.
 Intake never sets eligibility. The Twin does.
 
 ### CandidateEvidence
-See `EVIDENCE_MODEL.md`. Append-only. Provenanced. Bound to a requirement when possible; unbound evidence is allowed as observation, never as a silent pass.
+See `../EVIDENCE_MODEL.md`. Append-only. Provenanced. Bound to a requirement when possible; unbound evidence is allowed as observation, never as a silent pass.
 
 ### RequirementJudgment
 The object evaluation actually happens on.
@@ -108,7 +108,7 @@ The object evaluation actually happens on.
 | twin_run_id | |
 
 ### Decision
-See `DECISION_MODEL.md`. Immutable. Created by Twin, recruiter, hiring manager, or system.
+See `../DECISION_MODEL.md`. Immutable. Created by Twin, recruiter, hiring manager, or system.
 
 ### TwinRun
 See `TWIN_RUNTIME.md`. One execution of the loop for a trigger.

@@ -1,34 +1,185 @@
 # Recruiter AI
 
-An open-source hiring workspace that reads each résumé against requirements you have confirmed, and shows the exact
-words behind every finding.
+**An evidence-grounded AI hiring workspace that helps recruiters evaluate candidates, inspect supporting evidence and make
+consistent hiring decisions.**
 
-There is no 0–100 score. The model finds quotes, code checks that each one really is in the résumé, rules sort people
-into groups, and a recruiter makes every decision.
+Recruiter AI explores how agentic AI systems can support complex hiring workflows through evidence-grounded candidate
+evaluation, structured workflows and human oversight. The model reads and quotes. Code checks every quote and applies the
+rules. A recruiter decides.
 
-![A candidate's page: each requirement with the quote that supports it](docs/screenshots/candidate.png)
+<!-- demo:start -->
+![Two-minute demo: a candidate's findings beside the résumé they quote](docs/demo/recruiter-ai-demo.jpg)
+<!-- demo:end -->
+
+<sub>From the demo, recorded in the running application with invented people and live model calls:
+[what it shows, step by step](docs/demo/README.md).</sub>
+
+**Python · FastAPI · PostgreSQL/pgvector · Redis · Gemini · Next.js · TypeScript · Chrome extension**
+
+[Architecture](docs/ARCHITECTURE.md) · [Agent design](docs/AGENT_ARCHITECTURE.md) ·
+[Evidence model](docs/EVIDENCE_MODEL.md) · [Reliability and safety](docs/RELIABILITY_AND_SAFETY.md) ·
+[Tests and evaluation](docs/EVALUATION.md) · [Run it](#run-it-locally)
+
+## The problem
+
+Asking a model "is this person a good fit?" gives a confident answer that nobody can check. It may cite experience that
+isn't in the résumé, treat something unmentioned as something missing, or be steered by a name, an age or a hidden line of
+text. In hiring, those mistakes land on people.
+
+The engineering question here is how much of that can be taken out of the model's hands. The answer this project tries:
+let the model do language, and give verification, rules, state and permission to ordinary code.
 
 ## What it does
 
-- **Sets up a role in conversation.** Describe who you need; confirm the requirements it drafts.
-- **Reads résumés** from uploads, spreadsheets, a public job page, forwarded email, Greenhouse, or the Chrome extension.
-- **Explains itself.** Every requirement is shown as met, partly met, not shown or contradicted, with quotes.
-- **Asks when it doesn't know.** Missing information becomes a question for the candidate, never a mark against them.
-- **Answers questions** about a role's candidates from what has been read: "Who has on-call experience?"
-- **Runs the rest of the process.** Screening questions, interview scheduling and feedback, client shortlists, offers.
-- **Contacts nobody by itself.** Each email is a draft until a recruiter approves its exact text and address.
+- **Creates a role from a conversation.** The model drafts requirements; the recruiter edits and confirms them.
+- **Reads résumés in the background**, from uploads, spreadsheets, a public job page, email, Greenhouse or the extension.
+- **Shows the evidence.** Each requirement is shown, partly shown, not established or contradicted, with the exact words.
+- **Asks when it doesn't know.** A gap becomes one drafted question for a recruiter to approve, not a mark against someone.
+- **Answers questions and compares people**, from what is on record.
+- **Supports the steps after that**: screening answers, interviews, feedback, client shortlists and offers.
 
 | | |
 |---|---|
-| ![A role's candidates, sorted into groups](docs/screenshots/role.png) | ![Asking a question about the candidates of a role](docs/screenshots/chat.png) |
+| ![Candidates sorted into groups, without scores](docs/screenshots/role.png) | ![A drafted question waiting for the recruiter's approval](docs/screenshots/approval.png) |
+| Groups, not scores | Nothing is sent before approval |
 
-The screenshots show invented people. The app calls its assistant "your Twin".
+## System architecture
 
-## Try it
+```mermaid
+flowchart LR
+  W["Web app<br/>Next.js"] --> A["API<br/>FastAPI"]
+  X["Chrome extension"] --> A
+  A --> D[("PostgreSQL<br/>+ pgvector")]
+  A --> Q[("Redis")]
+  Q --> K["Worker<br/>ARQ"]
+  K --> D
+  A --> G["LLM gateway"]
+  K --> G
+  G --> M["Gemini"]
+```
+
+A modular monolith: the API and worker are one Python codebase and two processes. PostgreSQL holds all state, including job
+state; the queue carries only ids, so losing Redis loses no candidate. Every language-model call passes one gateway
+that enforces a schema, a time limit and a daily budget, and records the call without its text.
+[Full architecture and data flow](docs/ARCHITECTURE.md)
+
+## Agent architecture and execution flow
+
+The assistant is a **controlled workflow with model calls inside it**. Code chooses each step; the model never picks its own
+tools.
+
+```mermaid
+flowchart TB
+  A["Extract text<br/>separate limited process"] --> B["Propose quotes"]
+  B --> C["Find each quote<br/>in the source"]
+  C --> D["Judge each requirement<br/>identity masked"]
+  D --> E["Second reading<br/>of any negative must-have"]
+  E --> F["Contracts, eligibility, group"]
+  F --> G["Draft one question<br/>if a must-have is unclear"]
+  F --> H["Recruiter decides"]
+  G --> H
+  classDef model fill:#dbeafe,stroke:#2563eb,color:#111
+  classDef code fill:#f3f4f6,stroke:#6b7280,color:#111
+  classDef person fill:#dcfce7,stroke:#16a34a,color:#111
+  class B,D,E,G model
+  class A,C,F code
+  class H person
+```
+
+<sub>Blue: model. Grey: deterministic code. Green: a person.</sub>
+
+Stages are saved one by one, so a crashed run resumes where it stopped. The chat works the same way: the model may name what
+is being asked, typed Python functions fetch the answer from the recruiter's own workspace, and a sentence that says more
+than the record is dropped. This is tool use with the choice constrained, **not provider function calling**.
+[Stages, retries and boundaries](docs/AGENT_ARCHITECTURE.md)
+
+## Evidence-grounded evaluation
+
+- **Quotes are located, not trusted.** A quote must be found in the stored text, and is kept with its character positions.
+  If it isn't found, it can't support anything ([`segmentation.py`](apps/api/src/recruiter_ai/intelligence/segmentation.py)).
+- **Unknown is a result.** Silence never counts as a "no". Ruling someone out needs words that say so, twice.
+- **No total score.** A total hides which requirement failed and lets a nice-to-have make up for a must-have.
+- **Protected details are masked** by pattern before the model reads, and names and contacts before it judges
+  ([`fairness.py`](apps/api/src/recruiter_ai/intelligence/fairness.py)).
+- **The whole résumé is read, not retrieved chunks.** With top-k retrieval, a missed section looked like missing
+  experience. The pgvector hybrid search is built and tested, but no screen uses it yet.
+
+[Evidence model](docs/EVIDENCE_MODEL.md) · [Decision rules](docs/DECISION_MODEL.md)
+
+## Human-in-the-loop decisions
+
+| The model can | Only a recruiter can |
+|---|---|
+| Propose requirements, quotes and findings | Confirm requirements |
+| Draft a question or a message | Approve its exact text and address |
+| Explain a finding | Shortlist, hold or reject, with a reason |
+
+Approval is recorded, and checked again just before sending. If the text or address has changed, nothing is sent. The one
+automatic email, "application received", uses wording the recruiter approved for that role. A decision is stored beside the
+model's read, never over it.
+
+## Backend and frontend
+
+**Backend.** Async FastAPI and SQLAlchemy, Pydantic models at every boundary, 59 Alembic migrations, repositories bound to one
+workspace, and an ARQ worker with leases, bounded retries and recovery sweeps.
+
+**Frontend.** Next.js App Router and React with typed API access through a same-origin proxy, so the session stays in an
+HTTP-only cookie. Chat streams over server-sent events, and lists update while résumés are read.
+
+**Extension.** A Manifest V3 popup with one permission, `storage`. It is a form that adds a person; it reads no web page.
+
+| Path | What |
+|---|---|
+| [`apps/api/`](apps/api) | API and worker |
+| [`apps/web/`](apps/web) | Recruiter app and public candidate pages |
+| [`apps/extension/`](apps/extension) | Chrome extension |
+| [`evals/`](evals) | Evaluation harnesses with small invented examples |
+| [`infra/terraform/`](infra/terraform) | An example AWS design. Never applied |
+
+## Reliability and security
+
+- Files from strangers are parsed in a separate process with time, page, size and (on Linux) memory limits.
+- Rows are committed before jobs are queued. Lost jobs are found again, and duplicates do nothing.
+- Résumé text reaches the model labelled as data. More to the point, the model has no tool to misuse.
+- Workspace isolation is enforced and tested in the application, not in the database.
+- Personal data can be exported and erased, and logs hold no résumé text.
+
+[Each safeguard with its tests, and what is missing](docs/RELIABILITY_AND_SAFETY.md)
+
+## Tests and evaluation
+
+**Code:** 3,204 API tests (972 of them against a real PostgreSQL), 915 web and 69 extension tests. They use a scripted model.
+
+**AI judgment**, measured with the real model on the invented examples in this repository, 29 December 2026:
+
+| | Result |
+|---|---|
+| Quotes marked as verified that are in the source | 302 of 302 |
+| Outcome matches the draft label, Benchmark Lab | 14/15 résumé only, 15/16 with interview |
+| Outcome matches the draft label, Twin Lab (6 cases, 3 runs each) | 11/18 |
+| Suitable people wrongly ruled out | 1 of 38 reads |
+
+**This is not an accuracy claim.** The sets are tiny, the people are invented, and an AI model drafted the labels, which
+no person has reviewed. A quote being real doesn't mean it was read correctly: the one wrong rejection rests on a real
+quote. [Method, intervals and every miss explained](docs/EVALUATION.md)
+
+## Technology
+
+| Area | Used |
+|---|---|
+| Backend | Python 3.12, FastAPI, Pydantic 2, SQLAlchemy 2 (async), Alembic, ARQ |
+| Data | PostgreSQL 16 with pgvector, Redis 7, local disk or S3 |
+| AI | Google Gemini (`gemini-3.5-flash-lite` by default) with JSON-schema output |
+| Frontend | Next.js 16, React 19, TypeScript, plain CSS |
+| Extension | Chrome Manifest V3, TypeScript, Vite |
+| Quality | pytest, Vitest, Ruff, GitHub Actions, gitleaks, Docker Compose |
+
+## Run it locally
 
 You need Docker with Compose 2.20 or newer, and about 6 GB of memory for it.
 
 ```bash
+git clone https://github.com/adsworld07/recruiter-ai.git && cd recruiter-ai
 cp .env.example .env
 # In .env, set SECRET_KEY to the output of: openssl rand -hex 32
 docker compose up -d --build
@@ -36,7 +187,10 @@ docker compose exec api alembic upgrade head
 ```
 
 Open <http://localhost:3000> and create a workspace, or load the sample data below. The worker logs errors about missing
-tables until the last command has run. If port 5432 is taken, set `POSTGRES_HOST_PORT` in `.env`.
+tables until the last command has run.
+
+Already running PostgreSQL on this machine? Set `POSTGRES_HOST_PORT=5442` in `.env` before starting, and use that port in the
+sample-data command below. Docker may not warn you about the clash.
 
 ### Add a Gemini key
 
@@ -69,82 +223,39 @@ DATABASE_URL=postgresql+asyncpg://recruiter_ai:recruiter_ai_dev_secret@127.0.0.1
 
 These accounts exist only in a database you seed. Never seed one that others can reach.
 
-### A five-minute demo
+### Try it
 
-1. Sign in as `recruiter@demo.example` and look at **Home** and a role's **Candidates**. The sample people have groups and
-   decisions, but no résumé files.
-2. With a Gemini key, choose **New role**, describe a backend engineer, and confirm the requirements.
-3. Open the role, choose **Add candidates**, and upload the invented résumés in
-   [`evals/benchmark/dataset/example/pdf/`](evals/benchmark/dataset/example/pdf): one backend engineer, one product
-   manager. Reading takes under a minute. Only the engineer should come out as a strong match.
-4. Open a candidate: each finding shows its quote. Then choose **Ask your Twin** and try "Who has on-call experience?"
+1. Choose **New role**, describe a backend engineer, and confirm the requirements.
+2. Choose **Add candidates** and upload the invented résumés in
+   [`evals/benchmark/dataset/example/pdf/`](evals/benchmark/dataset/example/pdf). Reading takes under a minute.
+3. Open a candidate to see the quotes, then **Ask your Twin**: "Who has on-call experience?"
 
-## How it is built
+Running without Docker, the tests, migrations and the extension: [local development](docs/LOCAL_DEVELOPMENT.md).
 
-```mermaid
-flowchart LR
-  W["Web app<br/>Next.js 16, React 19"] --> A["API<br/>FastAPI, Python 3.12"]
-  X["Chrome extension<br/>Manifest V3"] --> A
-  A --> D[("PostgreSQL 16<br/>pgvector")]
-  A --> Q[("Redis 7")] --> K["Worker<br/>ARQ"]
-  K --> D
-  K --> G["Gemini"]
-  A --> G
-```
+## Known limitations and next steps
 
-| Path | What |
+| Limitation | Next step |
 |---|---|
-| [`apps/api/`](apps/api) | API and background worker |
-| [`apps/web/`](apps/web) | Recruiter app and public candidate pages |
-| [`apps/extension/`](apps/extension) | A toolbar form for adding a person. It reads no web page |
-| [`evals/`](evals) | Harnesses that measure the AI's judgment, with small invented examples |
-| [`infra/terraform/`](infra/terraform) | An example AWS design. It has never been applied |
-| [`docs/`](docs) | Architecture, principles and setup |
+| Accuracy on real candidates is unknown | Labels from independent reviewers, and a held-out set |
+| A real quote can still be misread | Measure how well the second reading works; try a stronger model for it |
+| Vectors are stored but unused, and a failed embedding call fails the read | Make embedding optional; use hybrid search across people |
+| No bias audit; masking is by pattern | Many more paired résumés, and an outside review |
+| No automated browser test | Turn the demo path into an end-to-end test |
+| Workspaces are separated in code only | PostgreSQL row-level security |
+| Never deployed from this repository or load-tested. No tracing | OpenTelemetry and a load test |
+| Email, calendars and Greenhouse tested only against simulated replies | Sandbox accounts |
+| Scanned résumés aren't read | OCR, with the same quote checks |
 
-The engineering worth a look:
+One dependency advisory (Pillow, moderate) has no fix yet: [why it is accepted](docs/THIRD_PARTY_RISKS.md). Laws on automated
+hiring tools and candidate data differ by country, and using this lawfully is for you to check.
 
-- **Quotes are verified, not trusted.** A quote that is not in the résumé word for word is dropped
-  ([`verifier.py`](apps/api/src/recruiter_ai/intelligence/verifier.py)).
-- **Rules, not the model, decide who is eligible**
-  ([`eligibility.py`](apps/api/src/recruiter_ai/intelligence/eligibility.py)). A negative on a must-have gets a second,
-  independent reading first.
-- **Protected characteristics, names and contact details are masked** before the model judges anyone
-  ([`fairness.py`](apps/api/src/recruiter_ai/intelligence/fairness.py)).
-- **Résumés are opened in a separate, limited process**, so a hostile file cannot stop the worker
-  ([`file_reader.py`](apps/api/src/recruiter_ai/intelligence/file_reader.py)).
-- **Work survives crashes.** Jobs are queued after the commit, retried, and found again when lost.
-- **Erasure is checked.** A nightly job looks for anything left about people who were erased.
+## About this project
 
-More: [architecture](docs/ARCHITECTURE.md) · [principles](docs/PRODUCT_PRINCIPLES.md) ·
-[evidence](docs/EVIDENCE_MODEL.md) · [decisions](docs/DECISION_MODEL.md) · [security](docs/SECURITY.md)
+An independent engineering project by **Aditya Bastawad**, who owns its problem definition, system design, technical
+decisions and implementation. AI coding tools were used along the way. The reasoning behind the main choices is in the
+[decision records](docs/ADR), and the early plans, including what changed, in [design history](docs/design-history/README.md).
 
-## Tests
-
-The API's tests need PostgreSQL with pgvector and Redis, and **empty the database they are given**; the
-[setup guide](docs/LOCAL_DEVELOPMENT.md#tests) shows how to give them their own. They need no API key.
-
-```bash
-(cd apps/api && .venv/bin/python -m pytest -q)
-(cd apps/web && npm ci && npm run build && npm run typecheck && npm test)
-(cd apps/extension && npm ci && npm run typecheck && npm test)
-```
-
-The same guide covers running without Docker, migrations, the extension and the optional email and calendar services.
-
-## Known limitations
-
-- **Accuracy is unproven.** It has been measured only on invented résumés, against labels an AI model drafted. That set is
-  not here; the examples in `evals/` show the format and measure nothing. Do not rely on it alone to decide about people.
-- Scanned résumés are not read (there is no OCR); they go to the recruiter unread.
-- Email, calendars and Greenhouse have been tested against recorded or simulated responses, not live accounts.
-- Gemini is the only AI provider that can be switched on.
-- Workspaces are kept apart by the application, not by database row-level security.
-- One known dependency advisory (Pillow, moderate) has no fix yet; [why it does not apply](docs/THIRD_PARTY_RISKS.md).
-- Laws on automated hiring tools and candidates' data differ by country. Whether your use is lawful is for you to check.
-
-## Contributing
-
-Bug reports and questions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and report security problems
+Issues and questions are welcome: [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems
 [privately](docs/SECURITY.md#reporting-a-vulnerability).
 
 ## Licence
@@ -155,7 +266,5 @@ its source. The licence gives no right to the Recruiter AI name or mark.
 
 Fonts, logos and packages keep their own terms: see [third-party notices](THIRD_PARTY_NOTICES.md) and
 [third-party services](docs/THIRD_PARTY_RISKS.md).
-
-Created by Aditya Bastawad.
 
 <sub>Codes such as `D30`, `G-18` or `F7` in comments name past design decisions and findings. That log is not public.</sub>

@@ -1,7 +1,7 @@
 # Initial database model — Recruiter AI
 
 > The original design, written before the code. Names and scope have moved on ("slice 1" was the first version built).
-> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](ARCHITECTURE.md).
+> Where this page and the code differ, the code is right. Start with [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 PostgreSQL 16. UUID primary keys. `organization_id` on every tenant table. Timestamps `timestamptz`. Soft-delete only where legally required; TwinRuns and Decisions are retained.
 
