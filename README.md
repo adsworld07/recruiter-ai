@@ -1,6 +1,5 @@
 
 
-https://github.com/user-attachments/assets/993b2b8e-e261-4a43-b485-e1b40fb95990
 
 # Recruiter AI
 
