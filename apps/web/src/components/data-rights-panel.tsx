@@ -137,7 +137,7 @@ export function DataRightsPanel({
       )}
 
       {message && (
-        <p role="status" style={{ marginTop: "10px", color: "var(--color-text-secondary)" }}>
+        <p role="status" style={{ marginTop: "10px", color: "var(--text-2)" }}>
           {message}
         </p>
       )}

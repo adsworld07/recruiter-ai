@@ -32,7 +32,7 @@ export default function ApplicationPage() {
     <AppShell>
       {/* The candidate's name is the panel's heading; this names the page for screen readers. */}
       <h1 className="sr-only">Candidate details</h1>
-      <nav aria-label="Breadcrumb" className="crumbs">
+      <nav aria-label="Breadcrumb" className="crumbs record-crumbs">
         <Link href="/candidates">People</Link>
         {hiringGoalId && (
           <>

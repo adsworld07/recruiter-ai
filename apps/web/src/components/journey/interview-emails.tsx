@@ -66,11 +66,11 @@ export function InterviewEmails({ messages, onChanged, agreed = null }: {
   };
 
   return (
-    <section aria-label="Emails for this interview" style={{ marginTop: "20px", paddingTop: "20px", borderTop: "1px solid var(--color-border)" }}>
+    <section aria-label="Emails for this interview" style={{ marginTop: "20px", paddingTop: "20px", borderTop: "1px solid var(--rule)" }}>
       <div style={{ fontSize: "15px", fontWeight: 500 }}>
         {first ? "Review the emails, then approve them together" : "Also tell them by email?"}
       </div>
-      <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "4px 0 12px", overflowWrap: "anywhere" }}>
+      <div style={{ fontSize: "13px", color: "var(--text-2)", margin: "4px 0 12px", overflowWrap: "anywhere" }}>
         To {to || "no email address"}{messages[0].from_label ? ` · from ${messages[0].from_label}` : ""}{messages[0].reply_to ? ` · replies go to ${messages[0].reply_to}` : ""}
       </div>
       {messages.map((m) => {
@@ -80,7 +80,7 @@ export function InterviewEmails({ messages, onChanged, agreed = null }: {
             : tooSoon(m) ? { ...base, when: "Not needed: the interview is less than a day away" } : base;
         const on = !left.has(m.id);
         return (
-          <fieldset key={m.id} disabled={busy} style={{ border: "none", borderTop: "1px solid var(--color-border-subtle)", margin: 0, padding: "12px 0" }}>
+          <fieldset key={m.id} disabled={busy} style={{ border: "none", borderTop: "1px solid var(--rule)", margin: 0, padding: "12px 0" }}>
             <legend style={{ float: "left", width: "100%", padding: 0, marginBottom: "8px", fontSize: "14px", fontWeight: 500 }}>
               {m.kind === "interview_invitation" ? copy.title : (
                 <label style={{ display: "inline-flex", gap: "8px", alignItems: "center", cursor: "pointer" }}>
@@ -91,7 +91,7 @@ export function InterviewEmails({ messages, onChanged, agreed = null }: {
                   {copy.title}
                 </label>
               )}
-              <span style={{ fontWeight: 400, color: "var(--color-text-tertiary)", fontSize: "13px" }}> · {copy.when}</span>
+              <span style={{ fontWeight: 400, color: "var(--text-3)", fontSize: "13px" }}> · {copy.when}</span>
             </legend>
             {on && (
               <div style={{ clear: "both" }}>
@@ -104,8 +104,8 @@ export function InterviewEmails({ messages, onChanged, agreed = null }: {
                   onChange={(e) => { setConfirming(false); setText((t) => ({ ...t, [m.id]: { ...of(m), body: e.target.value } })); }}
                 />
                 {m.fixed_block && (
-                  <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", color: "var(--color-text-secondary)", background: "var(--color-surface-sunken)", padding: "8px 10px", borderRadius: "var(--radius-md)", marginTop: "6px" }}>
-                    <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)" }}>Added by Recruiter AI {aroundSignOff(of(m).body)[1] ? "above your sign-off" : "below your message"}</div>
+                  <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", color: "var(--text-2)", background: "var(--well)", padding: "8px 10px", borderRadius: "var(--round)", marginTop: "6px" }}>
+                    <div style={{ fontSize: "12px", color: "var(--text-3)" }}>Added by Recruiter AI {aroundSignOff(of(m).body)[1] ? "above your sign-off" : "below your message"}</div>
                     {agreed?.label ? m.fixed_block.replace(CHOSEN_TIME, agreed.label) : m.fixed_block}{ADDED[m.kind] ?? ""}
                   </div>
                 )}
@@ -117,9 +117,9 @@ export function InterviewEmails({ messages, onChanged, agreed = null }: {
           </fieldset>
         );
       })}
-      {error && <div role="alert" style={{ fontSize: "13px", color: "var(--color-danger)", marginBottom: "8px" }}>{error}</div>}
+      {error && <div role="alert" style={{ fontSize: "13px", color: "var(--danger)", marginBottom: "8px" }}>{error}</div>}
       {confirming ? (
-        <div role="group" aria-label="Confirm sending" style={{ fontSize: "13px", padding: "10px 12px", borderRadius: "var(--radius-md)", border: "1px solid var(--color-accent)", background: "var(--color-surface-sunken)" }}>
+        <div role="group" aria-label="Confirm sending" style={{ fontSize: "13px", padding: "10px 12px", borderRadius: "var(--round)", border: "1px solid var(--action)", background: "var(--well)" }}>
           This approves the exact {going.length === 1 ? "email" : "emails"} above for <strong>{to}</strong>.
           {first ? " The invitation goes out now." : ""} A sent email can&apos;t be recalled.
           <div style={{ display: "flex", gap: "8px", marginTop: "8px", flexWrap: "wrap" }}>

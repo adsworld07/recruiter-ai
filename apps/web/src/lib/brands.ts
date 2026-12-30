@@ -1,5 +1,5 @@
 /**
- * The one registry of external products Recruiter AI names in its interface (D60, proposed).
+ * The one registry of external products Recruiter AI names in its interface.
  *
  * Every <BrandLogo> reads from here, so an unknown brand is a type error. A brand is
  * "approved" only when we hold the owner's own file AND the owner's published rules

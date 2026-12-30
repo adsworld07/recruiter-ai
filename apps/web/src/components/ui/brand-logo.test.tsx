@@ -4,7 +4,7 @@ import { BRAND_IDS, assetUrl } from "@/lib/brands";
 import black from "@/assets/brands/github-invertocat-black.svg";
 import white from "@/assets/brands/github-invertocat-white.svg";
 
-describe("BrandLogo (D60)", () => {
+describe("BrandLogo", () => {
   it("is announced by name when it stands alone", () => {
     render(<BrandLogo brand="github" title="GitHub" />);
     const img = screen.getByRole("img", { name: "GitHub" });

@@ -77,7 +77,7 @@ export default function PreferencesSection() {
     return (
       <div className={styles.panel} style={{ textAlign: "center", padding: "48px" }}>
         <Loader2 size={24} className={styles.navIcon} style={{ animation: "spin 1s linear infinite" }} />
-        <p style={{ marginTop: "12px", color: "var(--color-text-secondary)" }}>Loading application preferences...</p>
+        <p style={{ marginTop: "12px", color: "var(--text-2)" }}>Loading application preferences...</p>
       </div>
     );
   }

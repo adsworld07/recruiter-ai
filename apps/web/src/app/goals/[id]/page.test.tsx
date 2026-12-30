@@ -18,13 +18,13 @@ vi.mock("@/components/app-shell", () => ({ default: ({ children }: { children: R
 vi.mock("@/components/hiring-workspace/workspace-header", () => ({ WorkspaceHeader: () => null }));
 vi.mock("@/components/hiring-workspace/candidates-tab", () => ({ CandidatesTab: () => <p>list</p> }));
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ showToast: vi.fn() }) }));
-vi.mock("@/components/search-room-twin/twin-panel", () => ({ TwinPanel: () => null }));
-vi.mock("@/components/search-room-twin/hooks/use-twin-chat", () => ({ TwinChatProvider: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("@/components/search-room-assistant/assistant-panel", () => ({ AssistantPanel: () => null }));
+vi.mock("@/components/search-room-assistant/hooks/use-assistant-chat", () => ({ AssistantChatProvider: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 vi.mock("@/components/hiring-workspace/role-signals-banner", () => ({ RoleSignalsBanner: () => null }));
-vi.mock("@/components/twin-since-line", () => ({ TwinSinceLine: () => null }));
+vi.mock("@/components/assistant-since-line", () => ({ AssistantSinceLine: () => null }));
 vi.mock("@/lib/use-reading-now", () => ({ useReadingNow: () => null }));
 vi.mock("@/hooks/use-candidate-status-polling", () => ({ useCandidateStatusPolling: () => undefined }));
-vi.mock("@/components/hiring-workspace/twin-tab", () => ({ TwinTab: () => null }));
+vi.mock("@/components/hiring-workspace/assistant-tab", () => ({ AssistantTab: () => null }));
 vi.mock("@/components/hiring-workspace/stale-criteria-banner", () => ({ StaleCriteriaBanner: () => null }));
 vi.mock("@/components/hiring-workspace/scorecard-drawer", () => ({
   ScorecardDrawer: ({ onGoalUpdated }: { onGoalUpdated: (g: api.HiringGoalOut) => void }) => <button onClick={() => onGoalUpdated(goal)}>Save what to look for</button>,

@@ -108,7 +108,7 @@ export function CriteriaEditor({ goal, onSaved, onCancel }: {
           </Button>
         </div>
       )}
-      {error && <p role="alert" style={{ color: "var(--color-danger)", fontSize: "13px" }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--danger)", fontSize: "13px" }}>{error}</p>}
       <div style={{ display: "flex", gap: "8px", marginTop: "12px" }}>
         <Button type="submit" disabled={busy || !named || !hasMustHave}>{busy ? "Saving…" : "Save"}</Button>
         <Button type="button" variant="ghost" disabled={busy} onClick={onCancel}>Cancel</Button>

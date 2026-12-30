@@ -14,7 +14,7 @@ import { StepWords, candidateWords } from "@/components/step-words";
 const LIMIT = 3;
 
 /**
- * The order Home and the Twin use (next_step.in_turn, D42): a client's answer
+ * The order Home and the assistant use (next_step.in_turn, D42): a client's answer
  * first; people waiting for the same kind of step together, the longest wait
  * first; inside a group the list's own order (D52): strongest first, then whoever
  * was added first, then the id. So the box, the list and Home always agree, and
@@ -83,7 +83,7 @@ export function NeedsYouPanel({
           Needs you <span className="hw-needs-count">{people.length === 1 ? "1 person" : `${people.length} people`}</span>
         </h2>
       </div>
-      {error && <div role="alert" style={{ color: "var(--color-danger)", fontSize: "13px" }}>{error}</div>}
+      {error && <div role="alert" style={{ color: "var(--danger)", fontSize: "13px" }}>{error}</div>}
       <ul className="hw-needs-list">
         {shown.map((c) => {
           const item = items.find((i) => i.application_id === c.id && i.resolvable_here && i.kind === c.nextStep?.kind);
@@ -92,7 +92,7 @@ export function NeedsYouPanel({
             <li key={c.id} data-testid="needs-you-item" className="hw-needs-item">
               <span className="hw-needs-text">
                 <strong>{c.displayName}</strong>
-                {/* What the Twin already did, then the one thing left: the same words as Home. */}
+                {/* What the assistant already did, then the one thing left: the same words as Home. */}
                 <span><StepWords words={candidateWords(c)} stacked /></span>
               </span>
               <span className="hw-needs-actions">

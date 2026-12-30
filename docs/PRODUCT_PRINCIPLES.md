@@ -4,7 +4,7 @@ These are engineering constraints, not slogans.
 
 ## What we are building
 
-A Recruiter Twin that owns a hiring goal and works until the role is filled.
+An assistant that owns a hiring goal and works until the role is filled.
 
 The recruiter is the **goal setter and exception handler**, not the operator of a recruiting workflow.
 
@@ -26,19 +26,19 @@ Sophisticated backend. Simple frontend.
 
 Never expose embeddings, model names, prompt internals, agent graphs, or scoring weights as the product.
 
-Show: what the Twin understood, found, knew, did not know, decided, why, and what needs the recruiter.
+Show: what the assistant understood, found, knew, did not know, decided, why, and what needs the recruiter.
 
-Trust = reliable behavior + inspectability. The Twin Timeline is the trust surface.
+Trust = reliable behavior + inspectability. The activity timeline is the trust surface.
 
 ## Evidence over assertion
 
-The Twin may be wrong. It may not pretend.
+The assistant may be wrong. It may not pretend.
 
 Unknown is not rejection. Impressive-adjacent is not the required thing. Semantic similarity is not a hiring decision.
 
 ## Conversation over configuration
 
-Hiring intent is natural language. The Twin maintains the internal requirement model. Ask only when two interpretations would produce different decisions.
+Hiring intent is natural language. The assistant maintains the internal requirement model. Ask only when two interpretations would produce different decisions.
 
 ## Automation over interaction
 
@@ -49,7 +49,7 @@ Three attention levels: silent, digest, attention. Notifications are not the pro
 ## Human as exception handler
 
 ```text
-Set goal → Twin works → exception → recruiter decides → Twin continues
+Set goal → assistant works → exception → recruiter decides → assistant continues
 ```
 
 ## Integrations are capabilities, not the product
@@ -88,17 +88,17 @@ Deterministic: authn/z, schema, tool contracts, policy, idempotency, side effect
 
 ## Quality sentence
 
-> The Twin should know what it knows, know what it does not know, and know what to do about the difference.
+> The assistant should know what it knows, know what it does not know, and know what to do about the difference.
 
 ## Decision test for any change
 
 1. Does this improve hiring outcomes?
 2. Does this reduce recruiter work?
 3. Does this increase trust without exposing machinery?
-4. Does this make the Twin more capable?
+4. Does this make the assistant more capable?
 5. Does this add configuration? Avoid it.
 6. Is the side-effect path deterministic?
-7. Can the Twin explain the action?
+7. Can the assistant explain the action?
 8. Can it admit uncertainty?
 9. Can the action be retried safely?
 10. Does the recruiter need to see this?

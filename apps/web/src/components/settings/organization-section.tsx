@@ -136,7 +136,7 @@ export default function OrganizationSection() {
     return (
       <div className={styles.panel} style={{ textAlign: "center", padding: "48px" }}>
         <Loader2 size={24} className={styles.navIcon} style={{ animation: "spin 1s linear infinite" }} />
-        <p style={{ marginTop: "12px", color: "var(--color-text-secondary)" }}>Loading workspace details...</p>
+        <p style={{ marginTop: "12px", color: "var(--text-2)" }}>Loading workspace details...</p>
       </div>
     );
   }
@@ -267,7 +267,7 @@ export default function OrganizationSection() {
             <p style={{ margin: 0, fontWeight: 500 }}>
               {newLink.kind === "invite" ? "Invitation link" : "Password reset link"} for {newLink.email}
             </p>
-            <p style={{ margin: "4px 0 8px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+            <p style={{ margin: "4px 0 8px", fontSize: "13px", color: "var(--text-2)" }}>
               Send this link to them yourself. It works once, expires in{" "}
               {newLink.kind === "invite" ? "7 days" : "24 hours"}, and is not shown again.
               {newLink.kind === "reset" && " Setting the password signs them out everywhere."}
@@ -313,9 +313,9 @@ export default function OrganizationSection() {
                   <tr key={member.user_id}>
                     <td style={{ fontWeight: 500 }}>
                       {member.name || member.email}
-                      {isYou && <span style={{ fontWeight: 400, color: "var(--color-text-tertiary)" }}> (you)</span>}
+                      {isYou && <span style={{ fontWeight: 400, color: "var(--text-3)" }}> (you)</span>}
                     </td>
-                    <td style={{ color: "var(--color-text-secondary)" }}>
+                    <td style={{ color: "var(--text-2)" }}>
                       {member.email}
                     </td>
                     <td>
@@ -336,10 +336,10 @@ export default function OrganizationSection() {
                           <option value="admin">Admin</option>
                         </select>
                       ) : (
-                        <span style={{ color: "var(--color-text-secondary)" }}>{roleLabel}</span>
+                        <span style={{ color: "var(--text-2)" }}>{roleLabel}</span>
                       )}
                     </td>
-                    <td style={{ color: "var(--color-text-secondary)", fontSize: "13px" }}>
+                    <td style={{ color: "var(--text-2)", fontSize: "13px" }}>
                       {new Date(member.joined_at).toLocaleDateString(undefined, { dateStyle: "medium" })}
                     </td>
                     {isAdmin && (isYou ? <td /> : (
@@ -384,7 +384,7 @@ export default function OrganizationSection() {
             </table>
           </div>
         ) : (
-          <p style={{ color: "var(--color-text-secondary)", fontSize: "14px" }}>No team members listed.</p>
+          <p style={{ color: "var(--text-2)", fontSize: "14px" }}>No team members listed.</p>
         )}
 
         {isAdmin && invitations.length > 0 && (
@@ -395,7 +395,7 @@ export default function OrganizationSection() {
                 <li key={inv.id} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 0" }}>
                   <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
                     {inv.email} · {inv.role}
-                    <span style={{ color: "var(--color-text-secondary)", fontSize: "13px" }}>
+                    <span style={{ color: "var(--text-2)", fontSize: "13px" }}>
                       {" "}
                       · {inv.expired ? "expired" : `expires ${new Date(inv.expires_at).toLocaleDateString(undefined, { dateStyle: "medium" })}`}
                     </span>

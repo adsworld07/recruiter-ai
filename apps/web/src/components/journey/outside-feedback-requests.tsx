@@ -132,7 +132,7 @@ export function OutsideFeedbackRequests({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
         <div>
           <div style={{ fontSize: "14px", fontWeight: 500 }}>Ask an interviewer by email</div>
-          <div style={{ fontSize: "12px", color: "var(--color-text-secondary)" }}>
+          <div style={{ fontSize: "12px", color: "var(--text-2)" }}>
             They get a link, no account needed; their ratings land here.
           </div>
         </div>
@@ -152,7 +152,7 @@ export function OutsideFeedbackRequests({
           }}
         >
           {interviews.length > 0 && (
-            <label style={{ display: "block", fontSize: "12px", color: "var(--color-text-secondary)", margin: "6px 0 3px" }}>
+            <label style={{ display: "block", fontSize: "12px", color: "var(--text-2)", margin: "6px 0 3px" }}>
               Interview
               <select style={inputStyle} value={interviewId} onChange={(e) => pickInterview(e.target.value)}>
                 <option value="">Not linked to a scheduled interview</option>
@@ -160,16 +160,16 @@ export function OutsideFeedbackRequests({
               </select>
             </label>
           )}
-          <label style={{ display: "block", fontSize: "12px", color: "var(--color-text-secondary)", margin: "6px 0 3px" }}>
+          <label style={{ display: "block", fontSize: "12px", color: "var(--text-2)", margin: "6px 0 3px" }}>
             Their name
             <input style={inputStyle} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} required />
           </label>
-          <label style={{ display: "block", fontSize: "12px", color: "var(--color-text-secondary)", margin: "6px 0 3px" }}>
+          <label style={{ display: "block", fontSize: "12px", color: "var(--text-2)", margin: "6px 0 3px" }}>
             Their email
             <input style={inputStyle} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </label>
-          <p style={{ fontSize: "12px", color: "var(--color-text-tertiary)", margin: "6px 0" }}>
-            They will see the candidate&apos;s name, the role and its requirements. Nothing the Twin concluded, no
+          <p style={{ fontSize: "12px", color: "var(--text-3)", margin: "6px 0" }}>
+            They will see the candidate&apos;s name, the role and its requirements. Nothing the assistant concluded, no
             contact details, no resume.
           </p>
           <div style={{ display: "flex", gap: "8px" }}>
@@ -184,7 +184,7 @@ export function OutsideFeedbackRequests({
       )}
 
       {error && (
-        <div role="alert" style={{ fontSize: "13px", color: "var(--color-danger)", marginTop: "8px" }}>
+        <div role="alert" style={{ fontSize: "13px", color: "var(--danger)", marginTop: "8px" }}>
           {error}
         </div>
       )}
@@ -206,13 +206,13 @@ export function OutsideFeedbackRequests({
           {requests.map((r) => (
             <li
               key={r.id}
-              style={{ display: "flex", justifyContent: "space-between", gap: "8px", flexWrap: "wrap", padding: "6px 0", borderTop: "1px solid var(--color-border-subtle)" }}
+              style={{ display: "flex", justifyContent: "space-between", gap: "8px", flexWrap: "wrap", padding: "6px 0", borderTop: "1px solid var(--rule)" }}
             >
               <span>
                 <strong>{r.reviewer_name}</strong> ({r.reviewer_email}) · {r.interview_type} · {preparing(r) ? "Has the link to prepare. Asked for feedback when the interview ends." : STATUS[r.status]}
-                {r.automatic && r.asked_at && <span style={{ color: "var(--color-text-tertiary)" }}> · asked automatically when the interview ended</span>}
-                {r.status === "open" && r.reminded_at && <span style={{ color: "var(--color-text-tertiary)" }}> · reminded</span>}
-                {r.status === "open" && <span style={{ color: "var(--color-text-tertiary)" }}> · {EMAIL[r.email_state]}</span>}
+                {r.automatic && r.asked_at && <span style={{ color: "var(--text-3)" }}> · asked automatically when the interview ended</span>}
+                {r.status === "open" && r.reminded_at && <span style={{ color: "var(--text-3)" }}> · reminded</span>}
+                {r.status === "open" && <span style={{ color: "var(--text-3)" }}> · {EMAIL[r.email_state]}</span>}
               </span>
               {r.status === "open" || r.status === "expired" ? (
                 <span style={{ display: "flex", gap: "6px" }}>

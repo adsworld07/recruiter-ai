@@ -148,7 +148,7 @@ HTTP-only cookie. Chat streams over server-sent events, and lists update while r
 
 ## Tests and evaluation
 
-**Code:** 3,204 API tests (972 of them against a real PostgreSQL), 915 web and 69 extension tests. They use a scripted model.
+**Code:** 3,204 API tests (972 of them against a real PostgreSQL), 914 web and 73 extension tests. They use a scripted model.
 
 **AI judgment**, measured with the real model on the invented examples in this repository, 29 December 2026:
 
@@ -228,7 +228,7 @@ These accounts exist only in a database you seed. Never seed one that others can
 1. Choose **New role**, describe a backend engineer, and confirm the requirements.
 2. Choose **Add candidates** and upload the invented résumés in
    [`evals/benchmark/dataset/example/pdf/`](evals/benchmark/dataset/example/pdf). Reading takes under a minute.
-3. Open a candidate to see the quotes, then **Ask your Twin**: "Who has on-call experience?"
+3. Open a candidate to see the quotes, then **Ask the assistant**: "Who has on-call experience?"
 
 Running without Docker, the tests, migrations and the extension: [local development](docs/LOCAL_DEVELOPMENT.md).
 

@@ -36,16 +36,18 @@ describe("one story per person", () => {
     expect(screen.getByText(/Moved ledger events/)).toBeInTheDocument();
   });
 
-  it("problem 6: an open requirement's Hide waits for hover or focus, but stays in the tab order", () => {
+  it("an open requirement can be closed again from the keyboard, and its button says which way it goes", () => {
     render(<CandidateStoryView story={story()} openEvidence />);
     const hide = screen.getByRole("button", { name: "Hide evidence for Kafka" });
-    expect(hide).toHaveClass("cw-req-toggle--open");
+    expect(hide).toHaveAttribute("aria-expanded", "true");
+    expect(hide).toHaveTextContent("Hide evidence");
     expect(hide.closest(".cw-req-row")).not.toBeNull();
     hide.focus();
     expect(hide).toHaveFocus();
     fireEvent.click(hide);
-    // Closed, the way to open it is always visible.
-    expect(screen.getByRole("button", { name: "Show evidence for Kafka" })).not.toHaveClass("cw-req-toggle--open");
+    const show = screen.getByRole("button", { name: "Show evidence for Kafka" });
+    expect(show).toHaveAttribute("aria-expanded", "false");
+    expect(show).toHaveTextContent("Show evidence");
   });
 
   it("B2: what an answer settled is never credited to the resume", () => {
@@ -84,12 +86,12 @@ describe("D77: discussed in the interview, not shown", () => {
   const vague = req({ verdict: "open", state: "unknown", resume: [], ratings: [], discussed_not_shown: true,
     said: [{ stance: "shows", quote: "I think I've played with Kubernetes a bit", asked: "", difference: null }] as never });
 
-  it("a must-have the interview talked about without showing it says so, in the Twin's voice, and holds nothing against them", () => {
+  it("a must-have the interview talked about without showing it says so, in the assistant's voice, and holds nothing against them", () => {
     render(<CandidateStoryView story={story([vague])} openEvidence={false} />);
     const row = screen.getByRole("group", { name: /Kafka/ });
     const line = within(row).getByText(/Discussed in the interview, not shown/);
     expect(line.textContent).toBe("Discussed in the interview, not shown. I don't count that against them.");
-    expect(line.closest(".cw-req-discussed")?.querySelector(".twin-glyph")).not.toBeNull();
+    expect(line.closest(".cw-req-discussed")?.querySelector(".assistant-glyph")).not.toBeNull();
     // The verdict is untouched: still open, never "Not met".
     expect(within(row).getByText("Not settled yet")).toBeInTheDocument();
     expect(within(row).queryByText("Not met")).toBeNull();
@@ -103,7 +105,7 @@ describe("D77: discussed in the interview, not shown", () => {
 });
 
 describe("D75: a rating is the interviewer's view", () => {
-  it("a rating with no note reads as their view beside the Twin's read, and settles nothing", () => {
+  it("a rating with no note reads as their view beside the assistant's read, and settles nothing", () => {
     render(<CandidateStoryView openEvidence={false} story={story([req({ verdict: "open", state: "unknown", resume: [], said: [],
       ratings: [{ interviewer: "Harper", rating: 3, label: "Good", note: "", counts: false }] as never })])} />);
     const row = screen.getByRole("group", { name: /Kafka/ });

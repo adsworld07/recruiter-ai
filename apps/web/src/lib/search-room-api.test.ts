@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { streamTwinMessage } from "./search-room-api";
+import { streamAssistantMessage } from "./search-room-api";
 
 function streamOf(chunks: string[]) {
   const enc = new TextEncoder();
@@ -13,7 +13,7 @@ function streamOf(chunks: string[]) {
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe("streamTwinMessage (chat audit 1.3)", () => {
+describe("streamAssistantMessage (chat audit 1.3)", () => {
   it("keeps an event whose lines arrive in different network chunks", async () => {
     const block = { type: "text", content: "Priya is strongest." };
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(streamOf([
@@ -23,7 +23,7 @@ describe("streamTwinMessage (chat audit 1.3)", () => {
       '\nevent: message.completed\ndata: {"intent": "x", "latency_ms": 1, "conversation_id": "c1", "message_id": "m9"}\n\n',
     ]), { status: 200 })));
     const events = [];
-    for await (const e of streamTwinMessage("g1", { content: "Who?" })) events.push(e);
+    for await (const e of streamAssistantMessage("g1", { content: "Who?" })) events.push(e);
     expect(events).toEqual([
       { type: "message.started", conversation_id: "c1" },
       { type: "message.progress", text: "Reading 3 candidates' evaluations…" },

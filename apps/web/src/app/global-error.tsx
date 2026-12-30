@@ -14,15 +14,15 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontFamily: "var(--font-sans)",
-          background: "var(--color-background)",
-          color: "var(--color-text-primary)",
+          fontFamily: "var(--face)",
+          background: "var(--ground)",
+          color: "var(--text)",
         }}
       >
         <title>Something went wrong · Recruiter AI</title>
         <main style={{ maxWidth: 420, padding: 24, textAlign: "center" }}>
           <h1 style={{ fontSize: "20px", margin: "0 0 8px" }}>Something went wrong</h1>
-          <p style={{ color: "var(--color-text-secondary)", margin: "0 0 16px" }}>
+          <p style={{ color: "var(--text-2)", margin: "0 0 16px" }}>
             Recruiter AI couldn&apos;t load. Nothing you saved was lost. Try again in a moment.
           </p>
           <button
@@ -30,10 +30,10 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
             onClick={() => retry()}
             style={{
               padding: "8px 16px",
-              borderRadius: "var(--radius-lg)",
+              borderRadius: "var(--round-l)",
               border: "none",
-              background: "var(--color-accent)",
-              color: "var(--white)",
+              background: "var(--action)",
+              color: "var(--panel)",
               cursor: "pointer",
               font: "inherit",
             }}

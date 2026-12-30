@@ -3,11 +3,10 @@
 import AppShell from "@/components/app-shell";
 import * as api from "@/lib/api";
 import { announceRolesChanged } from "@/lib/messages-events";
-import { Texture } from "@/components/texture";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useState, Suspense, useRef, useCallback } from "react";
 import {
-  EMPTY_DRAFT, describeChanges, draftFromJob, draftIsBehind, forRevision, jobPayload, notCheckedNote, withTwinText, type JobDraft,
+  EMPTY_DRAFT, describeChanges, draftFromJob, draftIsBehind, forRevision, jobPayload, notCheckedNote, withAssistantText, type JobDraft,
 } from "@/lib/job-draft";
 import { parseUserTurn } from "@/lib/chat-turn";
 import { FieldType } from "@/types/application-form";
@@ -49,7 +48,7 @@ function factsFromRole(role: api.HiringGoalOut["role"]): JobFacts {
   };
 }
 
-/** The job page is confirmed but not online: what I ask the Twin for can still change its words. */
+/** The job page is confirmed but not online: what I ask the assistant for can still change its words. */
 const CONFIRMED_NOT_LIVE = new Set(["evaluation_drafted", "evaluation_confirmed"]);
 
 const HAS_EVAL_STATUSES = new Set([
@@ -122,15 +121,15 @@ function ClarificationCard({
 
   return (
     <div style={{ 
-      background: "var(--color-surface)", 
-      border: "1px solid var(--color-border-subtle)", 
-      borderRadius: "var(--radius-lg, 8px)", 
+      background: "var(--panel)", 
+      border: "1px solid var(--rule)", 
+      borderRadius: "var(--round-l, 8px)", 
       padding: "16px",
       marginBottom: "12px",
       boxShadow: "none"
     }}>
-      <div style={{ fontWeight: 500, color: "var(--color-text-primary)", marginBottom: "4px" }}>{clarification.question}</div>
-      <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{clarification.reason}</div>
+      <div style={{ fontWeight: 500, color: "var(--text)", marginBottom: "4px" }}>{clarification.question}</div>
+      <div style={{ fontSize: "13px", color: "var(--text-2)", marginBottom: "12px" }}>{clarification.reason}</div>
       
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
         {clarification.options.map(opt => {
@@ -142,10 +141,10 @@ function ClarificationCard({
               aria-pressed={isSelected}
               style={{
                 padding: "6px 12px",
-                borderRadius: "var(--radius-lg)",
-                border: `1px solid ${isSelected ? "var(--color-accent)" : "var(--color-border)"}`,
-                background: isSelected ? "var(--color-accent-subtle)" : "var(--color-surface)",
-                color: isSelected ? "var(--color-text-primary)" : "var(--color-text-secondary)",
+                borderRadius: "var(--round-l)",
+                border: `1px solid ${isSelected ? "var(--action)" : "var(--rule)"}`,
+                background: isSelected ? "var(--action-wash)" : "var(--panel)",
+                color: isSelected ? "var(--text)" : "var(--text-2)",
                 fontSize: "13px",
                 cursor: "pointer",
                 fontWeight: isSelected ? 500 : 400,
@@ -169,8 +168,8 @@ function ClarificationCard({
             onChange={e => onChange({ ...value, selected, custom: e.target.value })}
             aria-label="Custom response"
             style={{ 
-              width: "100%", padding: "8px 12px", borderRadius: "var(--radius-md, 6px)", 
-              border: "1px solid var(--color-border-input)", fontSize: "14px", outline: "none" 
+              width: "100%", padding: "8px 12px", borderRadius: "var(--round, 6px)", 
+              border: "1px solid var(--rule-field)", fontSize: "14px", outline: "none" 
             }}
           />
         </div>
@@ -203,10 +202,10 @@ function ChatMessageBubble({ msg }: { msg: api.HiringGoalMessageOut }) {
       <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "20px", width: "100%" }}>
         <div style={{
           maxWidth: "85%",
-          background: "var(--color-surface-sunken)",
-          color: "var(--color-text-primary)",
+          background: "var(--well)",
+          color: "var(--text)",
           padding: "12px 16px",
-          borderRadius: "var(--radius-lg)",
+          borderRadius: "var(--round-l)",
           fontSize: "15px",
           lineHeight: 1.5,
           whiteSpace: "pre-wrap",
@@ -224,7 +223,7 @@ function ChatMessageBubble({ msg }: { msg: api.HiringGoalMessageOut }) {
       marginBottom: "24px",
       fontSize: "15px",
       lineHeight: 1.6,
-      color: "var(--color-text-primary)",
+      color: "var(--text)",
       whiteSpace: "pre-wrap",
       wordBreak: "break-word",
       width: "100%",
@@ -259,20 +258,20 @@ function JobDraftSkeletonLoader({ phase }: { phase: "analyzing" | "drafting" | "
   return (
     <div style={{ padding: "clamp(20px, 3vw, 40px)", maxWidth: "840px", margin: "0 auto", width: "100%", animation: "fadeIn 0.25s ease-out" }}>
       {/* Active Status Header Card */}
-      <div className="twin-working" style={{ marginBottom: "24px" }}>
-        <div className="twin-working-icon">
+      <div className="assistant-working" style={{ marginBottom: "24px" }}>
+        <div className="assistant-working-icon">
           <Sparkles size={22} aria-hidden="true" />
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-            <h3 className="twin-working-title">
+            <h3 className="assistant-working-title">
               {phase === "analyzing" && "Reading what you told me…"}
               {phase === "drafting" && "Writing the job description…"}
               {phase === "readying" && "Almost ready…"}
             </h3>
-            <span className="spinner twin-spinner" style={{ width: "14px", height: "14px" }} />
+            <span className="spinner assistant-spinner" style={{ width: "14px", height: "14px" }} />
           </div>
-          <p className="twin-working-text">
+          <p className="assistant-working-text">
             {phase === "analyzing" && "Working out the level and what the role really needs."}
             {phase === "drafting" && "Title, summary, responsibilities and requirements. You can edit every line."}
             {phase === "readying" && "Opening it for you to edit."}
@@ -282,10 +281,10 @@ function JobDraftSkeletonLoader({ phase }: { phase: "analyzing" | "drafting" | "
 
       {/* Form Skeleton Container */}
       <div style={{
-        background: "var(--color-surface)",
-        borderRadius: "var(--radius-lg, 8px)",
+        background: "var(--panel)",
+        borderRadius: "var(--round-l, 8px)",
         padding: "clamp(24px, 5vw, 64px)",
-        border: "1px solid var(--color-border-subtle)",
+        border: "1px solid var(--rule)",
         boxShadow: "none",
       }}>
         {/* Title skeleton */}
@@ -293,9 +292,9 @@ function JobDraftSkeletonLoader({ phase }: { phase: "analyzing" | "drafting" | "
         
         {/* Meta tags skeleton */}
         <div style={{ display: "flex", gap: "12px", marginBottom: "36px" }}>
-          <div className="skeleton-shimmer" style={{ width: "120px", height: "24px", borderRadius: "var(--radius-lg)" }} />
-          <div className="skeleton-shimmer" style={{ width: "100px", height: "24px", borderRadius: "var(--radius-lg)" }} />
-          <div className="skeleton-shimmer" style={{ width: "90px", height: "24px", borderRadius: "var(--radius-lg)" }} />
+          <div className="skeleton-shimmer" style={{ width: "120px", height: "24px", borderRadius: "var(--round-l)" }} />
+          <div className="skeleton-shimmer" style={{ width: "100px", height: "24px", borderRadius: "var(--round-l)" }} />
+          <div className="skeleton-shimmer" style={{ width: "90px", height: "24px", borderRadius: "var(--round-l)" }} />
         </div>
 
         {/* Intro skeleton */}
@@ -329,7 +328,7 @@ function JobDraftSkeletonLoader({ phase }: { phase: "analyzing" | "drafting" | "
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {[88, 94, 76, 82].map((w, idx) => (
               <div key={idx} style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--color-border)" }} />
+                <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--rule)" }} />
                 <div className="skeleton-shimmer" style={{ width: `${w}%`, height: "16px" }} />
               </div>
             ))}
@@ -342,7 +341,7 @@ function JobDraftSkeletonLoader({ phase }: { phase: "analyzing" | "drafting" | "
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {[85, 90, 78].map((w, idx) => (
               <div key={idx} style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--color-border)" }} />
+                <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--rule)" }} />
                 <div className="skeleton-shimmer" style={{ width: `${w}%`, height: "16px" }} />
               </div>
             ))}
@@ -354,7 +353,7 @@ function JobDraftSkeletonLoader({ phase }: { phase: "analyzing" | "drafting" | "
           <div className="skeleton-shimmer" style={{ width: "110px", height: "18px", marginBottom: "14px" }} />
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
             {[70, 95, 80, 110, 65, 85].map((w, idx) => (
-              <div key={idx} className="skeleton-shimmer" style={{ width: `${w}px`, height: "28px", borderRadius: "var(--radius-lg)" }} />
+              <div key={idx} className="skeleton-shimmer" style={{ width: `${w}px`, height: "28px", borderRadius: "var(--round-l)" }} />
             ))}
           </div>
         </div>
@@ -509,7 +508,7 @@ function UnifiedWorkspaceContent() {
         if (!g.role?.structured?.active_clarifications?.length) setMobileTab("preview");
       }
 
-      // The Twin writes the description once, then only revises it when the
+      // The assistant writes the description once, then only revises it when the
       // recruiter asks for a change. Opening the page never rewrites it.
       const before = publicDraftRef.current;
       const hasExisting = Boolean(before.title);
@@ -526,7 +525,7 @@ function UnifiedWorkspaceContent() {
 
         try {
           const written = await api.generatePublicJobDraft(id, hasExisting ? forRevision(before) : undefined);
-          const after = withTwinText(before, factsFromRole(g.role), written, g.role?.structured?.job_facts_said_now);
+          const after = withAssistantText(before, factsFromRole(g.role), written, g.role?.structured?.job_facts_said_now);
           publicDraftRef.current = after;
           setPublicDraft(after);
           // Saved even when nothing changed: the recruiter's message has been dealt with.
@@ -591,7 +590,7 @@ function UnifiedWorkspaceContent() {
             .catch(err => {
               console.error("Ideal Candidate generation failed:", err);
               const msg = err.isTimeout
-                ? "This took longer than a minute. Your Twin may still be working on it; try again in a moment."
+                ? "This took longer than a minute. The assistant may still be working on it; try again in a moment."
                 : (err.message || "Couldn't draft what to look for. Try again.");
               setIdealCandidateError(msg);
             })
@@ -671,10 +670,10 @@ function UnifiedWorkspaceContent() {
         window.history.replaceState(null, "", `/goals/new?id=${newGoal.id}`);
         skipInitialFetchRef.current = true;
         setGoalId(newGoal.id);
-        await api.chatWithTwin(newGoal.id, { content, clarification_answers: answersList });
+        await api.chatWithAssistant(newGoal.id, { content, clarification_answers: answersList });
         await fetchState(newGoal.id, true);
       } else {
-        await api.chatWithTwin(goalId, { content, clarification_answers: answersList });
+        await api.chatWithAssistant(goalId, { content, clarification_answers: answersList });
         await fetchState(goalId, true);
       }
     } catch(err: any) {
@@ -804,8 +803,8 @@ function UnifiedWorkspaceContent() {
   const isDone = goal?.status === "published";
   
   const renderJobDraftEditor = () => {
-    const inputStyle = { border: "none", background: "transparent", outline: "none", padding: 0, fontSize: "15px", color: "var(--color-text-primary)", width: "100%", fontFamily: "var(--font-sans)" };
-    const headerStyle = { fontSize: "16px", lineHeight: "24px", fontWeight: 500, color: "var(--color-text-primary)", marginBottom: "8px", marginTop: "32px" };
+    const inputStyle = { border: "none", background: "transparent", outline: "none", padding: 0, fontSize: "15px", color: "var(--text)", width: "100%", fontFamily: "var(--face)" };
+    const headerStyle = { fontSize: "16px", lineHeight: "24px", fontWeight: 500, color: "var(--text)", marginBottom: "8px", marginTop: "32px" };
 
     const updateArrayItem = (field: "responsibilities" | "expectations" | "niceToHave" | "skills", index: number, value: string) => {
       setPublicDraft(prev => {
@@ -846,7 +845,7 @@ function UnifiedWorkspaceContent() {
                     {label}
                     {isHighlighted && <span className="refinement-updated-tag">Updated</span>}
                   </div>
-                  <button onClick={() => addArrayItem(field, "")} style={{ color: "var(--color-text-secondary)", fontWeight: 500, padding: 0, background: "transparent", border: "none", cursor: "pointer", fontSize: "14px" }}>
+                  <button onClick={() => addArrayItem(field, "")} style={{ color: "var(--text-2)", fontWeight: 500, padding: 0, background: "transparent", border: "none", cursor: "pointer", fontSize: "14px" }}>
                     {addLabel}
                   </button>
               </div>
@@ -861,7 +860,7 @@ function UnifiedWorkspaceContent() {
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             {publicDraft[field].map((item, idx) => (
               <div key={idx} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                {field !== "skills" && <span aria-hidden="true" style={{ color: "var(--color-text-tertiary)", lineHeight: "24px" }}>•</span>}
+                {field !== "skills" && <span aria-hidden="true" style={{ color: "var(--text-3)", lineHeight: "24px" }}>•</span>}
                 <AutoTextArea
                   rows={1}
                   value={item}
@@ -878,7 +877,7 @@ function UnifiedWorkspaceContent() {
               </div>
             ))}
           </div>
-          <button onClick={() => addArrayItem(field, "")} style={{ marginTop: "12px", color: "var(--color-text-secondary)", fontWeight: 500, padding: 0, background: "transparent", border: "none", cursor: "pointer", fontSize: "14px", display: "inline-block" }}>
+          <button onClick={() => addArrayItem(field, "")} style={{ marginTop: "12px", color: "var(--text-2)", fontWeight: 500, padding: 0, background: "transparent", border: "none", cursor: "pointer", fontSize: "14px", display: "inline-block" }}>
             {addLabel}
           </button>
         </div>
@@ -887,23 +886,23 @@ function UnifiedWorkspaceContent() {
 
     return (
       <div 
-        className={isRefiningJD ? "refinement-pulse-active" : justRefined ? "twin-just-refined" : ""}
+        className={isRefiningJD ? "refinement-pulse-active" : justRefined ? "assistant-just-refined" : ""}
         style={{ minHeight: "100%", display: "flex", flexDirection: "column", position: "relative" }}
       >
         <DraftStrip />
         <div className="draft-doc">
         {/* Refinement in progress indicator */}
         {isRefiningJD && (
-          <div className="twin-working twin-working-tint" style={{ marginBottom: "24px", animation: "fadeIn 0.2s ease-out" }}>
-            <span className="spinner twin-spinner" style={{ width: "20px", height: "20px", flexShrink: 0 }} />
+          <div className="assistant-working assistant-working-tint" style={{ marginBottom: "24px", animation: "fadeIn 0.2s ease-out" }}>
+            <span className="spinner assistant-spinner" style={{ width: "20px", height: "20px", flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
-              <div className="twin-working-title">
+              <div className="assistant-working-title">
                 {refiningPhase === "analyzing" 
                   ? "Reading your note…" 
                   : "Updating the job description…"}
               </div>
               {lastRefinementPrompt && (
-                <div className="twin-working-text" style={{ marginTop: "3px", fontStyle: "italic" }}>
+                <div className="assistant-working-text" style={{ marginTop: "3px", fontStyle: "italic" }}>
                   Applying: &ldquo;{lastRefinementPrompt.length > 100 ? lastRefinementPrompt.slice(0, 100) + "…" : lastRefinementPrompt}&rdquo;
                 </div>
               )}
@@ -913,23 +912,23 @@ function UnifiedWorkspaceContent() {
 
         {/* Refinement completed notice banner with specific changes breakdown */}
         {refinementResult && !isRefiningJD && (
-          <div className="twin-working-tint twin-done-banner" style={{ marginBottom: "28px", animation: "fadeIn 0.3s ease-out" }}>
+          <div className="assistant-working-tint assistant-done-banner" style={{ marginBottom: "28px", animation: "fadeIn 0.3s ease-out" }}>
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px" }}>
               <div style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
-                <div className="twin-working-icon twin-working-icon-sm">
+                <div className="assistant-working-icon assistant-working-icon-sm">
                   <Sparkles size={18} aria-hidden="true" />
                 </div>
                 <div>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "4px" }}>
-                    <span className="twin-working-title">
+                    <span className="assistant-working-title">
                       I updated the job description
                     </span>
-                    <span className="twin-working-text" style={{ fontSize: "12px" }}>
+                    <span className="assistant-working-text" style={{ fontSize: "12px" }}>
                       {refinementResult.timestamp || "Just now"}
                     </span>
                   </div>
                   {refinementResult.prompt && (
-                    <div className="twin-working-text" style={{ marginBottom: "10px", fontStyle: "italic" }}>
+                    <div className="assistant-working-text" style={{ marginBottom: "10px", fontStyle: "italic" }}>
                       Based on: &ldquo;{refinementResult.prompt.length > 90 ? refinementResult.prompt.slice(0, 90) + "…" : refinementResult.prompt}&rdquo;
                     </div>
                   )}
@@ -937,8 +936,8 @@ function UnifiedWorkspaceContent() {
                     {refinementResult.changes.map((c, i) => (
                       <span key={i} style={{ 
                         display: "inline-flex", alignItems: "center", gap: "5px",
-                        fontSize: "13px", padding: "4px 10px", borderRadius: "var(--radius-lg)",
-                        background: "var(--color-surface)", border: "1px solid var(--color-border)", color: "var(--color-text-primary)", fontWeight: 500,
+                        fontSize: "13px", padding: "4px 10px", borderRadius: "var(--round-l)",
+                        background: "var(--panel)", border: "1px solid var(--rule)", color: "var(--text)", fontWeight: 500,
                       }}>
                         <CheckCircle2 size={13} aria-hidden="true" />
                         <strong>{c.label}:</strong> {c.detail}
@@ -951,7 +950,7 @@ function UnifiedWorkspaceContent() {
                 onClick={() => setRefinementResult(null)}
                 aria-label="Dismiss refinement banner"
                 style={{ 
-                  background: "none", border: "none", color: "var(--color-text-secondary)", 
+                  background: "none", border: "none", color: "var(--text-2)", 
                   cursor: "pointer", fontSize: "20px", padding: "2px 6px", lineHeight: 1, opacity: 0.7 
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
@@ -976,7 +975,7 @@ function UnifiedWorkspaceContent() {
                 value={publicDraft.title}
                 onChange={e => setPublicDraft(p => ({ ...p, title: e.target.value.replace(/\n/g, " ") }))}
                 onKeyDown={e => { if (e.key === "Enter") e.preventDefault(); }}
-                style={{ ...inputStyle, resize: "none", overflow: "hidden", fontFamily: "var(--serif)", fontSize: "var(--title-m)", fontWeight: 400, lineHeight: 1.15, letterSpacing: "-0.3px" }}
+                style={{ ...inputStyle, resize: "none", overflow: "hidden", fontFamily: "var(--face-head)", fontSize: "var(--size-2xl)", fontWeight: 400, lineHeight: 1.15, letterSpacing: "-0.3px" }}
                 placeholder="Job title"
                 aria-label="Job title"
               />
@@ -998,7 +997,7 @@ function UnifiedWorkspaceContent() {
             <AutoTextArea 
               value={publicDraft.intro}
               onChange={e => setPublicDraft(p => ({ ...p, intro: e.target.value }))}
-              style={{ ...inputStyle, resize: "none", overflow: "hidden", minHeight: "26px", lineHeight: 1.6, fontSize: "16px", color: "var(--color-text-secondary)" }}
+              style={{ ...inputStyle, resize: "none", overflow: "hidden", minHeight: "26px", lineHeight: 1.6, fontSize: "16px", color: "var(--text-2)" }}
               placeholder="A short engaging hook (e.g. We're hiring a founding engineer to...)"
               aria-label="Job introduction hook"
             />
@@ -1042,17 +1041,17 @@ function UnifiedWorkspaceContent() {
           {/* Application Form Customizer */}
           <div style={{ marginBottom: "32px" }}>
             <div style={headerStyle}>Application form</div>
-            <p style={{ color: "var(--color-text-secondary)", fontSize: "15px", marginBottom: "24px" }}>
+            <p style={{ color: "var(--text-2)", fontSize: "15px", marginBottom: "24px" }}>
               Customize the application form candidates will fill out.
             </p>
             
-            <div style={{ marginBottom: "24px", borderTop: "1px solid var(--color-border)" }}>
+            <div style={{ marginBottom: "24px", borderTop: "1px solid var(--rule)" }}>
               {[["Name", true], ["Email", true], ["Phone", false], ["LinkedIn profile", false], ["Resume", true]].map(([df, required], i) => (
                 <div key={i} style={{ 
-                  padding: "10px 0", borderBottom: "1px solid var(--color-border)", display: "flex", justifyContent: "space-between", alignItems: "center"
+                  padding: "10px 0", borderBottom: "1px solid var(--rule)", display: "flex", justifyContent: "space-between", alignItems: "center"
                 }}>
                   <div>{df}</div>
-                  <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)" }}>{required ? "Required" : "Optional"}</div>
+                  <div style={{ fontSize: "13px", color: "var(--text-3)" }}>{required ? "Required" : "Optional"}</div>
                 </div>
               ))}
             </div>
@@ -1060,8 +1059,8 @@ function UnifiedWorkspaceContent() {
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               {publicDraft.applicationForm.map((field, idx) => (
                 <div key={field.id} style={{ 
-                  padding: "16px", background: "var(--color-surface)", border: "1px solid var(--color-border-subtle)", 
-                  borderRadius: "var(--radius-md, 6px)", display: "flex", flexDirection: "column", gap: "12px",
+                  padding: "16px", background: "var(--panel)", border: "1px solid var(--rule)", 
+                  borderRadius: "var(--round, 6px)", display: "flex", flexDirection: "column", gap: "12px",
                   boxShadow: "none"
                 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -1077,13 +1076,13 @@ function UnifiedWorkspaceContent() {
                         aria-label="Question label"
                         style={{ border: "none", fontSize: "15px", fontWeight: 500, outline: "none", width: "100%" }}
                       />
-                      <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)" }}>
+                      <div style={{ fontSize: "13px", color: "var(--text-3)" }}>
                         Type: {field.type === "short_text" ? "Short answer" : field.type === "long_text" ? "Long answer" : field.type === "number" ? "Number" : "Multiple choice"}
                       </div>
                     </div>
                     
                     <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-                      <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "var(--color-text-secondary)", cursor: "pointer" }}>
+                      <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "var(--text-2)", cursor: "pointer" }}>
                         <input 
                           type="checkbox" 
                           checked={field.required} 
@@ -1102,7 +1101,7 @@ function UnifiedWorkspaceContent() {
                           setPublicDraft(p => ({ ...p, applicationForm: newForm }));
                         }}
                         aria-label="Delete question"
-                        style={{ color: "var(--color-danger)", background: "transparent", border: "none", cursor: "pointer", fontSize: "13px", padding: "4px" }}
+                        style={{ color: "var(--danger)", background: "transparent", border: "none", cursor: "pointer", fontSize: "13px", padding: "4px" }}
                       >
                         Delete
                       </button>
@@ -1111,10 +1110,10 @@ function UnifiedWorkspaceContent() {
                   
                   {field.type === "mcq" && (
                     <div style={{ marginTop: "8px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                      <div style={{ fontSize: "13px", fontWeight: 500, color: "var(--color-text-secondary)" }}>Options:</div>
+                      <div style={{ fontSize: "13px", fontWeight: 500, color: "var(--text-2)" }}>Options:</div>
                       {(field.options || []).map((opt, optIdx) => (
                         <div key={optIdx} style={{ display: "flex", gap: "8px", alignItems: "center", marginLeft: "16px" }}>
-                          <div style={{ width: "12px", height: "12px", borderRadius: "50%", border: "1px solid var(--color-border)" }} />
+                          <div style={{ width: "12px", height: "12px", borderRadius: "50%", border: "1px solid var(--rule)" }} />
                           <input 
                             value={opt}
                             onChange={(e) => {
@@ -1126,7 +1125,7 @@ function UnifiedWorkspaceContent() {
                             }}
                             placeholder={`Option ${optIdx + 1}`}
                             aria-label={`Option ${optIdx + 1}`}
-                            style={{ border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-md)", padding: "4px 8px", fontSize: "14px", outline: "none", flex: 1 }}
+                            style={{ border: "1px solid var(--rule)", borderRadius: "var(--round)", padding: "4px 8px", fontSize: "14px", outline: "none", flex: 1 }}
                           />
                           <button 
                             onClick={() => {
@@ -1135,7 +1134,7 @@ function UnifiedWorkspaceContent() {
                               setPublicDraft(p => ({ ...p, applicationForm: newForm }));
                             }}
                             aria-label="Delete option"
-                            style={{ color: "var(--color-text-tertiary)", background: "transparent", border: "none", cursor: "pointer" }}
+                            style={{ color: "var(--text-3)", background: "transparent", border: "none", cursor: "pointer" }}
                           >×</button>
                         </div>
                       ))}
@@ -1146,7 +1145,7 @@ function UnifiedWorkspaceContent() {
                           newForm[idx].options!.push("");
                           setPublicDraft(p => ({ ...p, applicationForm: newForm }));
                         }}
-                        style={{ marginLeft: "16px", color: "var(--color-link)", textDecoration: "underline", background: "transparent", border: "none", cursor: "pointer", fontSize: "13px", textAlign: "left" }}
+                        style={{ marginLeft: "16px", color: "var(--action)", textDecoration: "underline", background: "transparent", border: "none", cursor: "pointer", fontSize: "13px", textAlign: "left" }}
                       >
                         + Add option
                       </button>
@@ -1193,7 +1192,7 @@ function UnifiedWorkspaceContent() {
         </div>
         {/* Kept in view while the recruiter reads the draft, like Confirm and publish. */}
         <Row className="wizard-action-bar" justify="space-between" align="center">
-          <span role="status" style={{ fontSize: "13px", color: draftSaveState === "failed" ? "var(--color-danger)" : "var(--color-text-tertiary)" }}>
+          <span role="status" style={{ fontSize: "13px", color: draftSaveState === "failed" ? "var(--danger)" : "var(--text-3)" }}>
             {draftSaveState === "failed" ? "Couldn't save your last change. Edit again to retry." : draftSaveState === "saving" ? "Saving…" : "Changes saved"}
           </span>
           <Button onClick={handleConfirmJob} disabled={isConfirmingJob || isRefiningJD}>
@@ -1210,15 +1209,15 @@ function UnifiedWorkspaceContent() {
     const unchecked = notCheckedNote(goal?.public_job, requiredReqs.map((r) => `${r.name} ${r.description ?? ""}`));
     
     return (
-      <div style={{ background: "var(--color-surface-muted)", minHeight: "100%", display: "flex", flexDirection: "column" }}>
+      <div style={{ background: "var(--well)", minHeight: "100%", display: "flex", flexDirection: "column" }}>
         <DraftStrip />
         
         <div style={{ padding: "40px clamp(20px, 3vw, 48px) 64px", flex: 1 }}>
           {idealCandidateError && (
-            <div style={{ maxWidth: "700px", margin: "0 auto 24px", background: "var(--color-danger-subtle)", border: "1px solid var(--color-danger-border)", borderRadius: "var(--radius-md, 6px)", padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
+            <div style={{ maxWidth: "700px", margin: "0 auto 24px", background: "var(--danger-wash)", border: "1px solid var(--danger-edge)", borderRadius: "var(--round, 6px)", padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <AlertTriangle size={20} color="var(--color-danger)" style={{ flexShrink: 0 }} />
-                <span style={{ color: "var(--color-danger)", fontSize: "15px" }}>{idealCandidateError}</span>
+                <AlertTriangle size={20} color="var(--danger)" style={{ flexShrink: 0 }} />
+                <span style={{ color: "var(--danger)", fontSize: "15px" }}>{idealCandidateError}</span>
               </div>
               <Button 
                 size="small" 
@@ -1238,7 +1237,7 @@ function UnifiedWorkspaceContent() {
                       })
                       .catch(e => {
                         const msg = e.isTimeout
-                          ? "This took longer than a minute. Your Twin may still be working on it; try again in a moment."
+                          ? "This took longer than a minute. The assistant may still be working on it; try again in a moment."
                           : (e.message || "That didn't work either. Try again in a moment.");
                         setIdealCandidateError(msg);
                       })
@@ -1254,9 +1253,9 @@ function UnifiedWorkspaceContent() {
             </div>
           )}
           <div style={{ maxWidth: "672px", margin: "0 auto" }}>
-            <h2 className="title-serif" style={{ marginBottom: "8px" }}>What I&apos;ll look for</h2>
-            <p style={{ color: "var(--color-text-secondary)", marginBottom: "40px", fontSize: "16px", lineHeight: 1.6 }}>
-              Your Twin checks every candidate against these requirements and quotes the resume for each one. Edit anything before you publish.
+            <h2 className="title-page" style={{ marginBottom: "8px" }}>What I&apos;ll look for</h2>
+            <p style={{ color: "var(--text-2)", marginBottom: "40px", fontSize: "16px", lineHeight: 1.6 }}>
+              The assistant checks every candidate against these requirements and quotes the resume for each one. Edit anything before you publish.
             </p>
 
             {goal && <JobPageSummary goal={goal} onSaved={(updated) => {
@@ -1283,7 +1282,7 @@ function UnifiedWorkspaceContent() {
             {idealCandidate?.narrative && (
               <div style={{ marginBottom: "40px" }}>
                 <h3 className="eyebrow">The person you are looking for</h3>
-                <div style={{ fontSize: "16px", color: "var(--color-text-primary)", lineHeight: 1.7, paddingBottom: "16px", borderBottom: "1px solid var(--color-border-subtle)" }}>
+                <div style={{ fontSize: "16px", color: "var(--text)", lineHeight: 1.7, paddingBottom: "16px", borderBottom: "1px solid var(--rule)" }}>
                   {idealCandidate.narrative}
                 </div>
               </div>
@@ -1323,7 +1322,7 @@ function UnifiedWorkspaceContent() {
                   }}
                 />
               ))}
-              {requiredReqs.length === 0 && <div style={{ color: "var(--color-text-tertiary)", fontStyle: "italic", paddingBottom: "16px" }}>No must-haves yet.</div>}
+              {requiredReqs.length === 0 && <div style={{ color: "var(--text-3)", fontStyle: "italic", paddingBottom: "16px" }}>No must-haves yet.</div>}
               <button
                 type="button"
                 onClick={() => addRequirement("must_have")}
@@ -1366,7 +1365,7 @@ function UnifiedWorkspaceContent() {
                   }}
                 />
               ))}
-              {preferredReqs.length === 0 && <div style={{ color: "var(--color-text-tertiary)", fontStyle: "italic", paddingBottom: "16px" }}>No nice-to-haves yet.</div>}
+              {preferredReqs.length === 0 && <div style={{ color: "var(--text-3)", fontStyle: "italic", paddingBottom: "16px" }}>No nice-to-haves yet.</div>}
               
               <button
                 type="button"
@@ -1377,14 +1376,14 @@ function UnifiedWorkspaceContent() {
               </button>
             </Stack>
             
-            <div style={{ marginTop: "40px", paddingTop: "24px", borderTop: "1px solid var(--color-border-subtle)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
-              <p style={{ margin: 0, fontSize: "14px", color: "var(--color-text-secondary)", lineHeight: 1.6, maxWidth: "460px" }}>
-                Does this look like the person you&apos;d hire? Edit anything above, or tell your Twin what&apos;s missing.
+            <div style={{ marginTop: "40px", paddingTop: "24px", borderTop: "1px solid var(--rule)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
+              <p style={{ margin: 0, fontSize: "14px", color: "var(--text-2)", lineHeight: 1.6, maxWidth: "460px" }}>
+                Does this look like the person you&apos;d hire? Edit anything above, or tell the assistant what&apos;s missing.
               </p>
               <Button variant="ghost" size="small" onClick={() => {
                 setMobileTab("chat");
                 document.querySelector('textarea')?.focus();
-              }}>Tell your Twin</Button>
+              }}>Tell the assistant</Button>
             </div>
             
           </div>
@@ -1392,9 +1391,9 @@ function UnifiedWorkspaceContent() {
         
         {/* Sticky Action Bar */}
         <div className="wizard-action-bar">
-          <div style={{ fontSize: "14px", color: "var(--color-text-secondary)" }}>
+          <div style={{ fontSize: "14px", color: "var(--text-2)" }}>
             {hasUnsavedEvalChanges ? (
-               <span style={{ color: "var(--color-warning)", fontWeight: 500 }}>Unsaved changes</span>
+               <span style={{ color: "var(--caution)", fontWeight: 500 }}>Unsaved changes</span>
             ) : (
                `${requiredReqs.length} must-have${requiredReqs.length === 1 ? "" : "s"} · ${preferredReqs.length} nice-to-have${preferredReqs.length === 1 ? "" : "s"}`
             )}
@@ -1441,14 +1440,14 @@ function UnifiedWorkspaceContent() {
     return (
       <AppShell fullWidth>
         <div style={{ maxWidth: 600, margin: "0 auto", textAlign: "center", paddingTop: "100px", paddingLeft: "24px", paddingRight: "24px" }}>
-          <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: "var(--color-success-subtle)", color: "var(--color-success)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
+          <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: "var(--shown-wash)", color: "var(--shown)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
             <CheckCircle2 size={36} />
           </div>
-          <h1 className="title-serif" style={{ marginBottom: "12px" }}>
+          <h1 className="title-page" style={{ marginBottom: "12px" }}>
             Your role is live.
           </h1>
-          <p style={{ fontSize: "16px", color: "var(--color-text-secondary)", marginBottom: "40px", lineHeight: 1.6 }}>
-            Your Twin reads every candidate against the requirements you confirmed. Share the job on LinkedIn, Google for Jobs, Indeed and Naukri, or add resumes on the role page.
+          <p style={{ fontSize: "16px", color: "var(--text-2)", marginBottom: "40px", lineHeight: 1.6 }}>
+            The assistant reads every candidate against the requirements you confirmed. Share the job on LinkedIn, Google for Jobs, Indeed and Naukri, or add resumes on the role page.
           </p>
           <Row justify="center" gap={16}>
             <Button onClick={() => router.push(`/goals/${goalId}?tab=candidates&share=1`)}>
@@ -1471,17 +1470,17 @@ function UnifiedWorkspaceContent() {
       {/* Page heading for screen readers; on phones either pane may be hidden. */}
       <h1 className="sr-only">New role</h1>
       {/* Mobile viewport switcher (< 900px) */}
-      <div className="mobile-only" style={{ display: "none", borderBottom: "1px solid var(--color-border-subtle)", background: "var(--color-surface)", padding: "8px 16px" }}>
+      <div className="mobile-only" style={{ display: "none", borderBottom: "1px solid var(--rule)", background: "var(--panel)", padding: "8px 16px" }}>
         <div style={{ display: "flex", gap: "8px" }}>
           <button
             onClick={() => setMobileTab("chat")}
             style={{
               flex: 1,
               padding: "8px 12px",
-              borderRadius: "var(--radius-md, 6px)",
-              border: mobileTab === "chat" ? "1px solid var(--color-accent)" : "1px solid var(--color-border-subtle)",
-              background: mobileTab === "chat" ? "var(--color-accent)" : "var(--color-surface)",
-              color: mobileTab === "chat" ? "var(--color-accent-foreground)" : "var(--color-text-secondary)",
+              borderRadius: "var(--round, 6px)",
+              border: mobileTab === "chat" ? "1px solid var(--action)" : "1px solid var(--rule)",
+              background: mobileTab === "chat" ? "var(--action)" : "var(--panel)",
+              color: mobileTab === "chat" ? "var(--on-action)" : "var(--text-2)",
               fontSize: "13px",
               fontWeight: 500,
               cursor: "pointer",
@@ -1498,10 +1497,10 @@ function UnifiedWorkspaceContent() {
             style={{
               flex: 1,
               padding: "8px 12px",
-              borderRadius: "var(--radius-md, 6px)",
-              border: mobileTab === "preview" ? "1px solid var(--color-accent)" : "1px solid var(--color-border-subtle)",
-              background: mobileTab === "preview" ? "var(--color-accent)" : "var(--color-surface)",
-              color: mobileTab === "preview" ? "var(--color-accent-foreground)" : "var(--color-text-secondary)",
+              borderRadius: "var(--round, 6px)",
+              border: mobileTab === "preview" ? "1px solid var(--action)" : "1px solid var(--rule)",
+              background: mobileTab === "preview" ? "var(--action)" : "var(--panel)",
+              color: mobileTab === "preview" ? "var(--on-action)" : "var(--text-2)",
               fontSize: "13px",
               fontWeight: 500,
               cursor: "pointer",
@@ -1516,35 +1515,35 @@ function UnifiedWorkspaceContent() {
         </div>
       </div>
 
-      <div style={{ display: "flex", height: "calc(100vh - 1px)", overflow: "hidden" }} className="workspace-panes-wrapper">
+      <div style={{ display: "flex", height: "calc(100dvh - var(--topbar) - 1px)", overflow: "hidden" }} className="workspace-panes-wrapper">
         
         {/* Left Chat Screen */}
         <div 
           className={`workspace-chat-pane ${mobileTab === "preview" ? "mobile-hidden" : ""}`}
-          style={{ flex: "1 1 45%", minWidth: "320px", display: "flex", flexDirection: "column", borderRight: "1px solid var(--color-border-subtle)", background: "var(--color-surface)" }}
+          style={{ flex: "1 1 42%", minWidth: "320px", display: "flex", flexDirection: "column", borderRight: "1px solid var(--rule)", background: "var(--panel)" }}
         >
-          <div style={{ padding: "16px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--color-border-subtle)" }}>
-            <h2 style={{ fontSize: "var(--text-md)", fontWeight: 500, color: "var(--color-text-primary)" }}>Conversation</h2>
-            <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-tertiary)" }}>Nothing is published until you confirm</div>
+          <div style={{ padding: "16px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--rule)" }}>
+            <h2 style={{ fontSize: "var(--size-md)", fontWeight: 500, color: "var(--text)" }}>Conversation</h2>
+            <div style={{ fontSize: "var(--size-xs)", color: "var(--text-3)" }}>Nothing is published until you confirm</div>
           </div>
           
           <div style={{ flex: 1, overflowY: "auto", padding: "24px 28px" }} tabIndex={0} aria-label="Conversation messages">
             
             {messages.length === 0 && goal?.public_job && (
-              <div className="twin-intro">
-                <p className="twin-intro-lede">This role already has a draft. Tell me what to change, or check it and publish.</p>
+              <div className="assistant-intro">
+                <p className="assistant-intro-lede">This role already has a draft. Tell me what to change, or check it and publish.</p>
               </div>
             )}
             {messages.length === 0 && !goal?.public_job && (
-              <div className="twin-intro">
-                <p className="twin-intro-lede">
+              <div className="assistant-intro">
+                <p className="assistant-intro-lede">
                   Who are you hiring? Describe the role the way you would to a colleague: what the person will do,
                   what they must already know, and anything that would rule someone out.
                 </p>
-                <p className="twin-intro-hint">Start from an example, then edit it:</p>
-                <div className="twin-intro-examples">
+                <p className="assistant-intro-hint">Start from an example, then edit it:</p>
+                <div className="assistant-intro-examples">
                   {STARTER_PROMPTS.map((prompt) => (
-                    <button key={prompt} type="button" className="twin-example" onClick={() => setChatInput(prompt)}>
+                    <button key={prompt} type="button" className="assistant-example" onClick={() => setChatInput(prompt)}>
                       {prompt}
                     </button>
                   ))}
@@ -1575,19 +1574,19 @@ function UnifiedWorkspaceContent() {
             )}
             
             {isChatting && (
-              <div aria-live="polite" style={{ color: "var(--color-text-tertiary)", fontSize: "14px", marginTop: "12px" }}>
+              <div aria-live="polite" style={{ color: "var(--text-3)", fontSize: "14px", marginTop: "12px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   <span className="spinner" style={{ width: "14px", height: "14px" }} />
-                  Twin is thinking...
+                  Assistant is thinking...
                 </div>
-                {chatTakingLong && <p style={{ margin: "6px 0 0 22px", color: "var(--color-text-secondary)" }}>{TAKING_LONG}</p>}
+                {chatTakingLong && <p style={{ margin: "6px 0 0 22px", color: "var(--text-2)" }}>{TAKING_LONG}</p>}
               </div>
             )}
 
             {error && (
-              <div style={{ marginTop: "16px", background: "var(--color-danger-subtle)", border: "1px solid var(--color-danger-border)", borderRadius: "var(--radius-md, 6px)", padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <div style={{ color: "var(--color-danger)", fontSize: "14px" }}>{error}</div>
-                <Button variant="ghost" size="small" onClick={handleSendChat} style={{ color: "var(--color-danger)", padding: "2px 8px", height: "auto" }}>
+              <div style={{ marginTop: "16px", background: "var(--danger-wash)", border: "1px solid var(--danger-edge)", borderRadius: "var(--round, 6px)", padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ color: "var(--danger)", fontSize: "14px" }}>{error}</div>
+                <Button variant="ghost" size="small" onClick={handleSendChat} style={{ color: "var(--danger)", padding: "2px 8px", height: "auto" }}>
                   Retry
                 </Button>
               </div>
@@ -1596,25 +1595,25 @@ function UnifiedWorkspaceContent() {
           </div>
           
           {/* Chat Composer */}
-          <div style={{ padding: "20px 24px", borderTop: "1px solid var(--color-border-subtle)", background: "var(--color-surface)" }}>
+          <div style={{ padding: "20px 24px", borderTop: "1px solid var(--rule)", background: "var(--panel)" }}>
             <form onSubmit={handleSendChat} style={{ 
               display: "flex", 
               alignItems: "flex-end",
               gap: "8px", 
-              border: "1px solid var(--color-border-input)", 
-              borderRadius: "var(--radius-lg)",
+              border: "1px solid var(--rule-field)", 
+              borderRadius: "var(--round-l)",
               padding: "8px 8px 8px 12px",
-              background: "var(--color-surface)"
+              background: "var(--panel)"
             }}>
               <AutoTextArea 
-                placeholder={messages.length === 0 && !goal?.public_job ? "Describe the role…" : "Reply to your Twin…"}
+                placeholder={messages.length === 0 && !goal?.public_job ? "Describe the role…" : "Reply to the assistant…"}
                 // A new role starts by typing the brief: the box is ready for it.
                 autoFocus={!goalId}
                 value={chatInput}
                 onChange={e => setChatInput(e.target.value)}
                 rows={1}
                 disabled={isChatting}
-                aria-label="Message your Twin"
+                aria-label="Message the assistant"
                 onKeyDown={e => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
@@ -1623,8 +1622,8 @@ function UnifiedWorkspaceContent() {
                 }}
                 style={{ 
                   flex: 1, resize: "none", border: "none", outline: "none", 
-                  fontFamily: "var(--font-sans)", fontSize: "15px",
-                  color: "var(--color-text-primary)", background: "transparent",
+                  fontFamily: "var(--face)", fontSize: "15px",
+                  color: "var(--text)", background: "transparent",
                   lineHeight: 1.5, padding: "6px 0", maxHeight: "160px"
                 }}
               />
@@ -1634,20 +1633,20 @@ function UnifiedWorkspaceContent() {
                   disabled={(!chatInput.trim() && Object.keys(clarificationAnswers).length === 0) || isChatting} 
                   aria-label="Send message"
                   style={{ 
-                    background: (chatInput.trim() || Object.keys(clarificationAnswers).length > 0) && !isChatting ? "var(--color-accent)" : "var(--color-surface-sunken)", 
+                    background: (chatInput.trim() || Object.keys(clarificationAnswers).length > 0) && !isChatting ? "var(--action)" : "var(--well)", 
                     border: "none", 
-                    color: (chatInput.trim() || Object.keys(clarificationAnswers).length > 0) && !isChatting ? "var(--color-accent-foreground)" : "var(--color-text-disabled)", 
+                    color: (chatInput.trim() || Object.keys(clarificationAnswers).length > 0) && !isChatting ? "var(--on-action)" : "var(--text-off)", 
                     cursor: (chatInput.trim() || Object.keys(clarificationAnswers).length > 0) && !isChatting ? "pointer" : "not-allowed", 
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    padding: "6px", height: "32px", width: "32px", borderRadius: "var(--radius-md)",
-                    transition: "background-color var(--transition-fast)"
+                    padding: "6px", height: "32px", width: "32px", borderRadius: "var(--round)",
+                    transition: "background-color var(--quick)"
                   }}
                 >
                   <UpArrowIcon />
                 </button>
               </div>
             </form>
-            <div className="keyboard-hint" style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "8px", textAlign: "center" }}>
+            <div className="keyboard-hint" style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "8px", textAlign: "center" }}>
               Press Enter to send, Shift + Enter for new line
             </div>
           </div>
@@ -1656,18 +1655,25 @@ function UnifiedWorkspaceContent() {
         {/* Right Preview Screen */}
         <div 
           className={`workspace-preview-pane ${mobileTab === "chat" ? "mobile-hidden" : ""}`}
-          style={{ flex: "1 1 55%", background: "var(--color-surface-muted)", overflowY: "auto", position: "relative" }}
+          style={{ flex: "1 1 55%", background: "var(--ground)", overflowY: "auto", position: "relative", display: "flex", flexDirection: "column" }}
         >
           
           {/* Initial empty state: before any prompt is sent */}
           {(!goal || goal.status === "draft") && !isGeneratingJD && !isChatting && (messages.length === 0 || !publicDraft.title) && (
             <div className="draft-empty">
-              <Texture tone="slate" />
-              <div className="draft-placeholder">
-                <strong>Your job description appears here</strong>
-                <span>{messages.length === 0
-                  ? "Describe the role and your Twin drafts it. You can edit every line before anything is published."
-                  : "Answer your Twin's question and it writes the first draft."}</span>
+              <div className="draft-outline">
+                <h2>Your job description appears here</h2>
+                <p>{messages.length === 0
+                  ? "Describe the role and the assistant drafts it. You can edit every line before anything is published."
+                  : "Answer the question on the left and the first draft appears here."}</p>
+                <dl aria-hidden="true">
+                  {["About the role", "What you'll do", "What we're looking for"].map((part) => (
+                    <div key={part}>
+                      <dt>{part}</dt>
+                      <dd /><dd /><dd />
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
           )}
@@ -1682,10 +1688,10 @@ function UnifiedWorkspaceContent() {
           {(goal?.status === "job_confirmed" || goal?.status === "evaluation_generating" || isGeneratingIdealCandidate) && (!idealCandidate || idealCandidate.characteristics.length === 0) && (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", flexDirection: "column", gap: "20px", padding: "32px", textAlign: "center" }}>
               {idealCandidateError ? (
-                <div style={{ maxWidth: "420px", background: "var(--color-danger-subtle)", border: "1px solid var(--color-danger-border)", borderRadius: "var(--radius-md, 6px)", padding: "24px" }}>
-                  <AlertTriangle size={32} color="var(--color-danger)" style={{ margin: "0 auto 12px" }} />
-                  <h4 style={{ color: "var(--color-danger)", fontWeight: 500, marginBottom: "8px" }}>Drafting stopped</h4>
-                  <p style={{ color: "var(--color-danger)", fontSize: "14px", lineHeight: 1.5, marginBottom: "16px" }}>{idealCandidateError}</p>
+                <div style={{ maxWidth: "420px", background: "var(--danger-wash)", border: "1px solid var(--danger-edge)", borderRadius: "var(--round, 6px)", padding: "24px" }}>
+                  <AlertTriangle size={32} color="var(--danger)" style={{ margin: "0 auto 12px" }} />
+                  <h4 style={{ color: "var(--danger)", fontWeight: 500, marginBottom: "8px" }}>Drafting stopped</h4>
+                  <p style={{ color: "var(--danger)", fontSize: "14px", lineHeight: 1.5, marginBottom: "16px" }}>{idealCandidateError}</p>
                   <Button 
                     disabled={isGeneratingIdealCandidate}
                     onClick={() => {
@@ -1702,7 +1708,7 @@ function UnifiedWorkspaceContent() {
                           })
                           .catch(e => {
                             const msg = e.isTimeout
-                              ? "This took longer than a minute. Your Twin may still be working on it; try again in a moment."
+                              ? "This took longer than a minute. The assistant may still be working on it; try again in a moment."
                               : (e.message || "That didn't work either. Try again in a moment.");
                             setIdealCandidateError(msg);
                           })

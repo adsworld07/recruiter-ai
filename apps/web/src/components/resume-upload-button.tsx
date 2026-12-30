@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Give a candidate a resume the Twin can read: someone added without one, a
+ * Give a candidate a resume the assistant can read: someone added without one, a
  * scan with no text, or a self-reported profile to replace. The new file is
  * read through the same pipeline; nothing is sent to the candidate.
  */
@@ -53,10 +53,10 @@ export function ResumeUploadButton({
           padding: prominent ? "8px 16px" : "6px 14px",
           fontSize: "13px",
           fontWeight: 500,
-          borderRadius: "var(--radius-md)",
-          background: prominent ? "var(--color-accent)" : "var(--color-surface)",
-          color: prominent ? "var(--color-accent-foreground)" : "var(--color-text-primary)",
-          border: `1px solid ${prominent ? "var(--color-accent)" : "var(--color-border)"}`,
+          borderRadius: "var(--round)",
+          background: prominent ? "var(--action)" : "var(--panel)",
+          color: prominent ? "var(--on-action)" : "var(--text)",
+          border: `1px solid ${prominent ? "var(--action)" : "var(--rule)"}`,
           cursor: busy ? "wait" : "pointer",
         }}
       >
@@ -73,7 +73,7 @@ export function ResumeUploadButton({
         onChange={(e) => void upload(e.target.files?.[0])}
       />
       {message && (
-        <span role={message.ok ? "status" : "alert"} style={{ fontSize: "13px", color: message.ok ? "var(--color-success)" : "var(--color-danger)" }}>
+        <span role={message.ok ? "status" : "alert"} style={{ fontSize: "13px", color: message.ok ? "var(--shown)" : "var(--danger)" }}>
           {message.text}
         </span>
       )}

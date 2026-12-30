@@ -1,9 +1,9 @@
 /**
  * Each Activity entry in the right voice (partner-ready brief, A1b), from who
- * did it and what was stored. The Twin's own entries speak in the first
+ * did it and what was stored. The assistant's own entries speak in the first
  * person ("I drafted a screening question"); everyone else's keep their plain
  * title ("Shortlisted", "Message approved"). Stored titles are never changed:
- * the Twin's counts ("since you were last here") are keyed on them, so this is
+ * the assistant's counts ("since you were last here") are keyed on them, so this is
  * display only, and older rows read the same as new ones.
  *
  * The descriptions under each title come from the API already in the first
@@ -11,8 +11,8 @@
  */
 import type { TimelineActor } from "@/lib/api";
 
-/** The titles the Twin's own work is stored under, said by the Twin. */
-const TWIN_TITLES: Record<string, string> = {
+/** The titles the assistant's own work is stored under, said by the assistant. */
+const ASSISTANT_TITLES: Record<string, string> = {
   "candidate received": "I received their resume",
   "profile understood": "I read their background",
   "role fit assessed": "I read them against your requirements",
@@ -30,7 +30,7 @@ const TWIN_TITLES: Record<string, string> = {
   "feedback requested": "I asked for interview feedback",
   "feedback reminder": "I sent a feedback reminder",
   "rejection email prepared": "I drafted a rejection email",
-  // G1: the Twin's read changed (or was checked) after an interview.
+  // G1: the assistant's read changed (or was checked) after an interview.
   "read again after the interview": "I read them again after the interview",
 };
 
@@ -43,17 +43,17 @@ function sentenceCase(raw: string): string {
   if (replied) return `Replied to ${replied[1]}`;
   const words = raw.replace(/_/g, " ").trim().split(/\s+/);
   return words
-    .map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w === "Twin" ? w : /^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase()))
+    .map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w === "Assistant" ? w : /^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase()))
     .join(" ");
 }
 
 /**
- * The title to show. A Twin title is voiced when the record says the Twin
+ * The title to show. An assistant title is voiced when the record says the assistant
  * wrote it, or when an older row has no actor but the title is one only the
- * Twin ever writes.
+ * Assistant ever writes.
  */
 export function activityTitle(raw: string, actor: TimelineActor | null | undefined): string {
-  const voiced = TWIN_TITLES[key(raw)];
+  const voiced = ASSISTANT_TITLES[key(raw)];
   if (voiced && (actor === "twin" || actor == null)) return voiced;
   return sentenceCase(raw);
 }

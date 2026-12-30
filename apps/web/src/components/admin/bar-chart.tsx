@@ -107,7 +107,7 @@ export function BarChart({
         </div>
       )}
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4 }}>
-        <span className={styles.muted} style={{ fontSize: "var(--text-xs)" }}>Total {format(total)}</span>
+        <span className={styles.muted} style={{ fontSize: "var(--size-xs)" }}>Total {format(total)}</span>
         <button type="button" className={styles.chartToggle} onClick={() => setAsTable(true)}>Show table</button>
       </div>
     </div>

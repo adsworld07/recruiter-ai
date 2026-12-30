@@ -10,15 +10,16 @@
 
 import { useState } from "react";
 import * as api from "@/lib/api";
-import { TwinGlyph } from "@/components/twin-glyph";
+import { AssistantGlyph } from "@/components/assistant-glyph";
+import { Cited } from "@/components/cited";
 
 export const VERDICT: Record<api.Verdict, { label: string; tone: string }> = {
-  shown: { label: "Shown", tone: "var(--color-success)" },
-  partly: { label: "Partly shown", tone: "var(--color-warning)" },
-  claimed: { label: "Claimed, no detail", tone: "var(--color-warning)" },
-  against: { label: "Not met", tone: "var(--color-danger)" },
-  mixed: { label: "Sources disagree", tone: "var(--color-warning)" },
-  open: { label: "Not settled yet", tone: "var(--color-text-tertiary)" },
+  shown: { label: "Shown", tone: "var(--shown)" },
+  partly: { label: "Partly shown", tone: "var(--caution)" },
+  claimed: { label: "Claimed, no detail", tone: "var(--caution)" },
+  against: { label: "Not met", tone: "var(--danger)" },
+  mixed: { label: "Sources disagree", tone: "var(--caution)" },
+  open: { label: "Not settled yet", tone: "var(--text-3)" },
 };
 const RESUME: Record<string, string> = {
   supported: "Shown on the resume.",
@@ -29,36 +30,33 @@ const RESUME: Record<string, string> = {
 };
 export const STANCE: Record<api.Stance, string> = { shows: "Has done it", denies: "Hasn't done it", mentioned: "Mentioned it" };
 
-const quote: React.CSSProperties = { margin: "0 0 6px", paddingLeft: "10px", borderLeft: "2px solid var(--color-border)", fontSize: "13px", overflowWrap: "anywhere" };
-const source: React.CSSProperties = { fontSize: "12px", fontWeight: 500, color: "var(--color-text-tertiary)", marginBottom: "4px" };
-
 type Row = api.CandidateStory["requirements"][0];
 
 function Sources({ r, unread }: { r: Row; unread: boolean }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "12px", marginTop: "10px" }}>
+    <div className="evidence-sources">
       <div>
-        <div style={source}>From the resume</div>
-        {r.resume.map((q) => <blockquote key={q} style={quote}>{q}</blockquote>)}
+        <div className="evidence-source">From the resume</div>
+        {r.resume.map((q) => <Cited key={q}>{q}</Cited>)}
         {r.resume.length === 0 && (
-          <div style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>{unread ? "I haven't read their resume." : (r.answers.length === 0 && !r.after_interview && RESUME[r.state ?? ""]) || "Nothing on the resume settles this."}</div>
+          <div className="evidence-none">{unread ? "I haven't read their resume." : (r.answers.length === 0 && !r.after_interview && RESUME[r.state ?? ""]) || "Nothing on the resume settles this."}</div>
         )}
       </div>
       {r.answers.length > 0 && (
         <div>
-          <div style={source}>From their answer</div>
-          {r.answers.map((q) => <blockquote key={q} style={quote}>{q}</blockquote>)}
+          <div className="evidence-source">From their answer</div>
+          {r.answers.map((q) => <Cited key={q}>{q}</Cited>)}
         </div>
       )}
       {r.ratings.length > 0 && (
         <div>
-          <div style={source}>Interviewer's note</div>
+          <div className="evidence-source">Interviewer's note</div>
           {r.ratings.map((x, i) => (
-            <div key={i} style={{ fontSize: "13px", marginBottom: "6px" }}>
+            <div key={i} style={{ marginBottom: "6px" }}>
               <div>{x.interviewer}: {x.label}</div>
-              {x.note && <div style={{ color: "var(--color-text-secondary)" }}>{x.note}</div>}
+              {x.note && <div style={{ color: "var(--text-2)" }}>{x.note}</div>}
               {x.counts === false && x.note && (
-                <div style={{ color: "var(--color-text-tertiary)" }}>Their view; the note doesn&apos;t say what they did.</div>
+                <div className="evidence-none">Their view; the note doesn&apos;t say what they did.</div>
               )}
             </div>
           ))}
@@ -66,11 +64,11 @@ function Sources({ r, unread }: { r: Row; unread: boolean }) {
       )}
       {r.said.length > 0 && (
         <div>
-          <div style={source}>From the interview</div>
+          <div className="evidence-source">From the interview</div>
           {r.said.map((x, i) => (
             <div key={i} style={{ marginBottom: "6px" }}>
-              <blockquote style={{ ...quote, marginBottom: "2px" }}>“{x.quote}”</blockquote>
-              {x.difference && <div style={{ fontSize: "13px", color: "var(--color-warning)" }}>{x.difference}</div>}
+              <Cited>“{x.quote}”</Cited>
+              {x.difference && <div style={{ fontSize: "13px", color: "var(--caution)" }}>{x.difference}</div>}
             </div>
           ))}
         </div>
@@ -79,39 +77,38 @@ function Sources({ r, unread }: { r: Row; unread: boolean }) {
   );
 }
 
+/** The claim and where it stands on the left; what it rests on, on the right. */
 function RequirementRow({ r, openEvidence, unread }: { r: Row; openEvidence: boolean; unread: boolean }) {
   const [open, setOpen] = useState(openEvidence);
   return (
-    <div role="group" className="cw-req-row" aria-label={`${r.name}: ${VERDICT[r.verdict].label}`} style={{ borderTop: "1px solid var(--color-border-subtle)", padding: "12px 0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", alignItems: "baseline", flexWrap: "wrap" }}>
-        <span style={{ fontSize: "14px", fontWeight: 500 }}>{r.name}</span>
-        <span style={{ display: "flex", gap: "12px", alignItems: "baseline" }}>
-          <span style={{ fontSize: "13px", fontWeight: 500, color: VERDICT[r.verdict].tone }}>{VERDICT[r.verdict].label}</span>
-          <button
-            type="button" aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} evidence for ${r.name}`} onClick={() => setOpen((v) => !v)}
-            // "Hide" waits for hover or focus; "Evidence" stays visible (it is how to open it).
-            className={`cw-req-toggle${open ? " cw-req-toggle--open" : ""}`}
-            style={{ background: "none", border: "none", padding: "4px 0", cursor: "pointer", fontSize: "13px", color: "var(--color-link)", textDecoration: "underline" }}
-          >
-            {open ? "Hide" : "Evidence"}
-          </button>
-        </span>
+    <div role="group" className="cw-req-row" aria-label={`${r.name}: ${VERDICT[r.verdict].label}`}>
+      <div className="cw-req-claim">
+        <span className="cw-req-name">{r.name}</span>
+        <span className={`verdict verdict--${r.verdict}`}>{VERDICT[r.verdict].label}</span>
+        <button
+          type="button" aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} evidence for ${r.name}`} onClick={() => setOpen((v) => !v)}
+          className="cw-req-toggle"
+        >
+          {open ? "Hide evidence" : "Show evidence"}
+        </button>
       </div>
-      {r.note && <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginTop: "4px", overflowWrap: "anywhere" }}>{r.note}</div>}
-      {/* D75: a rating with no note is the interviewer's view, beside the Twin's read; it settles nothing. */}
+      <div>
+      {r.note && <div style={{ color: "var(--text-2)", marginBottom: "8px", overflowWrap: "anywhere" }}>{r.note}</div>}
+      {/* a rating with no note is the interviewer's view, beside the assistant's read; it settles nothing. */}
       {r.ratings.filter((x) => x.counts === false && !x.note).map((x, i) => (
-        <div key={`unnoted-${i}`} style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginTop: "4px" }}>
+        <div key={`unnoted-${i}`} style={{ fontSize: "13px", color: "var(--text-2)", marginBottom: "8px" }}>
           {x.interviewer} rated this {x.rating} of 4, no note.
         </div>
       ))}
       {r.discussed_not_shown && (
-        // D77: the interview covered it without showing it. The Twin says so; nothing moves.
-        <div className="cw-req-discussed" style={{ display: "flex", gap: "6px", alignItems: "baseline", fontSize: "13px", color: "var(--color-text-secondary)", marginTop: "4px" }}>
-          <TwinGlyph />
+        // The interview covered it without showing it. The assistant says so; nothing moves.
+        <div className="cw-req-discussed" style={{ display: "flex", gap: "6px", alignItems: "baseline", fontSize: "13px", color: "var(--text-2)", marginBottom: "8px" }}>
+          <AssistantGlyph />
           <span>Discussed in the interview, not shown. I don&apos;t count that against them.</span>
         </div>
       )}
       {open && <Sources r={r} unread={unread} />}
+      </div>
     </div>
   );
 }
@@ -133,8 +130,8 @@ export function CandidateStoryView({ story, openEvidence, unread = false }: { st
         </div>
       )}
       {[["Must-haves", must], ["Nice-to-haves", rest]].map(([title, rows]) => (rows as Row[]).length > 0 && (
-        <div key={title as string} style={{ marginBottom: "20px" }}>
-          <h4 style={{ fontSize: "13px", fontWeight: 500, color: "var(--color-text-tertiary)", margin: "0 0 6px" }}>{title as string}</h4>
+        <div key={title as string} className="evidence-group">
+          <h4>{title as string}</h4>
           {(rows as Row[]).map((r) => <RequirementRow key={r.requirement_id} r={r} openEvidence={openEvidence} unread={unread} />)}
         </div>
       ))}

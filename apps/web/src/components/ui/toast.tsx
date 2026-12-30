@@ -43,18 +43,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         }}
       >
         {toasts.map((toast) => {
-          let bg = "var(--color-surface)";
-          let border = "var(--color-border)";
-          let text = "var(--color-text-primary)";
-          if (toast.type === "success") {
-            bg = "var(--color-success-subtle)";
-            border = "var(--color-success-border)";
-            text = "var(--color-success)";
-          } else if (toast.type === "error") {
-            bg = "var(--color-danger-subtle)";
-            border = "var(--color-danger-border)";
-            text = "var(--color-danger)";
-          }
+          const edge = toast.type === "success" ? "var(--shown)" : toast.type === "error" ? "var(--danger)" : "var(--action)";
 
           return (
             <div
@@ -62,15 +51,16 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               role="status"
               style={{
                 pointerEvents: "auto",
-                background: bg,
-                border: `1px solid ${border}`,
-                color: text,
-                borderRadius: "var(--radius-md, 6px)",
+                background: "var(--panel)",
+                border: "1px solid var(--rule)",
+                borderLeft: `4px solid ${edge}`,
+                color: "var(--text)",
+                borderRadius: "var(--round, 6px)",
                 padding: "10px 16px",
                 fontSize: "14px",
                 fontWeight: 500,
-                boxShadow: "var(--shadow-md)",
-                animation: "fadeIn 0.2s ease-out",
+                boxShadow: "var(--lift-2)",
+                animation: "appear var(--quick)",
                 maxWidth: "360px",
                 wordBreak: "break-word",
               }}

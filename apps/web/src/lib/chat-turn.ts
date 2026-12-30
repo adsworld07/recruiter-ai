@@ -1,6 +1,6 @@
 const STRUCTURED_MARKER = "[Structured Answers Provided]:";
 
-/** Splits a stored user turn into the recruiter's own words and their answers to the Twin's questions. */
+/** Splits a stored user turn into the recruiter's own words and their answers to the assistant's questions. */
 export function parseUserTurn(content: string): { text: string; answers: { question: string; answer: string }[] } {
   const at = content.indexOf(STRUCTURED_MARKER);
   if (at === -1) return { text: content, answers: [] };

@@ -1503,7 +1503,7 @@ async def _pool_filter_response(repo, hiring_goal_id, pf, query: str, start_time
         tool_calls, intent = ["pool_filter"], "statistical_query" if pf.counting else "candidate_search"
     except Exception as exc:
         logging.getLogger(__name__).exception("search_room_pool_filter_failed")
-        blocks = _limit_response(exc) or make_error_response("Twin couldn't process this right now. Please try again.", recoverable=True)
+        blocks = _limit_response(exc) or make_error_response("I couldn't process this right now. Please try again.", recoverable=True)
         tool_calls, intent = [f"error:{type(exc).__name__}"], "error"
     return _respond(blocks, tool_calls, intent, start_time)
 
@@ -1514,7 +1514,7 @@ async def _pool_criterion_response(repo, hiring_goal_id, pq, start_time) -> Twin
         intent = "statistical_query" if pq.counting else "candidate_search"
     except Exception as exc:
         logging.getLogger(__name__).exception("search_room_pool_criterion_failed")
-        blocks = _limit_response(exc) or make_error_response("Twin couldn't process this right now. Please try again.", recoverable=True)
+        blocks = _limit_response(exc) or make_error_response("I couldn't process this right now. Please try again.", recoverable=True)
         tool_calls, intent = [f"error:{type(exc).__name__}"], "error"
     serialized = serialize_blocks(blocks)
     if any(b.get("type") == "clarification" for b in serialized):
@@ -1573,7 +1573,7 @@ async def _person_on_subject(
     except Exception as exc:
         if _limit_response(exc) is None:
             logging.getLogger(__name__).exception("search_room_followup_failed")
-        blocks = _limit_response(exc) or make_error_response("Twin couldn't process this right now. Please try again.", recoverable=True)
+        blocks = _limit_response(exc) or make_error_response("I couldn't process this right now. Please try again.", recoverable=True)
         tool_calls, question = [f"error:{type(exc).__name__}"], ""
     return _respond(blocks, ["followup", *tool_calls], classified.intent.value, start_time, focus={
         "kind": "people", "candidate_ids": [info.candidate_id], "names": [who], "question": question, "subject": subject,
@@ -2001,7 +2001,7 @@ async def _answer(
         except Exception as exc:
             logging.getLogger(__name__).exception("search_room_journey_failed")
             journey_blocks = _limit_response(exc) or make_error_response(
-                "Twin couldn't process this right now. Please try again.", recoverable=True
+                "I couldn't process this right now. Please try again.", recoverable=True
             )
         return TwinResponse(
             intent="journey",
@@ -2021,7 +2021,7 @@ async def _answer(
                 repo, hiring_goal_id, ClassifiedQuery(intent=QueryIntent.SEARCH_QUESTION), llm, query, conversation_history)
         except Exception as exc:
             return _respond(_limit_response(exc) or make_error_response(
-                "Twin couldn't process this right now. Please try again.", recoverable=True),
+                "I couldn't process this right now. Please try again.", recoverable=True),
                 [f"error:{type(exc).__name__}"], "error", start_time)
         # The sentence can name some of the people and not all (live eval: one
         # of two), so the full list for the rest always follows it.
@@ -2313,7 +2313,7 @@ async def _answer(
         if limited is None:
             logging.getLogger(__name__).exception("search_room_query_failed")
         blocks = limited or make_error_response(
-            "Twin couldn't process this right now. Please try again.",
+            "I couldn't process this right now. Please try again.",
             recoverable=True,
         )
         tool_calls.append(f"error:{type(exc).__name__}")

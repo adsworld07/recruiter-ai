@@ -440,10 +440,10 @@ export default function BenchmarkView() {
   return (
     <div className={styles.container}>
       <Link href="/admin" className={styles.back}><ArrowLeft size={14} aria-hidden="true" /> Admin</Link>
-      <header className={styles.header}>
+      <header className="page-header">
         <div>
-          <h1 className={styles.title}>Hire Benchmark Lab</h1>
-          <p className={styles.subtitle}>How well Recruiter AI&apos;s hiring judgment matches labelled synthetic candidates. Internal only; never shown to recruiters.</p>
+          <h1>Hire Benchmark Lab</h1>
+          <p className="page-subtitle">How well Recruiter AI&apos;s hiring judgment matches labelled synthetic candidates. Internal only; never shown to recruiters.</p>
         </div>
         <span className={styles.roleTag}>Signed in as Recruiter AI {user?.platform_role}</span>
       </header>

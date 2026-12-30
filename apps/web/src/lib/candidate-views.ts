@@ -5,7 +5,7 @@ import type { CanonicalCandidate } from "./canonical-state";
  * the counts, the filters and the links that open them.
  *
  * Three kinds: what needs the recruiter (decided by the server), where people
- * are in hiring, and what the Twin thinks of them.
+ * are in hiring, and what the assistant thinks of them.
  */
 export const VIEWS = [
   "all", "needs_review",
@@ -38,11 +38,11 @@ export function inView(c: CanonicalCandidate, view: ViewKey): boolean {
     case "out": return phase === "not_progressing";
     // Their choice, not yours: never counted with the people you turned down.
     case "withdrew": return phase === "withdrew" || phase === "offer_declined";
-    // D95: only who the recruiter put on hold. Who the Twin couldn't settle is "Still open".
+    // D95: only who the recruiter put on hold. Who the assistant couldn't settle is "Still open".
     case "hold": return phase === "on_hold";
     case "recommended": return c.judgment === "Strongly Recommended";
     case "investigating":
-      // The Twin's read, whatever was decided since, like strong match and not a match beside it.
+      // The assistant's read, whatever was decided since, like strong match and not a match beside it.
       // Someone still being read, or whose file couldn't be, has no read yet: never counted as a possible match.
       return !inView(c, "processing") && c.judgment !== "Couldn't read" && c.judgment !== "Not read"
         && (c.judgment === "Needs Investigation" || (!c.decision && INVESTIGATING_STAGES.includes(c.stageLabel)));

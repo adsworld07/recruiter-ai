@@ -62,7 +62,7 @@ export function ConfirmLiveRun({
         <dd>{MODE_LABELS[e.mode] ?? e.mode}</dd>
         <dt>Candidates</dt>
         <dd>
-          {n(e.candidates)}{e.pairs ? " (including fairness twins)" : ""}
+          {n(e.candidates)}{e.pairs ? " (including fairness assistants)" : ""}
           {modes > 1 ? `, each read in ${modes} modes: ${n(e.candidate_runs)} candidate runs` : ""}
         </dd>
         <dt>Estimated cost</dt>

@@ -356,7 +356,7 @@ async def chat_with_twin_stream(
                 )
             else:
                 _logger.exception("search_room_message_failed")
-                message = "Twin could not process this right now."
+                message = "I couldn't process this right now."
             # The question and the failure are kept, so the conversation
             # reads the same after a reload (chat audit 1.5).
             failed = TwinResponse(
@@ -458,8 +458,8 @@ async def rate_answer(
             twin_message_id=msg.id,
             page_path=f"/goals/{hiring_goal_id}",
             message=(
-                f"A Twin answer was marked wrong. Reason: {reason}" if reason
-                else "A Twin answer was marked wrong (no reason given)."
+                f"An assistant answer was marked wrong. Reason: {reason}" if reason
+                else "An assistant answer was marked wrong (no reason given)."
             ) + f"\nAnswer id: {msg.id}",
         )
         db.add(report)
@@ -646,7 +646,7 @@ async def execute_twin_action(
         repo,
         application_id=app.id,
         action=action,
-        reason=reason if len(reason) >= 3 else "Decided in Ask your Twin. No reason was given.",
+        reason=reason if len(reason) >= 3 else "Decided in chat. No reason was given.",
         user_id=principal.user_id,
         user_label=principal.name or principal.email,
     )

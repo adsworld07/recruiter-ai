@@ -9,7 +9,7 @@ export type PrimaryJudgment =
   | "Recruiter Review"     // Lane 4: Mandatory met, fit or preferred criteria need human judgment
   | "Hold / Stalled"       // Lane 5: Screening stalled/concluded with residual ambiguity
   | "Not yet applied"      // D32: added without a resume; held, not read or judged until they apply
-  | "Not read"             // The recruiter decided without a Twin read, or there is nothing to read yet
+  | "Not read"             // The recruiter decided without an assistant read, or there is nothing to read yet
   | "Couldn't read"        // The file gave no text: nobody put them on hold, and nothing was judged
   | "Processing";          // Ingesting / not yet laned
 
@@ -23,7 +23,7 @@ export interface CanonicalCandidate {
   customAnswers?: Record<string, any> | null;
   source?: string | null;
   criteria?: api.CriterionAssessmentOut[];
-  /** The Twin's view. Never changed by what the recruiter decides (F-02). */
+  /** The assistant's view. Never changed by what the recruiter decides (F-02). */
   judgment: PrimaryJudgment;
   lane: CanonicalLane | null;
   /** The recruiter's standing decision, or null while undecided. */
@@ -116,11 +116,11 @@ export function resolveCanonicalLaneAndJudgment(params: {
 }
 
 /**
- * The Twin's view of an application. The server sends it separately from the
+ * The assistant's view of an application. The server sends it separately from the
  * recruiter's decision; `lane` alone is whichever of the two came last, so it
  * is only a fallback while no one has decided.
  */
-function twinView(
+function assistantView(
   app: api.StandingFields,
   fallback: { lane?: string | null; decisionType?: string | null; eligibility?: string | null; stage?: string | null; completedScreening?: boolean },
 ): { judgment: PrimaryJudgment; lane: CanonicalLane | null } {
@@ -198,7 +198,7 @@ export function toCanonical(app: api.ApplicationListOut): CanonicalCandidate {
   // 1. Resolve Identity
   const displayName = candidateDisplayName(app.candidate?.name, app.resume_filename);
   const unreadable = app.resume_status === "unreadable";
-  // Nothing for the Twin to read (only a name/email was imported): on hold for
+  // Nothing for the assistant to read (only a name/email was imported): on hold for
   // the recruiter, never "processing" forever.
   const nothingToRead = !app.resume_status && !app.processing_status && app.attention_kind === "nothing_to_read";
   const rawFunction = (app.candidate?.function || "").trim();
@@ -210,7 +210,7 @@ export function toCanonical(app: api.ApplicationListOut): CanonicalCandidate {
   // "On hold", which is a decision nobody made.
   const { judgment, lane } = (unreadable || nothingToRead) && !app.lane && !app.recruiter_decision
     ? { judgment: (unreadable ? "Couldn't read" : "Not read") as PrimaryJudgment, lane: null }
-    : twinView(app, {
+    : assistantView(app, {
         lane: app.lane,
         decisionType: app.judgment,
         eligibility: app.eligibility,
@@ -223,7 +223,7 @@ export function toCanonical(app: api.ApplicationListOut): CanonicalCandidate {
   let shortlistingStatus = app.shortlisting_status;
 
   // Enforce decision consistency: Ineligible / Lane 3 candidates must never show 'Needs Review' or 'Shortlisted'
-  // (the Twin's view only: once the recruiter has decided, their decision is the stage).
+  // (the assistant's view only: once the recruiter has decided, their decision is the stage).
   if (!app.recruiter_decision && (lane === "3" || judgment === "Not a match" || app.eligibility === "ineligible")) {
     stageLabel = "Not Shortlisted";
     shortlistingStatus = "not_shortlisted";
@@ -247,7 +247,7 @@ export function toCanonical(app: api.ApplicationListOut): CanonicalCandidate {
 
   const shortlistingLabel = shortlistingStatus === "not_shortlisted" ? (app.recruiter_decision?.label ?? "Not Shortlisted") : (
     app.shortlisting_label || (
-      shortlistingStatus === "shortlisted" ? "Recommended by the Twin" :
+      shortlistingStatus === "shortlisted" ? "Recommended by the assistant" :
       shortlistingStatus === "needs_review" ? "Needs Review" :
       shortlistingStatus === "evaluating" ? "Evaluating" :
       "Not Yet Evaluated"
@@ -326,7 +326,7 @@ export function toCanonicalFromDetails(app: api.ApplicationOut, judgment: any): 
   const displayName = candidateDisplayName(app.name, app.resume_filename);
   const displayFunction = judgment?.function_state?.candidate_function || "";
 
-  const view = twinView(app, {
+  const view = assistantView(app, {
     lane: judgment?.lane || app.current_lane,
     decisionType: judgment?.decision_type,
     eligibility: app.eligibility_status || judgment?.eligibility_status,
@@ -368,7 +368,7 @@ export function toCanonicalFromDetails(app: api.ApplicationOut, judgment: any): 
 
   const shortlistingLabel = shortlistingStatus === "not_shortlisted" ? (app.recruiter_decision?.label ?? "Not Shortlisted") : (
     app.shortlisting_label || (
-      shortlistingStatus === "shortlisted" ? "Recommended by the Twin" :
+      shortlistingStatus === "shortlisted" ? "Recommended by the assistant" :
       shortlistingStatus === "needs_review" ? "Needs Review" :
       shortlistingStatus === "evaluating" ? "Evaluating" :
       "Not Yet Evaluated"
@@ -453,19 +453,19 @@ const DISPLAY_LABELS: Record<string, string> = {
   "Strongly Recommended": "Strong match",
   // Must-haves not yet established: unknown is not "no". A question to them would settle it.
   "Needs Investigation": "Possible match",
-  // The Twin is asking the candidate a screening question.
+  // The assistant is asking the candidate a screening question.
   Investigating: "Screening",
   "Not a match": "Not a match",
   "Not a Match": "Not a match",
   // Must-haves met; fit is a judgment for the recruiter. Not "Needs you": that is said once, by the box.
   "Recruiter Review": "Your call",
-  // D95: the Twin couldn't settle it. "On hold" is only ever the recruiter's decision.
+  // D95: the assistant couldn't settle it. "On hold" is only ever the recruiter's decision.
   "Hold / Stalled": "Still open",
   "Not yet applied": "Not yet applied",
   "Not read": "Not read",
   Processing: "Reading",
   "Needs Review": "Your call",
-  // The Twin doesn't recommend them; nobody has decided. "Not progressing" is a recruiter's decision.
+  // The assistant doesn't recommend them; nobody has decided. "Not progressing" is a recruiter's decision.
   "Not Shortlisted": "Not decided yet",
   "Awaiting Candidate": "Waiting on candidate",
   "Awaiting Investigation": "Queued",
@@ -479,7 +479,7 @@ const DISPLAY_LABELS: Record<string, string> = {
 
 /**
  * The one status to show beside a name. Once the recruiter has acted, it is
- * where the candidate is in hiring; until then, it is the Twin's view.
+ * where the candidate is in hiring; until then, it is the assistant's view.
  */
 const later = (first: string, ...rest: (string | null | undefined)[]) =>
   rest.reduce<string>((a, b) => (b && Date.parse(b) > Date.parse(a) ? b : a), first);

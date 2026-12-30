@@ -35,10 +35,10 @@ function RowTable({ rows, label }: { rows: (QualityRow & { key: string; title: s
             <th>{label}</th>
             <th className={styles.num}>Read</th>
             <th className={styles.num}>Acted on</th>
-            <th title="People the Twin called strong match or not a match, where the recruiter went the same way">Agreement</th>
-            <th title="The Twin's first call was strong match; the recruiter rejected">Strong match → rejected</th>
-            <th title="The Twin's first call was anything but strong match; the recruiter advanced">Not strong match → advanced</th>
-            <th title="The Twin's first call was not a match; the recruiter advanced. The real-world false rejection">Not a match → advanced</th>
+            <th title="People the assistant called strong match or not a match, where the recruiter went the same way">Agreement</th>
+            <th title="The assistant's first call was strong match; the recruiter rejected">Strong match → rejected</th>
+            <th title="The assistant's first call was anything but strong match; the recruiter advanced">Not strong match → advanced</th>
+            <th title="The assistant's first call was not a match; the recruiter advanced. The real-world false rejection">Not a match → advanced</th>
             <th>Undo rate</th>
             <th>Failed reads</th>
             <th className={styles.num}>Median first read</th>
@@ -110,7 +110,7 @@ function LanesAndOutcomes({ q }: { q: Quality }) {
   return (
     <div className={styles.grid2}>
       <div>
-        <h3 className={styles.subhead}>The Twin&apos;s first call (lane mix)</h3>
+        <h3 className={styles.subhead}>The assistant&apos;s first call (lane mix)</h3>
         <table className={styles.table}>
           <thead><tr><th>Lane</th><th className={styles.num}>People</th><th className={styles.num}>Hired later</th></tr></thead>
           <tbody>
@@ -122,9 +122,9 @@ function LanesAndOutcomes({ q }: { q: Quality }) {
         </table>
       </div>
       <div>
-        <h3 className={styles.subhead}>&ldquo;Needs you&rdquo; resolutions: people the Twin left to the recruiter</h3>
+        <h3 className={styles.subhead}>&ldquo;Needs you&rdquo; resolutions: people the assistant left to the recruiter</h3>
         <table className={styles.table}>
-          <thead><tr><th>Twin&apos;s lane</th><th className={styles.num}>Advanced</th><th className={styles.num}>Held</th><th className={styles.num}>Rejected</th><th className={styles.num}>Not decided</th></tr></thead>
+          <thead><tr><th>Assistant&apos;s lane</th><th className={styles.num}>Advanced</th><th className={styles.num}>Held</th><th className={styles.num}>Rejected</th><th className={styles.num}>Not decided</th></tr></thead>
           <tbody>
             {OPEN_LANES.map((l) => {
               const r = o.needs_you_resolutions[l];
@@ -151,7 +151,7 @@ function LanesAndOutcomes({ q }: { q: Quality }) {
   );
 }
 
-/** D78: how the Twin's calls match what recruiters did. Counts only. */
+/** D78: how the assistant's calls match what recruiters did. Counts only. */
 export default function QualitySection() {
   const [period, setPeriod] = useState<Period>("30d");
   const { data: q, loading, error, reload } = useLoad(() => pilotQuality(period), [period]);
@@ -166,11 +166,11 @@ export default function QualitySection() {
             </Button>
           ))}
         </div>
-        <span className={styles.muted} style={{ fontSize: "var(--text-xs)" }}>Candidates added in the period; what happened to them since is counted whenever it happened.</span>
+        <span className={styles.muted} style={{ fontSize: "var(--size-xs)" }}>Candidates added in the period; what happened to them since is counted whenever it happened.</span>
       </div>
 
       <div className={styles.notice} role="note">
-        <strong>Agreement with recruiters, not accuracy.</strong> A recruiter&apos;s choice is a signal about the Twin, not ground truth
+        <strong>Agreement with recruiters, not accuracy.</strong> A recruiter&apos;s choice is a signal about the assistant, not ground truth
         about the candidate. Counts only, never a person: every count under 5 reads &ldquo;Fewer than 5&rdquo;, and so does a rate that
         would reveal one (D78).{" "}
         {q && <>Left out: {q.excluded.workspaces === 0 ? "no" : q.excluded.workspaces} {q.excluded.workspaces === 1 ? "workspace" : "workspaces"} marked Internal (Recruiter AI&apos;s own, practice and demo).</>}
@@ -185,7 +185,7 @@ export default function QualitySection() {
               <Tile label="Agreement with recruiters" value={o.agreement.shown ? `${Math.round(o.agreement.rate * 100)}%` : "—"} note={formatShare(o.agreement)} />
               <Tile label="Not a match, recruiter advanced" value={o.not_a_match_recruiter_advanced.shown ? `${Math.round(o.not_a_match_recruiter_advanced.rate * 100)}%` : "—"}
                 note={<>Real-world false rejection · {formatShare(o.not_a_match_recruiter_advanced)}</>} />
-              <Tile label="Twin advanced, recruiter rejected" value={o.twin_advanced_recruiter_rejected.shown ? `${Math.round(o.twin_advanced_recruiter_rejected.rate * 100)}%` : "—"}
+              <Tile label="Assistant advanced, recruiter rejected" value={o.twin_advanced_recruiter_rejected.shown ? `${Math.round(o.twin_advanced_recruiter_rejected.rate * 100)}%` : "—"}
                 note={formatShare(o.twin_advanced_recruiter_rejected)} />
               <Tile label="Median time to first read" value={formatDuration(o.median_time_to_first_read)} note={`Failed reads: ${formatShare(o.failed_reads)}`} />
             </div>
@@ -197,7 +197,7 @@ export default function QualitySection() {
               )}
             </Panel>
 
-            <Panel title="By role function" hint={`The role's function in the ${q.taxonomy_version} taxonomy. Agreement counts only people the Twin made a call on (strong match or not a match) and a recruiter then decided.`}>
+            <Panel title="By role function" hint={`The role's function in the ${q.taxonomy_version} taxonomy. Agreement counts only people the assistant made a call on (strong match or not a match) and a recruiter then decided.`}>
               <RowTable label="Function" rows={q.by_function.map((r) => ({ ...r, key: r.function, title: r.function }))} />
             </Panel>
 

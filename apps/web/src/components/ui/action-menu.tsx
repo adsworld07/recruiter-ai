@@ -9,7 +9,7 @@
  * An item with `danger` is set apart below a divider, never beside everyday ones.
  *
  * On a phone the sheet is rendered at the top of its dialog (or the page), so
- * no header's stacking context can put it under the tab bar or Ask your Twin.
+ * no header's stacking context can put it under the tab bar or Ask the assistant.
  */
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";

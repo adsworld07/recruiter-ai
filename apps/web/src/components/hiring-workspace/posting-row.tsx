@@ -26,13 +26,13 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
   );
 }
 
-/** One place a job can be posted. `brand` puts the site's logo beside its name (D60). */
+/** One place a job can be posted. `brand` puts the site's logo beside its name. */
 export function Row({ name, state, brand, children }: { name: string; state: string; brand?: BrandId; children?: React.ReactNode }) {
   return (
-    <li style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap", padding: "8px 0", borderTop: "1px solid var(--color-border-subtle)" }}>
+    <li style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap", padding: "8px 0", borderTop: "1px solid var(--rule)" }}>
       <span style={{ minWidth: 0 }}>
         <strong style={{ fontSize: "13px" }}>{brand ? <BrandLabel brand={brand}>{name}</BrandLabel> : name}</strong>
-        <span style={{ display: "block", fontSize: "12px", color: "var(--color-text-secondary)" }}>{state}</span>
+        <span style={{ display: "block", fontSize: "12px", color: "var(--text-2)" }}>{state}</span>
       </span>
       <span style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>{children}</span>
     </li>

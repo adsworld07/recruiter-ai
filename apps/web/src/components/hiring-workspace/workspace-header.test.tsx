@@ -8,7 +8,7 @@ vi.mock("./role-owner", () => ({ RoleOwner: () => <span>owner</span> }));
 
 const goal = (status: string) => ({ id: "g1", title: "Backend", status, public_job: { status: "published", slug: "x", public_title: "Backend" } }) as unknown as api.HiringGoalOut;
 const props = {
-  twinStatus: "Working", candidateCount: 3, activeTab: "twin" as const, onTabChange: vi.fn(), scorecardOpen: false, onToggleScorecard: vi.fn(),
+  assistantStatus: "Working", candidateCount: 3, activeTab: "twin" as const, onTabChange: vi.fn(), scorecardOpen: false, onToggleScorecard: vi.fn(),
   onRequestCloseRole: vi.fn(), onRequestShareRole: vi.fn(), onRequestEditJob: vi.fn(), onRequestCopyRole: vi.fn(), onOwnerChanged: vi.fn(),
 };
 
@@ -121,7 +121,7 @@ describe("a calm header (UX polish, problem 1)", () => {
 
 describe("the status chip doesn't repeat Needs you (problem 2)", () => {
   it("says Live while people wait on the recruiter", () => {
-    render(<WorkspaceHeader {...props} twinStatus="Waiting on you" goal={goal("published")} onRequest={vi.fn()} />);
+    render(<WorkspaceHeader {...props} assistantStatus="Waiting on you" goal={goal("published")} onRequest={vi.fn()} />);
     expect(screen.getByText("Live")).toBeInTheDocument();
     expect(screen.queryByText(/needs you/i)).toBeNull();
   });

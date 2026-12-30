@@ -9,6 +9,7 @@ import { candidateDisplayName } from "@/lib/canonical-state";
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, RefreshCw, Search } from "lucide-react";
+import { Cited } from "@/components/cited";
 
 export default function PeoplePage() {
   const [people, setPeople] = useState<api.Person[]>([]);
@@ -141,8 +142,8 @@ function PersonRow({ person }: { person: api.Person }) {
       <span className="avatar avatar-soft" aria-hidden="true">{initialsOf(person.name ?? "?")}</span>
       <div className="list-row-main">
         <span className="list-row-title">{name}</span>
-        {person.also_listed && <span style={{ fontSize: 13, color: "var(--color-text-secondary)" }}>Here twice: another entry has the same email address.</span>}
-        {person.quote && <blockquote style={{ margin: "2px 0 4px", paddingLeft: 8, borderLeft: "2px solid var(--color-border)", fontSize: 13, color: "var(--color-text-secondary)", overflowWrap: "anywhere" }}>{person.quote}</blockquote>}
+        {person.also_listed && <span style={{ fontSize: 13, color: "var(--text-2)" }}>Here twice: another entry has the same email address.</span>}
+        {person.quote && <Cited>{person.quote}</Cited>}
         <span style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", fontSize: 13 }}>
           {person.roles.map((r) => (
             <Link key={r.application_id} href={`/goals/${r.hiring_goal_id}?tab=candidates&candidate=${r.application_id}`} className="text-link">

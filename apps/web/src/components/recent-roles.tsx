@@ -9,7 +9,7 @@ import { deriveRolesList, type EnrichedRole } from "@/lib/home-tasks";
 
 const SHOWN = 5;
 
-// Each page mounts its own sidebar. Keep the last list, for the same person only, so it doesn't blink on every move.
+// Each page mounts its own top bar. Keep the last list, for the same person only, so it doesn't blink on every move.
 let last: { userKey: string; roles: EnrichedRole[] } | null = null;
 
 /** The open roles changed most recently: live ones and drafts, never closed ones. */
@@ -43,22 +43,19 @@ export function useRecentRoles(userKey: string): EnrichedRole[] {
   return roles;
 }
 
-export function RecentRoles({ roles }: { roles: EnrichedRole[] }) {
+export function RecentRoles({ roles, onOpen }: { roles: EnrichedRole[]; onOpen?: () => void }) {
   const pathname = usePathname();
   if (roles.length === 0) return null;
   return (
-    <nav className="sidebar-nav sidebar-group" aria-labelledby="sidebar-recent">
-      <h2 className="sidebar-group-title" id="sidebar-recent">Recent roles</h2>
-      {roles.map((r) => {
-        const active = pathname === `/goals/${r.id}`;
-        return (
-          <Link key={r.id} href={r.actionHref} title={r.title} aria-current={active ? "page" : undefined}
-            className={`sidebar-nav-item sidebar-recent ${active ? "active" : ""}`}>
-            <span className="sidebar-recent-title">{r.title}</span>
-            {!r.isLive && <span className="sidebar-recent-state">Draft</span>}
-          </Link>
-        );
-      })}
+    <nav aria-labelledby="recent-roles">
+      <h2 className="menu-title" id="recent-roles">Recent roles</h2>
+      {roles.map((r) => (
+        <Link key={r.id} href={r.actionHref} title={r.title} className="menu-item" onClick={onOpen}
+          aria-current={pathname === `/goals/${r.id}` ? "page" : undefined}>
+          <span className="menu-item-title">{r.title}</span>
+          {!r.isLive && <span className="menu-item-note">Draft</span>}
+        </Link>
+      ))}
     </nav>
   );
 }

@@ -104,10 +104,10 @@ function OpenDialog({ hiringGoalId, onCancel, onClosed, onOpenCandidate }: Props
       <div
         ref={ref}
         onClick={(e) => e.stopPropagation()}
-        style={{ background: "var(--color-surface)", borderRadius: "var(--radius-lg, 8px)", padding: "24px", maxWidth: "520px", width: "100%", maxHeight: "calc(100dvh - 32px)", overflowY: "auto", boxShadow: "var(--shadow-lg)" }}
+        style={{ background: "var(--panel)", borderRadius: "var(--round-l, 8px)", padding: "24px", maxWidth: "520px", width: "100%", maxHeight: "calc(100dvh - 32px)", overflowY: "auto", boxShadow: "var(--lift-2)" }}
       >
         <h2 id="close-role-title" style={{ fontSize: "20px", fontWeight: 500, margin: "0 0 4px" }}>Close this role</h2>
-        <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", margin: "0 0 16px" }}>
+        <p style={{ fontSize: "14px", color: "var(--text-2)", margin: "0 0 16px" }}>
           The job page stops taking applications. Everyone&apos;s record is kept, and nobody is emailed.
         </p>
 
@@ -118,7 +118,7 @@ function OpenDialog({ hiringGoalId, onCancel, onClosed, onOpenCandidate }: Props
             <span>Filled{hired.length > 0 ? ` by ${hired.map((h) => h.name).join(", ")}` : ""}</span>
           </label>
           {check && hired.length === 0 && (
-            <p style={{ margin: "0 0 4px 24px", fontSize: "13px", color: "var(--color-text-tertiary)" }}>
+            <p style={{ margin: "0 0 4px 24px", fontSize: "13px", color: "var(--text-3)" }}>
               Hired someone? Open them and mark them as hired first.
             </p>
           )}
@@ -127,7 +127,7 @@ function OpenDialog({ hiringGoalId, onCancel, onClosed, onOpenCandidate }: Props
             <span>Stopped without filling it</span>
           </label>
           {outcome === "stopped" && (
-            <label style={{ display: "block", fontSize: "13px", color: "var(--color-text-secondary)", margin: "4px 0 0 24px" }}>
+            <label style={{ display: "block", fontSize: "13px", color: "var(--text-2)", margin: "4px 0 0 24px" }}>
               Why did it stop? (only your team sees this)
               <input
                 value={reason}
@@ -142,7 +142,7 @@ function OpenDialog({ hiringGoalId, onCancel, onClosed, onOpenCandidate }: Props
         </fieldset>
 
         {ends.length > 0 && (
-          <section aria-label="Left open" style={{ marginTop: "16px", padding: "12px 14px", borderRadius: "var(--radius-lg)", border: "1px solid var(--color-warning-border)", background: "var(--color-warning-subtle)" }}>
+          <section aria-label="Left open" style={{ marginTop: "16px", padding: "12px 14px", borderRadius: "var(--round-l)", border: "1px solid var(--caution-edge)", background: "var(--caution-wash)" }}>
             <div style={{ fontSize: "14px", fontWeight: 500, marginBottom: "6px" }}>Still open on this role</div>
             {ends.map((end) => (
               <div key={end.kind} style={{ fontSize: "13px", padding: "6px 0" }}>
@@ -153,7 +153,7 @@ function OpenDialog({ hiringGoalId, onCancel, onClosed, onOpenCandidate }: Props
                       key={p.application_id}
                       type="button"
                       onClick={() => onOpenCandidate(p.application_id)}
-                      style={{ background: "none", border: "none", padding: "2px 0", color: "var(--color-link)", textDecoration: "underline", cursor: "pointer", fontSize: "13px" }}
+                      style={{ background: "none", border: "none", padding: "2px 0", color: "var(--action)", textDecoration: "underline", cursor: "pointer", fontSize: "13px" }}
                     >
                       {p.name}
                     </button>
@@ -185,7 +185,7 @@ function OpenDialog({ hiringGoalId, onCancel, onClosed, onOpenCandidate }: Props
             progressing. Nothing has been sent.
           </p>
         )}
-        {error && <p role="alert" style={{ fontSize: "13px", color: "var(--color-danger)", margin: "12px 0 0" }}>{error}</p>}
+        {error && <p role="alert" style={{ fontSize: "13px", color: "var(--danger)", margin: "12px 0 0" }}>{error}</p>}
 
         <div style={{ display: "flex", justifyContent: "flex-end", gap: "12px", marginTop: "20px" }}>
           <Button variant="ghost" onClick={onCancel} disabled={busy}>Keep it open</Button>

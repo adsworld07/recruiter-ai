@@ -2,14 +2,14 @@ import { render, screen, fireEvent, waitFor, within } from "@testing-library/rea
 import { describe, it, expect, vi } from "vitest";
 import { WorkspaceHeader } from "./workspace-header";
 import { CandidatesTab } from "./candidates-tab";
-import { TwinTab } from "./twin-tab";
+import { AssistantTab } from "./assistant-tab";
 import { CanonicalCandidate } from "@/lib/canonical-state";
 import * as api from "@/lib/api";
 import * as sapi from "@/lib/sourcing-api";
 
-// Mock Twin chat hook to avoid network streaming in tests
-vi.mock("@/components/search-room-twin/hooks/use-twin-chat", () => ({
-  useTwinChat: () => ({
+// Mock Assistant chat hook to avoid network streaming in tests
+vi.mock("@/components/search-room-assistant/hooks/use-assistant-chat", () => ({
+  useAssistantChat: () => ({
     state: { messages: [], isStreaming: false, isHydrating: false, error: null },
     sendMessage: vi.fn(),
     scrollRef: { current: null },
@@ -175,9 +175,9 @@ describe("WorkspaceHeader", () => {
     render(
       <WorkspaceHeader
         goal={mockGoal}
-        twinStatus="Working"
+        assistantStatus="Working"
         candidateCount={mockCandidates.length}
-        activeTab="twin"
+        activeTab="assistant"
         onTabChange={onTabChange}
         scorecardOpen={false}
         onToggleScorecard={onToggleScorecard}
@@ -186,9 +186,9 @@ describe("WorkspaceHeader", () => {
       />
     );
 
-    expect(screen.getByText("Senior Backend Engineer")).toBeInTheDocument();
-    expect(screen.getByText("Live · Twin reading")).toBeInTheDocument();
-    expect(screen.getByText("Twin")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Senior Backend Engineer" })).toBeInTheDocument();
+    expect(screen.getByText("Live · Assistant reading")).toBeInTheDocument();
+    expect(screen.getByText("Assistant")).toBeInTheDocument();
     expect(screen.getByText("Candidates")).toBeInTheDocument();
     expect(screen.getByText("2")).toBeInTheDocument();
 
@@ -207,7 +207,7 @@ describe("WorkspaceHeader", () => {
     render(
       <WorkspaceHeader
         goal={{ ...mockGoal, ...goal } as typeof mockGoal}
-        twinStatus="Up to date" candidateCount={2} activeTab="twin" onTabChange={vi.fn()} scorecardOpen={false}
+        assistantStatus="Up to date" candidateCount={2} activeTab="assistant" onTabChange={vi.fn()} scorecardOpen={false}
         onToggleScorecard={vi.fn()} onRequestCloseRole={on.close} onRequestShareRole={vi.fn()}
         onRequestEditJob={on.edit} onRequestCopyRole={on.copy}
       />
@@ -240,13 +240,13 @@ describe("WorkspaceHeader", () => {
   });
 });
 
-describe("TwinTab", () => {
-  it("renders Twin's Read summary metrics and attention items", () => {
+describe("AssistantTab", () => {
+  it("renders AI assessment summary metrics and attention items", () => {
     const onSelectCandidate = vi.fn();
     const onNavigateToCandidates = vi.fn();
 
     render(
-      <TwinTab
+      <AssistantTab
         goal={mockGoal}
         candidates={mockCandidates}
         onSelectCandidate={onSelectCandidate}
@@ -254,7 +254,7 @@ describe("TwinTab", () => {
       />
     );
 
-    expect(screen.getByText(/Your Twin's read/i)).toBeInTheDocument();
+    expect(screen.getByText(/AI assessment/i)).toBeInTheDocument();
     expect(screen.getByText(/1 strong match/i)).toBeInTheDocument();
     expect(screen.getByText(/1 person needs you/i)).toBeInTheDocument();
 
@@ -269,7 +269,7 @@ describe("TwinTab", () => {
   });
 
   it("uses the list's words: possible match, never investigating", () => {
-    const { container } = render(<TwinTab goal={mockGoal} candidates={mockCandidates} onSelectCandidate={vi.fn()} onNavigateToCandidates={vi.fn()} />);
+    const { container } = render(<AssistantTab goal={mockGoal} candidates={mockCandidates} onSelectCandidate={vi.fn()} onNavigateToCandidates={vi.fn()} />);
     expect(container.textContent).not.toMatch(/investigat/i);
   });
 
@@ -277,7 +277,7 @@ describe("TwinTab", () => {
     const clearCandidates = [mockCandidates[0]]; // only Alice, no attention
 
     render(
-      <TwinTab
+      <AssistantTab
         goal={mockGoal}
         candidates={clearCandidates}
         onSelectCandidate={vi.fn()}
@@ -306,7 +306,7 @@ describe("CandidatesTab", () => {
       />
     );
 
-    // No count beside the heading when nothing is filtered: the tab already says "Candidates 2" (Twin-voice, problem 2).
+    // No count beside the heading when nothing is filtered: the tab already says "Candidates 2" (assistant-voice, problem 2).
     expect(screen.queryByText(/\b2 of 2\b/)).toBeNull();
     expect(document.querySelector(".hw-cand-count-badge")).toBeNull();
 
@@ -314,13 +314,13 @@ describe("CandidatesTab", () => {
     expect(screen.getByRole("button", { name: /People you know/ })).toBeInTheDocument();
 
     // Five columns, in recruiter words (problem 3)
-    expect(screen.getAllByRole("columnheader").map((h) => h.textContent).filter(Boolean)).toEqual(["Name", "Next step", "Twin's read", "Must-haves", "Pay and notice"]);
+    expect(screen.getAllByRole("columnheader").map((h) => h.textContent).filter(Boolean)).toEqual(["Name", "Next step", "AI assessment", "Must-haves", "Pay and notice"]);
 
     // Table rows
     expect(screen.getByText("Alice Developer")).toBeInTheDocument();
     expect(screen.getByText("Bob Engineer")).toBeInTheDocument();
 
-    // The Twin's view, in plain words
+    // The assistant's view, in plain words
     expect(screen.getByText("Strong match", { selector: ".hw-rec-badge" })).toBeInTheDocument();
     expect(screen.getByText("Possible match", { selector: ".hw-rec-badge" })).toBeInTheDocument();
 
@@ -362,7 +362,7 @@ describe("CandidatesTab", () => {
     expect(screen.getByText("Export CSV")).toBeInTheDocument();
   });
 
-  it("renders Binary-style pop-up modal with navigation when a candidate is selected", () => {
+  it("opens the record beside the list, with next and previous, when a candidate is selected", () => {
     const onSelectCandidate = vi.fn();
     const onRefreshCandidates = vi.fn().mockResolvedValue(undefined);
 
@@ -380,9 +380,9 @@ describe("CandidatesTab", () => {
     const modal = screen.getByRole("dialog", { name: /^candidate details$/i });
     expect(modal).toBeInTheDocument();
 
-    // Since cand-1 is first (strongest), next arrow exists but not prev arrow
-    expect(screen.getByLabelText("Next candidate")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Previous candidate")).not.toBeInTheDocument();
+    // Since cand-1 is first (strongest), there is a next person but no previous one
+    expect(screen.getByLabelText("Next candidate")).toBeEnabled();
+    expect(screen.getByLabelText("Previous candidate")).toBeDisabled();
 
     // Clicking next candidate triggers onSelectCandidate with cand-2
     fireEvent.click(screen.getByLabelText("Next candidate"));
@@ -404,8 +404,8 @@ describe("CandidatesTab", () => {
     );
 
     // Now previous candidate button exists
-    expect(screen.getByLabelText("Previous candidate")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Next candidate")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Previous candidate")).toBeEnabled();
+    expect(screen.getByLabelText("Next candidate")).toBeDisabled();
 
     // Clicking previous candidate triggers onSelectCandidate with cand-1
     fireEvent.click(screen.getByLabelText("Previous candidate"));
@@ -465,7 +465,7 @@ describe("CandidatesTab", () => {
     expect(screen.getByText("Show all")).toBeInTheDocument();
   });
 
-  it("F-02: shows the recruiter's decision and the Twin's view side by side", () => {
+  it("F-02: shows the recruiter's decision and the assistant's view side by side", () => {
     const overridden: CanonicalCandidate = {
       ...quietCandidates[0], judgment: "Not a match", lane: "3", needsAttention: true, lastActivityText: "Shortlisted. No interview arranged yet.",
       decision: { action: "advance", label: "Shortlisted", reason: "Spoke to them", at: "2026-12-15T00:00:00Z", by: "Rina" },
@@ -631,7 +631,7 @@ describe("CandidatesTab", () => {
     const rows = [...container.querySelectorAll("tbody tr")];
     const bob = rows.find((r) => r.textContent?.includes("Bob Engineer"))!;
     const alice = rows.find((r) => r.textContent?.includes("Alice Developer"))!;
-    // Twin-voice, problem 2: the row only marks who needs the recruiter; the sentence is in the box (and the panel).
+    // assistant-voice, problem 2: the row only marks who needs the recruiter; the sentence is in the box (and the panel).
     expect(bob.querySelectorAll(".needs-marker")).toHaveLength(1);
     expect(bob.querySelector(".needs-marker")!.textContent).toBe("Needs you");
     expect(bob.textContent).not.toContain("Clarification required on infrastructure claims.");

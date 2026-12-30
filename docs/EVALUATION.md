@@ -20,8 +20,8 @@ Run on 29 December 2026, all passing. The API suite ran on Linux, in Docker.
 | API | Integration with PostgreSQL: pipeline stages, recovery, erasure | 138 |
 | API | HTTP through the whole app, with PostgreSQL | 834 |
 | **API total** | | **3,204** |
-| Web | Components and view logic (Vitest, jsdom) | 915 |
-| Extension | Popup, API client, manifest (Vitest, jsdom) | 69 |
+| Web | Components and view logic (Vitest, jsdom) | 914 |
+| Extension | Popup, API client, manifest (Vitest, jsdom) | 73 |
 
 How the model is handled: the API suite replaces Gemini with a scripted provider, removes any real key from the environment and
 makes no model call. `test_full_hiring_journey` takes one role from opening to close through the API that way.

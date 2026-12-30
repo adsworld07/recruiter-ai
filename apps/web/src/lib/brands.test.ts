@@ -6,7 +6,7 @@ const ASSETS = path.resolve(__dirname, "../assets/brands");
 const DOC = path.resolve(__dirname, "../../../../docs/BRAND_ASSETS.md");
 const REGISTRY_SRC = readFileSync(path.resolve(__dirname, "brands.ts"), "utf8");
 
-describe("brand registry (D60)", () => {
+describe("brand registry", () => {
   it.each(BRAND_IDS)("%s has a display name, sizes and either files or a reason", (id) => {
     const b: BrandEntry = BRANDS[id];
     expect(b.name.trim()).not.toBe("");

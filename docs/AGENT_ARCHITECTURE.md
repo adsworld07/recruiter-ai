@@ -1,6 +1,6 @@
 # Agent architecture
 
-The assistant, called "your Twin" in the app, is **a controlled workflow with model calls inside it**, not a model that
+The assistant is **a controlled workflow with model calls inside it**, not a model that
 picks its own next step. Code decides what runs, with which data, and what happens to the answer. The model reads,
 quotes, compares and drafts.
 
@@ -82,7 +82,7 @@ flowchart TB
 - A question about one résumé sends that whole résumé, masked. Quotes in the answer are checked like any other evidence.
 - "Shortlist Mina" returns a card to confirm. "Email Mina" is refused, with directions to the page where a person can do it.
 
-![An answer in the chat, with the people and sources it rests on](screenshots/chat.png)
+![An answer in the chat, with the quote and source it rests on](screenshots/chat.png)
 
 ## Structured output
 

@@ -177,7 +177,7 @@ describe("Canonical State Transformation", () => {
       resume_filename: "scan-2024.pdf",
     } as api.ApplicationListOut);
     expect(canonical.displayName).toBe("scan-2024.pdf (name not read)");
-    // Nobody put them on hold and the Twin has read nothing: the list says so.
+    // Nobody put them on hold and the assistant has read nothing: the list says so.
     expect(canonical.judgment).toBe("Couldn't read");
     expect(canonical.lane).toBeNull();
     expect(displayLabel(canonical.judgment)).toBe("Couldn't read");
@@ -255,7 +255,7 @@ describe("Canonical State Transformation", () => {
     expect(toCanonicalFromDetails({ ...app, processing_status: "running" }, null).judgment).toBe("Processing");
   });
 
-  it("B10: the Twin's no is never worded as the recruiter's decision", () => {
+  it("B10: the assistant's no is never worded as the recruiter's decision", () => {
     const canonical = toCanonical({
       application_id: "a", hiring_goal_id: "g", candidate: { name: "Alice Smith", function: null }, stage: "applied",
       stage_label: "Not Shortlisted", judgment: "not_relevant", lane: "3", eligibility: "ineligible", attention: false,
@@ -354,7 +354,7 @@ describe("attentionReason for audit-added kinds", () => {
   });
 });
 
-describe("F-02: the Twin's view and the recruiter's decision are separate", () => {
+describe("F-02: the assistant's view and the recruiter's decision are separate", () => {
   const step = (over: Partial<api.NextStep>): api.NextStep => ({
     phase: "shortlisted", phase_label: "Shortlisted", who: "you", kind: "schedule", label: "Shortlisted. No interview arranged yet.",
     action: "Schedule interview", since: null, ...over,
@@ -376,7 +376,7 @@ describe("F-02: the Twin's view and the recruiter's decision are separate", () =
     expect(toCanonical({ ...base, next_step: step({}), recruiter_decision: decision("hired", "Hired") }).updatedAt).toBe("2026-12-15T10:00:00Z");
   });
 
-  it("an override keeps both: the Twin saw no match, the recruiter shortlisted", () => {
+  it("an override keeps both: the assistant saw no match, the recruiter shortlisted", () => {
     const app = { ...base, twin_lane: "3", twin_judgment: "not_relevant", recruiter_decision: decision("advance", "Shortlisted"), next_step: step({}) };
     const listed = toCanonical(app);
     const detail = toCanonicalFromDetails(
@@ -393,7 +393,7 @@ describe("F-02: the Twin's view and the recruiter's decision are separate", () =
     }
   });
 
-  it("a rejection never makes the Twin's strong match read as no match", () => {
+  it("a rejection never makes the assistant's strong match read as no match", () => {
     const c = toCanonical({
       ...base, lane: "3", judgment: "not_relevant", eligibility: "eligible", twin_lane: "1", twin_judgment: "progress",
       stage_label: "Not Progressing", recruiter_decision: decision("reject", "Not progressing"),
@@ -403,7 +403,7 @@ describe("F-02: the Twin's view and the recruiter's decision are separate", () =
     expect(statusLabel(c)).toBe("Not progressing");
   });
 
-  it("a decision made without a Twin read is not called a match", () => {
+  it("a decision made without an assistant read is not called a match", () => {
     const c = toCanonical({ ...base, eligibility: "pending", twin_lane: null, recruiter_decision: decision("advance", "Shortlisted"), next_step: step({}) });
     expect(c.judgment).toBe("Not read");
   });
@@ -423,7 +423,7 @@ describe("F-02: the Twin's view and the recruiter's decision are separate", () =
   });
 });
 
-describe("the Twin's view never reuses Needs you (problem 2)", () => {
+describe("the assistant's view never reuses Needs you (problem 2)", () => {
   it("lane 4, must-haves met with fit to judge, is the recruiter's call", () => {
     expect(displayLabel("Recruiter Review")).toBe("Your call");
     expect(displayLabel("Needs Review")).toBe("Your call");

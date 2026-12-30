@@ -54,7 +54,7 @@ export function ShareShortlistDialog({ hiringGoalId, people, onClose, onOpenCand
     const early = preview.read_before_change ?? [];
     return (
       <Modal title={`What ${preview.reviewer} will get`} onClose={onClose} width={720} footer={<>
-        {error && <p role="alert" style={{ margin: "0 0 8px", fontSize: "13px", color: "var(--color-danger)" }}>{error}</p>}
+        {error && <p role="alert" style={{ margin: "0 0 8px", fontSize: "13px", color: "var(--danger)" }}>{error}</p>}
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
           <button
             type="button" style={{ ...btn(true), height: "auto", minHeight: "32px", whiteSpace: "normal", overflowWrap: "anywhere", textAlign: "left" }} disabled={busy}
@@ -70,12 +70,12 @@ export function ShareShortlistDialog({ hiringGoalId, people, onClose, onOpenCand
         </div>
       </>}>
         {early.length > 0 && (
-          <p role="status" style={{ fontSize: "14px", background: "var(--color-surface-sunken)", borderRadius: "var(--radius-md)", padding: "10px 12px", margin: "0 0 14px" }}>
+          <p role="status" style={{ fontSize: "14px", background: "var(--well)", borderRadius: "var(--round)", padding: "10px 12px", margin: "0 0 14px" }}>
             {`You changed what you look for after I read ${joinNames(early)}. Anything you added shows as not settled here. To fill it in, read them again first.`}
           </p>
         )}
-        <section aria-label="The email" style={{ border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-lg)", padding: "12px 16px", marginBottom: "14px", fontSize: "14px" }}>
-          <div style={{ color: "var(--color-text-secondary)", marginBottom: "8px" }}>To {preview.email.to}</div>
+        <section aria-label="The email" style={{ border: "1px solid var(--rule)", borderRadius: "var(--round-l)", padding: "12px 16px", marginBottom: "14px", fontSize: "14px" }}>
+          <div style={{ color: "var(--text-2)", marginBottom: "8px" }}>To {preview.email.to}</div>
           {preview.email.html ? (
             <EmailPreview html={preview.email.html} subject={preview.email.subject} maxHeight="45vh" />
           ) : (
@@ -85,7 +85,7 @@ export function ShareShortlistDialog({ hiringGoalId, people, onClose, onOpenCand
             </>
           )}
         </section>
-        <section aria-label="The page" style={{ border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-lg)", padding: "4px 16px" }}>
+        <section aria-label="The page" style={{ border: "1px solid var(--rule)", borderRadius: "var(--round-l)", padding: "4px 16px" }}>
           {preview.people.map((p) => <article key={p.application_id} aria-label={p.name} style={{ padding: "12px 0" }}><ShortlistPerson person={p} /></article>)}
         </section>
       </Modal>
@@ -97,29 +97,29 @@ export function ShareShortlistDialog({ hiringGoalId, people, onClose, onOpenCand
       {sentTo && (
         <div>
           <p role="status" style={{ fontSize: "15px", margin: "0 0 4px" }}>Sent to {sentTo.name} at {sentTo.email}.</p>
-          <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", margin: "0 0 12px" }}>What they say will show here and under Needs you.</p>
+          <p style={{ fontSize: "14px", color: "var(--text-2)", margin: "0 0 12px" }}>What they say will show here and under Needs you.</p>
           <div style={{ display: "flex", gap: "8px" }}>
             <button type="button" style={btn(true)} onClick={onClose}>Done</button>
             <button type="button" style={btn(false)} onClick={() => setSentTo(null)}>Send to someone else</button>
           </div>
         </div>
       )}
-      {!sentTo && <><p style={{ fontSize: "14px", color: "var(--color-text-secondary)", margin: "0 0 12px" }}>
+      {!sentTo && <><p style={{ fontSize: "14px", color: "var(--text-2)", margin: "0 0 12px" }}>
         A hiring manager gets a private link, no account needed. They see the evidence for each person you choose and can say yes, no or ask you something.
         They never see contact details, resume files or interview transcripts. The link works for 30 days.
       </p>
       <form onSubmit={(e) => { e.preventDefault(); void run(async () => setPreview(await api.previewShortlist(hiringGoalId, asked)), async () => undefined); }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "10px" }}>
-          <label style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>Their name
+          <label style={{ fontSize: "13px", color: "var(--text-2)" }}>Their name
             <input data-autofocus value={name} maxLength={120} onChange={(e) => setName(e.target.value)} style={{ ...inputStyle, marginTop: "3px" }} />
           </label>
-          <label style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>Their email
+          <label style={{ fontSize: "13px", color: "var(--text-2)" }}>Their email
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} style={{ ...inputStyle, marginTop: "3px" }} />
           </label>
         </div>
         <fieldset style={{ border: "none", padding: 0, margin: "14px 0 0", fontSize: "14px" }}>
-          <legend style={{ fontSize: "13px", color: "var(--color-text-secondary)", padding: 0, marginBottom: "4px" }}>Who to send</legend>
-          {people.length === 0 && <div style={{ color: "var(--color-text-secondary)" }}>Nobody is shortlisted yet.</div>}
+          <legend style={{ fontSize: "13px", color: "var(--text-2)", padding: 0, marginBottom: "4px" }}>Who to send</legend>
+          {people.length === 0 && <div style={{ color: "var(--text-2)" }}>Nobody is shortlisted yet.</div>}
           {people.map((p) => (
             <label key={p.id} style={{ display: "flex", gap: "8px", alignItems: "center", padding: "3px 0" }}>
               <input type="checkbox" checked={!left.includes(p.id)} onChange={(e) => setLeft((v) => (e.target.checked ? v.filter((x) => x !== p.id) : [...v, p.id]))} />
@@ -130,18 +130,18 @@ export function ShareShortlistDialog({ hiringGoalId, people, onClose, onOpenCand
         <label style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginTop: "10px", fontSize: "14px" }}>
           <input type="checkbox" checked={showPay} onChange={(e) => setShowPay(e.target.checked)} style={{ marginTop: "3px" }} />
           <span>Show pay and notice period
-            <span style={{ display: "block", fontSize: "13px", color: "var(--color-text-secondary)" }}>For everybody on the page. Otherwise both are hidden, inside resume quotes too.</span>
+            <span style={{ display: "block", fontSize: "13px", color: "var(--text-2)" }}>For everybody on the page. Otherwise both are hidden, inside resume quotes too.</span>
           </span>
         </label>
         <button type="submit" style={{ ...btn(true), marginTop: "12px" }} disabled={busy || !name.trim() || !email.trim() || chosen.length === 0}>Preview</button>
       </form></>}
-      {error && <p role="alert" style={{ fontSize: "13px", color: "var(--color-danger)" }}>{error}</p>}
+      {error && <p role="alert" style={{ fontSize: "13px", color: "var(--danger)" }}>{error}</p>}
       {links.map((r) => (
-        <section key={r.id} aria-label={`${r.name}'s view`} style={{ borderTop: "1px solid var(--color-border-subtle)", marginTop: "16px", paddingTop: "12px" }}>
+        <section key={r.id} aria-label={`${r.name}'s view`} style={{ borderTop: "1px solid var(--rule)", marginTop: "16px", paddingTop: "12px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "8px", alignItems: "baseline", flexWrap: "wrap" }}>
             <div>
               <div style={{ fontSize: "14px", fontWeight: 500 }}>{r.name}</div>
-              <div style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>{r.email} · {standing(r)}</div>
+              <div style={{ fontSize: "13px", color: "var(--text-2)" }}>{r.email} · {standing(r)}</div>
             </div>
             {r.status === "open" && (
               <button type="button" aria-label={`Close ${r.name}'s link`} style={btn(false, true)} disabled={busy} onClick={() => void run(() => api.revokeRoleReview(r.id))}>Close link</button>
@@ -153,11 +153,11 @@ export function ShareShortlistDialog({ hiringGoalId, people, onClose, onOpenCand
                 <li key={x.application_id} style={{ fontSize: "13px", padding: "6px 0" }}>
                   <button
                     type="button" onClick={() => onOpenCandidate(x.application_id)}
-                    style={{ background: "none", border: "none", padding: 0, cursor: "pointer", font: "inherit", fontWeight: 500, color: "var(--color-link)", textDecoration: "underline" }}
+                    style={{ background: "none", border: "none", padding: 0, cursor: "pointer", font: "inherit", fontWeight: 500, color: "var(--action)", textDecoration: "underline" }}
                   >{x.candidate_name || "Unnamed candidate"}</button>
                   <span>: {SAID[x.verdict]}</span>
-                  {x.note && <div style={{ color: "var(--color-text-secondary)" }}>{x.note}</div>}
-                  {x.reply && <div style={{ color: "var(--color-text-secondary)" }}>You replied: {x.reply}</div>}
+                  {x.note && <div style={{ color: "var(--text-2)" }}>{x.note}</div>}
+                  {x.reply && <div style={{ color: "var(--text-2)" }}>You replied: {x.reply}</div>}
                 </li>
               ))}
             </ul>

@@ -28,7 +28,7 @@ async def test_102_with_no_reason_at_all_the_record_says_so(client, session_fact
     url = f"/v1/hiring-goals/{s['goal_id']}/search-room/twin/actions/execute"
     card = await _card(client, session_factory, s, action_type="update_stage", action_payload={"action": "hold", "reason": ""})
     decision = (await client.post(url, json=card["body"])).json()["decision"]
-    assert decision["reason"] == "Decided in Ask your Twin. No reason was given."
+    assert decision["reason"] == "Decided in chat. No reason was given."
 
 
 async def test_90_an_offer_mentions_the_interview_still_booked(client, session_factory) -> None:

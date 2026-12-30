@@ -153,7 +153,7 @@ export default function CalendarSection() {
     return (
       <div className={styles.panel} style={{ textAlign: "center", padding: "48px" }}>
         <Loader2 size={24} style={{ animation: "spin 1s linear infinite" }} />
-        <p style={{ marginTop: "12px", color: "var(--color-text-secondary)" }}>Loading calendar settings…</p>
+        <p style={{ marginTop: "12px", color: "var(--text-2)" }}>Loading calendar settings…</p>
       </div>
     );
   }
@@ -238,9 +238,9 @@ export default function CalendarSection() {
           </p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {(status?.members ?? []).map((m) => (
-              <li key={m.user_id} style={{ display: "flex", justifyContent: "space-between", gap: "8px", padding: "6px 0", fontSize: "14px", borderBottom: "1px solid var(--color-border-subtle)" }}>
+              <li key={m.user_id} style={{ display: "flex", justifyContent: "space-between", gap: "8px", padding: "6px 0", fontSize: "14px", borderBottom: "1px solid var(--rule)" }}>
                 <span>{m.name}</span>
-                <span style={{ color: m.calendar?.status === "active" ? "var(--color-success)" : "var(--color-text-tertiary)" }}>
+                <span style={{ color: m.calendar?.status === "active" ? "var(--shown)" : "var(--text-3)" }}>
                   {m.calendar ? (
                     m.calendar.status === "active" ? (
                       brandByName(m.calendar.provider_label) ? (

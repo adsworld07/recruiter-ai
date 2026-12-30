@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { PublicArt, PublicFooter, PublicHeader } from '@/components/public-frame';
+import { PublicFooter, PublicHeader } from '@/components/public-frame';
 import { PublicLinkGone } from '@/components/public-link-gone';
 import { interviewName } from '@/lib/interview-type';
 import { CandidatePrivacyNotice } from '@/components/candidate-privacy-notice';
@@ -102,7 +102,6 @@ export default function InterviewInvitationPage() {
   return (
     <div className="public-page">
       <PublicHeader organization={data.organization_name} />
-      <PublicArt />
       <main className="public-main">
         <div>
           <h1>
@@ -117,7 +116,7 @@ export default function InterviewInvitationPage() {
             <div role="status" className="public-panel">
               <div style={{ fontWeight: 500 }}>{data.confirmed_label}</div>
               {data.confirmed_start && !sameZone && (
-                <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Your local time: {localTime(data.confirmed_start)}</div>
+                <div style={{ fontSize: '13px', color: 'var(--text-2)' }}>Your local time: {localTime(data.confirmed_start)}</div>
               )}
               {data.meeting_url && (
                 <div style={{ marginTop: '6px' }}>
@@ -128,7 +127,7 @@ export default function InterviewInvitationPage() {
               <a className="btn btn-secondary" href={api.publicInterviewIcsUrl(String(token))} download style={{ marginTop: '12px' }}>
                 Add to my calendar
               </a>
-              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '10px 0 0' }}>
+              <p style={{ fontSize: '13px', color: 'var(--text-2)', margin: '10px 0 0' }}>
                 Need to change it? Reply to the email you received and the hiring team will help.
               </p>
             </div>
@@ -157,7 +156,7 @@ export default function InterviewInvitationPage() {
                       {!sameZone && (
                         <>
                           <br />
-                          <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Your local time: {localTime(s.start)}</span>
+                          <span style={{ fontSize: '13px', color: 'var(--text-2)' }}>Your local time: {localTime(s.start)}</span>
                         </>
                       )}
                     </span>
@@ -174,7 +173,7 @@ export default function InterviewInvitationPage() {
                   </div>
                 )}
               </fieldset>
-              {error && <div role="alert" style={{ color: 'var(--color-danger)', margin: '8px 0' }}>{error}</div>}
+              {error && <div role="alert" style={{ color: 'var(--danger)', margin: '8px 0' }}>{error}</div>}
               <button type="submit" className="btn btn-primary btn-lg" disabled={busy || (!noneWork && !choice)} style={{ margin: '12px 0 24px' }}>
                 {noneWork ? 'Send' : 'Confirm this time'}
               </button>

@@ -253,8 +253,8 @@ export default function LabelReviewSection({ isOwner }: { isOwner: boolean }) {
   useEffect(() => { if (o.data) res.reload(); }, [o.data]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className={styles.section} aria-label="Recruiter review">
-      <h2 className={styles.title} style={{ fontSize: "var(--text-xl)" }}>Recruiter review</h2>
-      <p className={styles.subtitle}>
+      <h2 className="block-title">Recruiter review</h2>
+      <p className="page-subtitle">
         Real recruiters check the draft labels. They answer blind first; Claude&apos;s draft is shown only after their answer is saved.
       </p>
       <Loadable loading={o.loading} error={o.error} retry={o.reload}>

@@ -25,12 +25,12 @@ import { useCandidateMessages } from "./candidate-messages-panel";
 import { InterviewEmails } from "./interview-emails";
 
 const STATUS_COPY: Record<api.InterviewStatus, { label: string; tone: string; help: string }> = {
-  draft: { label: "Draft", tone: "var(--color-warning)", help: "Times offered, invitation not sent. Approve the invitation below to send it." },
-  proposed: { label: "Proposed", tone: "var(--color-text-primary)", help: "Invitation approved. Waiting for the candidate to choose a time." },
-  confirmed: { label: "Confirmed", tone: "var(--color-success)", help: "" },
-  completed: { label: "Completed", tone: "var(--color-text-secondary)", help: "" },
-  cancelled: { label: "Cancelled", tone: "var(--color-text-tertiary)", help: "" },
-  rescheduled: { label: "Rescheduled", tone: "var(--color-text-tertiary)", help: "Replaced by newer times." },
+  draft: { label: "Draft", tone: "var(--caution)", help: "Times offered, invitation not sent. Approve the invitation below to send it." },
+  proposed: { label: "Proposed", tone: "var(--text)", help: "Invitation approved. Waiting for the candidate to choose a time." },
+  confirmed: { label: "Confirmed", tone: "var(--shown)", help: "" },
+  completed: { label: "Completed", tone: "var(--text-2)", help: "" },
+  cancelled: { label: "Cancelled", tone: "var(--text-3)", help: "" },
+  rescheduled: { label: "Rescheduled", tone: "var(--text-3)", help: "Replaced by newer times." },
 };
 
 const TYPES = ["First interview", "Phone screen", "Technical", "Hiring manager", "Culture and values", "Final"];
@@ -64,7 +64,7 @@ export function browserZone(): string {
   }
 }
 
-const label: React.CSSProperties = { display: "block", fontSize: "12px", color: "var(--color-text-secondary)", margin: "8px 0 3px" };
+const label: React.CSSProperties = { display: "block", fontSize: "12px", color: "var(--text-2)", margin: "8px 0 3px" };
 
 const OTHER = "other";
 
@@ -135,10 +135,10 @@ function FreeTimes({
       <button type="button" style={btn(false)} disabled={busy} onClick={() => void find()}>
         {busy ? "Reading the calendar…" : shown ? "Find free times again" : "Find free times"}
       </button>
-      {error && <div role="alert" style={{ color: "var(--color-danger)", fontSize: "13px", marginTop: "6px" }}>{error}</div>}
+      {error && <div role="alert" style={{ color: "var(--danger)", fontSize: "13px", marginTop: "6px" }}>{error}</div>}
       {shown && (
         <div style={{ marginTop: "8px" }}>
-          <div style={{ fontSize: "12px", color: "var(--color-text-secondary)", marginBottom: "6px" }}>{shown.message}</div>
+          <div style={{ fontSize: "12px", color: "var(--text-2)", marginBottom: "6px" }}>{shown.message}</div>
           {days.map((day) => (
             <div key={day} role="group" aria-label={dayOf(day)} style={{ display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center", marginBottom: "6px" }}>
               <span aria-hidden="true" style={{ fontSize: "13px", minWidth: "84px" }}>{dayOf(day)}</span>
@@ -151,10 +151,10 @@ function FreeTimes({
                     aria-pressed={added}
                     aria-label={s.label}
                     onClick={() => onPick(s)}
-                    style={{ ...btn(false), fontWeight: 500, fontVariantNumeric: "tabular-nums", borderColor: added ? "var(--color-success)" : "var(--color-border)" }}
+                    style={{ ...btn(false), fontWeight: 500, fontVariantNumeric: "tabular-nums", borderColor: added ? "var(--shown)" : "var(--rule)" }}
                   >
                     {added ? "✓ " : ""}{s.local.slice(11)}
-                    {tz !== mine && <span style={{ fontWeight: 400, color: "var(--color-text-secondary)" }}> · {localTime(s.start, mine).slice(11)} for you</span>}
+                    {tz !== mine && <span style={{ fontWeight: 400, color: "var(--text-2)" }}> · {localTime(s.start, mine).slice(11)} for you</span>}
                   </button>
                 );
               })}
@@ -333,7 +333,7 @@ export function InterviewForm({
         e.preventDefault();
         void submit();
       }}
-      style={{ ...card, borderColor: "var(--color-border-strong)" }}
+      style={{ ...card, borderColor: "var(--rule-2)" }}
     >
       {contacts.length > 0 && <datalist id="iv-contacts">{contacts.map((c) => <option key={c.email} value={c.name}>{c.email}</option>)}</datalist>}
       {rounds.length > 0 && (
@@ -346,12 +346,12 @@ export function InterviewForm({
         </div>
       )}
       {brief && (
-        <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "6px 0 10px" }}>
+        <div style={{ fontSize: "13px", color: "var(--text-2)", margin: "6px 0 10px" }}>
           <div>{duration} minutes with {[member?.name ?? name, ...others.map((p) => p.name)].join(", ")} · times in {tz}</div>
           {!!step?.covers_names?.length && <div>Covers {step.covers_names.join(", ")}</div>}
           <button
             type="button" onClick={() => setDetails(true)}
-            style={{ background: "none", border: "none", padding: "4px 0", fontSize: "13px", color: "var(--color-link)", textDecoration: "underline", cursor: "pointer" }}
+            style={{ background: "none", border: "none", padding: "4px 0", fontSize: "13px", color: "var(--action)", textDecoration: "underline", cursor: "pointer" }}
           >
             Change details
           </button>
@@ -475,7 +475,7 @@ export function InterviewForm({
           )}
         </legend>
         {tz !== browserZone() && (
-          <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "0 0 8px" }}>
+          <div style={{ fontSize: "13px", color: "var(--text-2)", margin: "0 0 8px" }}>
             Times are in {zoneCity(tz)} time{tz === roleZone ? ", where the role is" : ""}. You are on {zoneCity(browserZone())} time.
           </div>
         )}
@@ -517,17 +517,17 @@ export function InterviewForm({
         <input type="checkbox" checked={askAfter} onChange={(e) => setAskAfter(e.target.checked)} />
         <span>
           Email {others.length ? "each interviewer" : "the interviewer"} for feedback when the interview ends, and remind them once.
-          {!member && !email.trim() && <span style={{ color: "var(--color-text-tertiary)" }}> Needs their email address.</span>}
+          {!member && !email.trim() && <span style={{ color: "var(--text-3)" }}> Needs their email address.</span>}
         </span>
       </label>
 
-      {error && <div role="alert" style={{ color: "var(--color-danger)", fontSize: "13px", marginTop: "8px" }}>{error}</div>}
+      {error && <div role="alert" style={{ color: "var(--danger)", fontSize: "13px", marginTop: "8px" }}>{error}</div>}
       {nowhere && (
-        <div role="alert" style={{ color: "var(--color-warning)", fontSize: "13px", marginTop: "8px" }}>
+        <div role="alert" style={{ color: "var(--caution)", fontSize: "13px", marginTop: "8px" }}>
           There&apos;s no meeting link or place, so neither the candidate nor the interviewer will be told where to go. Add one above, or{" "}
           <button
             type="button" disabled={busy} onClick={() => void submit(true)}
-            style={{ background: "none", border: "none", padding: 0, font: "inherit", color: "var(--color-link)", textDecoration: "underline", cursor: "pointer" }}
+            style={{ background: "none", border: "none", padding: 0, font: "inherit", color: "var(--action)", textDecoration: "underline", cursor: "pointer" }}
           >
             continue without one
           </button>.
@@ -537,7 +537,7 @@ export function InterviewForm({
         <button type="submit" style={btn(true)} disabled={busy}>{submitLabel}</button>
         <button type="button" style={btn(false)} disabled={busy} onClick={onCancel}>Cancel</button>
       </div>
-      <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "6px" }}>
+      <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "6px" }}>
         This only drafts the emails. You review and approve them before anything is sent.
       </div>
     </form>
@@ -545,13 +545,13 @@ export function InterviewForm({
 }
 
 const CALENDAR_COPY: Partial<Record<api.CalendarSyncState, { text: (i: api.InterviewOut) => string; tone: string }>> = {
-  pending: { text: () => "Adding to the interviewer's calendar…", tone: "var(--color-text-secondary)" },
-  created: { text: (i) => `On the interviewer's ${i.calendar_provider_label ?? "calendar"}.`, tone: "var(--color-success)" },
-  failed: { text: () => "Not on the calendar yet. I'll keep trying.", tone: "var(--color-warning)" },
-  needs_reconnect: { text: () => "Not on the calendar: the calendar connection stopped working.", tone: "var(--color-danger)" },
-  not_connected: { text: () => "Not on anyone's calendar: nobody on this interview has connected one.", tone: "var(--color-text-tertiary)" },
-  remove_pending: { text: () => "Removing from the calendar…", tone: "var(--color-text-secondary)" },
-  removed: { text: () => "Removed from the calendar.", tone: "var(--color-text-tertiary)" },
+  pending: { text: () => "Adding to the interviewer's calendar…", tone: "var(--text-2)" },
+  created: { text: (i) => `On the interviewer's ${i.calendar_provider_label ?? "calendar"}.`, tone: "var(--shown)" },
+  failed: { text: () => "Not on the calendar yet. I'll keep trying.", tone: "var(--caution)" },
+  needs_reconnect: { text: () => "Not on the calendar: the calendar connection stopped working.", tone: "var(--danger)" },
+  not_connected: { text: () => "Not on anyone's calendar: nobody on this interview has connected one.", tone: "var(--text-3)" },
+  remove_pending: { text: () => "Removing from the calendar…", tone: "var(--text-2)" },
+  removed: { text: () => "Removed from the calendar.", tone: "var(--text-3)" },
 };
 
 function CalendarLine({ interview }: { interview: api.InterviewOut }) {
@@ -582,7 +582,7 @@ function AutoFeedbackLine({ interview, busy, onSet }: { interview: api.Interview
   const asked = everyone.filter((p) => p.email).map((p) => p.name ?? "");
   const missing = everyone.filter((p) => !p.email).map((p) => p.name ?? "");
   return (
-    <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "6px" }}>
+    <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "6px" }}>
       {!on
         ? `You'll ask ${joinNames(everyone.map((p) => p.name ?? ""), 5)} for feedback yourself.`
         : [
@@ -592,7 +592,7 @@ function AutoFeedbackLine({ interview, busy, onSet }: { interview: api.Interview
       {(asked.length > 0 || !on) && (
         <button
           type="button" disabled={busy} onClick={() => onSet(!on)}
-          style={{ background: "none", border: "none", padding: 0, fontSize: "12px", color: "var(--color-link)", textDecoration: "underline", cursor: "pointer" }}
+          style={{ background: "none", border: "none", padding: 0, fontSize: "12px", color: "var(--action)", textDecoration: "underline", cursor: "pointer" }}
         >
           {on ? "Don't ask automatically" : "Ask automatically"}
         </button>
@@ -614,7 +614,7 @@ function LaterEmails({ interview }: { interview: api.InterviewOut }) {
     say("Reminder", interview.reminder_state, "the day before"),
   ].filter(Boolean);
   if (!lines.length) return null;
-  return <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "6px" }}>{lines.join(" ")}</div>;
+  return <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "6px" }}>{lines.join(" ")}</div>;
 }
 
 function InterviewCard({
@@ -700,18 +700,18 @@ function InterviewCard({
         <div style={{ fontSize: "15px", fontWeight: 500 }}>
           {interview.interview_type} with {with_whom}
         </div>
-        <span style={{ fontSize: "12px", fontWeight: 500, color: declined ? "var(--color-warning)" : copy.tone }}>{declined ? "Needs new times" : copy.label}</span>
+        <span style={{ fontSize: "12px", fontWeight: 500, color: declined ? "var(--caution)" : copy.tone }}>{declined ? "Needs new times" : copy.label}</span>
       </div>
-      {help && <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "4px 0" }}>{help}</div>}
+      {help && <div style={{ fontSize: "13px", color: "var(--text-2)", margin: "4px 0" }}>{help}</div>}
       {replaces && (
-        <div role="note" style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "4px 0" }}>
+        <div role="note" style={{ fontSize: "13px", color: "var(--text-2)", margin: "4px 0" }}>
           {replaces.confirmed_label
             ? `These are new times. The interview on ${replaces.confirmed_label} still stands until they are sent.`
             : "These are new times. The ones you sent earlier still stand until these are sent."}
         </div>
       )}
       {newTimesWaiting && (
-        <div role="note" style={{ fontSize: "13px", color: "var(--color-warning)", margin: "4px 0" }}>
+        <div role="note" style={{ fontSize: "13px", color: "var(--caution)", margin: "4px 0" }}>
           New times are drafted. This interview stands until the new times are sent.
         </div>
       )}
@@ -720,20 +720,20 @@ function InterviewCard({
         <div style={{ fontSize: "14px", margin: "8px 0" }}>
           <strong>{interview.status === "confirmed" ? "Confirmed:" : "Was:"}</strong> {interview.confirmed_label}
           {interview.confirmed_via && (
-            <span style={{ color: "var(--color-text-tertiary)", fontSize: "12px" }}>
+            <span style={{ color: "var(--text-3)", fontSize: "12px" }}>
               {" "}({interview.confirmed_via === "candidate" ? "chosen by the candidate" : "recorded by your team"})
             </span>
           )}
         </div>
       ) : (
         <div style={{ fontSize: "13px", margin: "8px 0" }}>
-          <div style={{ color: "var(--color-text-tertiary)", fontSize: "12px" }}>Offered times (not confirmed)</div>
+          <div style={{ color: "var(--text-3)", fontSize: "12px" }}>Offered times (not confirmed)</div>
           <ul style={{ margin: "4px 0 0", paddingLeft: "18px" }}>
             {interview.slots.map((s) => <li key={s.start}>{s.label}</li>)}
           </ul>
         </div>
       )}
-      <div style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>
+      <div style={{ fontSize: "13px", color: "var(--text-2)" }}>
         {interview.duration_minutes} minutes
         {interview.meeting_url ? <> · <a href={interview.meeting_url} target="_blank" rel="noreferrer">Meeting link</a></> : null}
         {interview.location ? ` · ${interview.location}` : ""}
@@ -741,11 +741,11 @@ function InterviewCard({
       <CalendarLine interview={interview} />
       <AutoFeedbackLine interview={interview} busy={busy} onSet={(on) => run(() => api.setAutoFeedback(interview.id, on))} />
       {declined && (
-        <div role="note" style={{ fontSize: "13px", color: "var(--color-warning)", marginTop: "6px" }}>
+        <div role="note" style={{ fontSize: "13px", color: "var(--caution)", marginTop: "6px" }}>
           None of these times work for the candidate. They wrote: “{interview.candidate_note}”
         </div>
       )}
-      {interview.status_reason && <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)", marginTop: "6px" }}>Reason: {interview.status_reason}</div>}
+      {interview.status_reason && <div style={{ fontSize: "13px", color: "var(--text-3)", marginTop: "6px" }}>Reason: {interview.status_reason}</div>}
 
       <div style={{ display: "flex", gap: "8px", marginTop: "12px", flexWrap: "wrap" }}>
         {interview.status === "confirmed" && (
@@ -785,14 +785,14 @@ function InterviewCard({
             <button type="button" style={btn(false)} onClick={() => setMode("idle")}>Back</button>
           </div>
           {interview.status === "draft" && (
-            <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "4px" }}>The unsent invitation will be withdrawn.</div>
+            <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "4px" }}>The unsent invitation will be withdrawn.</div>
           )}
         </div>
       )}
       {mode === "cancel" && (
         <div style={{ marginTop: "10px" }}>
           {!replaces && (
-            <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "0 0 8px" }}>
+            <p style={{ fontSize: "13px", color: "var(--text-2)", margin: "0 0 8px" }}>
               {[
                 theyKnow ? "I'll draft an email telling the candidate, for you to approve." : "The candidate hasn't been sent this, so there is no email to them.",
                 booked && emailed.length ? `${joinNames(emailed, 5)} ${emailed.length === 1 ? "is" : "are"} told by email straight away.` : "",
@@ -816,7 +816,7 @@ function InterviewCard({
       {(mode === "reschedule" || mode === "correct") && (
         <div style={{ marginTop: "10px" }}>
           {mode === "correct" && (
-            <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginBottom: "8px" }}>
+            <div style={{ fontSize: "13px", color: "var(--text-2)", marginBottom: "8px" }}>
               Nothing has been sent. The emails are written again from what you save, so any wording you changed in them is replaced.
             </div>
           )}
@@ -837,22 +837,22 @@ function InterviewCard({
         </div>
       )}
 
-      {note && <div role="status" style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginTop: "8px" }}>{note}</div>}
+      {note && <div role="status" style={{ fontSize: "13px", color: "var(--text-2)", marginTop: "8px" }}>{note}</div>}
 
       <div ref={approvalRef} style={{ scrollMarginTop: "72px", scrollMarginBottom: "120px" }}>
       {warnings.length > 0 && ["draft", "proposed"].includes(interview.status) && (
-        <div role="alert" style={{ marginTop: "12px", fontSize: "13px", color: "var(--color-warning)" }}>
+        <div role="alert" style={{ marginTop: "12px", fontSize: "13px", color: "var(--caution)" }}>
           {warnings.map((w) => <div key={w}>{w}</div>)}
         </div>
       )}
       {["draft", "proposed"].includes(interview.status) && emailed.length > 0 && (
-        <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--text-2)" }}>
           {joinNames(emailed, 5)} {emailed.length === 1 ? "is" : "are"} emailed the details once a time is chosen, and get{emailed.length === 1 ? "s" : ""} a
           calendar invitation if the interviewer&apos;s calendar is connected.
         </div>
       )}
       {stale.length > 0 && (
-        <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--color-text-secondary)", display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+        <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--text-2)", display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
           <span>The interview has ended, so the {stale.length === 1 ? (stale[0].kind === "interview_reminder" ? "reminder" : "confirmation") : "confirmation and reminder"} drafted for it {stale.length === 1 ? "isn't" : "aren't"} needed. Nothing was sent.</span>
           <button type="button" style={btn(false)} disabled={busy} onClick={() => run(() => Promise.all(stale.map((m) => api.cancelMessage(m.id))), "Discarded. Nothing was sent.")}>
             Discard {stale.length === 1 ? "it" : "them"}
@@ -869,7 +869,7 @@ function InterviewCard({
       )}
       </div>
       {invitation && invitation.delivery_state === "sent" && (
-        <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "8px" }}>Invitation sent {when(invitation.sent_at)}.</div>
+        <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "8px" }}>Invitation sent {when(invitation.sent_at)}.</div>
       )}
       {open && <LaterEmails interview={interview} />}
       {cancellation && cancellation.delivery_state !== "sent" && (
@@ -996,7 +996,7 @@ export function InterviewsPanel({ applicationId, hiringGoalId, onChanged, startC
         />
       )}
       {upcoming.length === 0 && !creating && (
-        <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)", marginBottom: "12px" }}>
+        <div style={{ fontSize: "13px", color: "var(--text-3)", marginBottom: "12px" }}>
           No interviews yet. I draft each invitation for you to approve.
         </div>
       )}
@@ -1009,7 +1009,7 @@ export function InterviewsPanel({ applicationId, hiringGoalId, onChanged, startC
       ))}
       {past.length > 0 && (
         <details style={{ marginTop: "8px" }}>
-          <summary style={{ cursor: "pointer", fontSize: "13px", color: "var(--color-text-secondary)" }}>Past and cancelled ({past.length})</summary>
+          <summary style={{ cursor: "pointer", fontSize: "13px", color: "var(--text-2)" }}>Past and cancelled ({past.length})</summary>
           <div style={{ marginTop: "8px" }}>
             {past.map((i) => <InterviewCard key={i.id} interview={i} messages={messages} onChanged={refresh} onDrafted={drafted} />)}
           </div>

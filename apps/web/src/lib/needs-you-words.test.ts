@@ -3,7 +3,7 @@ import { needsYouSentence, needsYouWords } from "./needs-you-words";
 
 const one = { name: "Arjun Mehta", count: 1 };
 
-describe("Needs you, in two parts: what the Twin did, then what is left (D48)", () => {
+describe("Needs you, in two parts: what the assistant did, then what is left", () => {
   it("someone who meets every must-have", () => {
     expect(needsYouWords({ kind: "decide", label: "Meets every must-have. Shortlist?" }, one)).toEqual({
       did: "I read their resume. They meet every must-have.",
@@ -35,7 +35,7 @@ describe("Needs you, in two parts: what the Twin did, then what is left (D48)", 
 
   it("a client's yes: the client's words, then the one step, and no claim of free times", () => {
     const w = needsYouWords({ kind: "schedule", label: "Kavya said yes. No interview arranged yet." }, one);
-    // The yes is the client's doing, not the Twin's: marked so it carries no Twin glyph (D59).
+    // The yes is the client's doing, not the assistant's: marked so it carries no Assistant glyph.
     expect(w).toEqual({ did: "Kavya said yes.", next: "Pick a time and I'll draft the invitation to Arjun.", by: "others" });
     expect(`${w.did} ${w.next}`).not.toMatch(/found|free time/i);
   });
@@ -54,16 +54,16 @@ describe("Needs you, in two parts: what the Twin did, then what is left (D48)", 
     expect(needsYouWords({ kind: "decide", label: "The resume leaves something open. Your call." }, one).next).toBe("This one is your call. You can also write to them.");
   });
 
-  it("interview feedback is the interviewers' doing, so it is not drawn as the Twin's", () => {
+  it("interview feedback is the interviewers' doing, so it is not drawn as the assistant's", () => {
     expect(needsYouWords({ kind: "decide_after_interviews", label: "" }, one).by).toBe("others");
     expect(needsYouWords({ kind: "decide", label: "Meets every must-have. Shortlist?" }, one).by).toBeUndefined();
   });
 
-  it("claims nothing when the Twin did nothing for the step", () => {
+  it("claims nothing when the assistant did nothing for the step", () => {
     for (const kind of ["reviewer_question", "client_no", "message_failed", "cancel_interview", "offer_quiet", "feedback_late"]) {
       expect(needsYouWords({ kind, label: "Priya asked: “Notice period?”" }, one).did).toBeNull();
     }
-    // A draft may be the recruiter's own: the Twin does not say it wrote it.
+    // A draft may be the recruiter's own: the assistant does not say it wrote it.
     const draft = needsYouWords({ kind: "message_draft", label: "The interview invitation is drafted but not sent." }, one);
     expect(draft.did).toBeNull();
     expect(draft.next).toBe("The interview invitation is drafted but not sent. Review it; nothing reaches Arjun until you approve.");
@@ -73,11 +73,11 @@ describe("Needs you, in two parts: what the Twin did, then what is left (D48)", 
     expect(needsYouWords({ kind: "something_new", label: "Do the thing." }, one)).toEqual({ did: null, next: "Do the thing." });
   });
 
-  it("while the Twin reads, it says so in the first person and asks nothing", () => {
+  it("while the assistant reads, it says so in the first person and asks nothing", () => {
     expect(needsYouWords({ kind: "reading", label: "I'm reading their resume." }, one)).toEqual({ did: "I'm reading their resume.", next: null });
   });
 
-  it("the Twin's no is its view, in D38's words, and the decision stays the recruiter's", () => {
+  it("the assistant's no is its view, in D38's words, and the decision stays the recruiter's", () => {
     const w = needsYouWords({ kind: "confirm_no", label: "I don't see a match on the evidence. The decision is yours." }, one);
     expect(w).toEqual({ did: "I read their resume. Not a match on the evidence.", next: "The decision is yours." });
     expect(needsYouSentence(w)).not.toMatch(/reject/i);
@@ -100,13 +100,13 @@ describe("Needs you, in two parts: what the Twin did, then what is left (D48)", 
       did: "I couldn't read their resume.", next: "Open it and check the file." });
   });
 
-  it("never speaks of the Twin in the third person, for any step the server sends", () => {
+  it("never speaks of the assistant in the third person, for any step the server sends", () => {
     const kinds = ["decide", "screening_approval", "screening_inconclusive", "must_haves_open", "function_review", "unknown_function",
       "screening_unanswered", "possible_duplicate", "unreadable_resume", "read_failed", "processing_failed", "message_draft", "schedule",
       "decide_after_interviews", "reading", "confirm_no", "feedback_late", "client_no", "reviewer_question"];
     for (const kind of kinds) {
       const said = needsYouSentence(needsYouWords({ kind, label: "Meets every must-have. Shortlist?" }, one));
-      expect(said, kind).not.toMatch(/\bthe Twin\b|\byour Twin\b/i);
+      expect(said, kind).not.toMatch(/\bthe Assistant\b|\byour Assistant\b/i);
     }
   });
 

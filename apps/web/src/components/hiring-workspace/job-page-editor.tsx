@@ -89,11 +89,11 @@ export function JobPageEditor({ goal, add = [], onSaved, onCancel }: {
       role="dialog" aria-modal="true" aria-labelledby="job-page-title"
       style={{ position: "fixed", inset: 0, background: "var(--scrim)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, padding: "16px" }}
     >
-      <div ref={ref} style={{ background: "var(--color-surface)", borderRadius: "var(--radius-lg, 8px)", padding: "24px", maxWidth: "720px", width: "100%", maxHeight: "calc(100dvh - 32px)", overflowY: "auto" }}>
+      <div ref={ref} style={{ background: "var(--panel)", borderRadius: "var(--round-l, 8px)", padding: "24px", maxWidth: "720px", width: "100%", maxHeight: "calc(100dvh - 32px)", overflowY: "auto" }}>
         <h2 id="job-page-title" style={{ fontSize: "20px", fontWeight: 500, margin: "0 0 4px" }}>Edit job page</h2>
-        <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", margin: "0 0 16px" }}>
+        <p style={{ fontSize: "14px", color: "var(--text-2)", margin: "0 0 16px" }}>
           {job.status === "published" ? "Candidates see changes straight away; the link stays the same." : "Candidates see this once you publish the role."}
-          {" "}This doesn&apos;t change what the Twin looks for.
+          {" "}This doesn&apos;t change what the assistant looks for.
         </p>
         <form onSubmit={(e) => { e.preventDefault(); void save(); }}>
           <label className="job-fact">
@@ -107,7 +107,7 @@ export function JobPageEditor({ goal, add = [], onSaved, onCancel }: {
               <textarea className="form-control" rows={rows} value={text[key] ?? ""} onChange={(e) => setText((t) => ({ ...t, [key]: e.target.value }))} />
             </label>
           ))}
-          {error && <p role="alert" style={{ color: "var(--color-danger)", fontSize: "13px" }}>{error}</p>}
+          {error && <p role="alert" style={{ color: "var(--danger)", fontSize: "13px" }}>{error}</p>}
           <div style={{ display: "flex", justifyContent: "flex-end", gap: "12px", marginTop: "16px" }}>
             <Button type="button" variant="ghost" disabled={busy} onClick={onCancel}>Cancel</Button>
             <Button type="submit" disabled={busy || !title.trim() || !description.trim()}>{busy ? "Saving…" : "Save job page"}</Button>

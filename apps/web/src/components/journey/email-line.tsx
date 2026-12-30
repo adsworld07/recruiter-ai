@@ -60,7 +60,7 @@ export function EmailLine({
   const addBoth = email ? "Add name" : "Add name and email";
   const field: React.CSSProperties = {
     display: "block", marginTop: "2px", width: "260px", maxWidth: "100%", padding: "6px 8px", fontSize: "13px",
-    border: "1px solid var(--color-border)", borderRadius: "var(--radius-md)", background: "var(--color-surface)",
+    border: "1px solid var(--rule)", borderRadius: "var(--round)", background: "var(--panel)",
   };
 
   if (editing) {
@@ -70,7 +70,7 @@ export function EmailLine({
         style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "flex-end", marginTop: "6px" }}
       >
         {nameMissing && (
-          <label style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>
+          <label style={{ fontSize: "13px", color: "var(--text-2)" }}>
             Name
             <input
               ref={input} value={name} disabled={busy} maxLength={200} autoComplete="off" onChange={(e) => setName(e.target.value)}
@@ -78,7 +78,7 @@ export function EmailLine({
             />
           </label>
         )}
-        <label style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <label style={{ fontSize: "13px", color: "var(--text-2)" }}>
           Email
           <input
             ref={nameMissing ? undefined : input} type="email" required={!nameMissing} value={text} disabled={busy} maxLength={254}
@@ -88,10 +88,10 @@ export function EmailLine({
         </label>
         <button type="submit" style={btn(true)} disabled={busy || !(text.trim() || (nameMissing && name.trim()))}>{busy ? "Saving…" : "Save"}</button>
         <button type="button" style={btn(false)} disabled={busy} onClick={() => setEditing(false)}>Back</button>
-        <p style={{ width: "100%", margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <p style={{ width: "100%", margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
           Nothing is sent when you save. Anything not yet sent comes back to you to approve for the new address.
         </p>
-        {error && <div role="alert" style={{ width: "100%", fontSize: "13px", color: "var(--color-danger)" }}>{error}</div>}
+        {error && <div role="alert" style={{ width: "100%", fontSize: "13px", color: "var(--danger)" }}>{error}</div>}
       </form>
     );
   }
@@ -101,7 +101,7 @@ export function EmailLine({
       {" "}
       <button
         type="button" onClick={open} aria-label={nameMissing ? addBoth : email ? "Change email" : "Add email"}
-        style={{ background: "none", border: "none", padding: 0, fontSize: "13px", color: "var(--color-link)", textDecoration: "underline", cursor: "pointer" }}
+        style={{ background: "none", border: "none", padding: 0, fontSize: "13px", color: "var(--action)", textDecoration: "underline", cursor: "pointer" }}
       >
         {nameMissing ? addBoth : email ? "Change" : "Add email"}
       </button>

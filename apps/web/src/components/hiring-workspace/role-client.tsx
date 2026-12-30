@@ -47,7 +47,7 @@ export function ClientDialog({ goal, onChanged, onClose }: Props & { onClose: ()
   return (
     <Modal title="Who is this role for?" onClose={onClose} width={480}>
       <form onSubmit={(e) => { e.preventDefault(); void save(client, named); }}>
-        <label style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>Client
+        <label style={{ fontSize: "13px", color: "var(--text-2)" }}>Client
           <input data-autofocus value={name} maxLength={120} onChange={(e) => setName(e.target.value)} placeholder="e.g. PayNest" style={{ ...inputStyle, margin: "3px 0 12px" }} />
         </label>
         <fieldset disabled={!client} style={{ border: "none", padding: 0, margin: 0 }}>
@@ -62,14 +62,14 @@ export function ClientDialog({ goal, onChanged, onClose }: Props & { onClose: ()
           </label>
         </fieldset>
         {/* Always there: a line that appears while typing would push Save away from the click. */}
-        <p style={{ fontSize: "13px", background: "var(--color-surface-sunken)", borderRadius: "var(--radius-md)", padding: "10px 12px", margin: "10px 0 0" }}>
+        <p style={{ fontSize: "13px", background: "var(--well)", borderRadius: "var(--round)", padding: "10px 12px", margin: "10px 0 0" }}>
           <strong>{`${goal.public_job?.public_title || goal.title} at ${named && client ? client : "our client"}`}</strong>
         </p>
-        <p style={{ fontSize: "13px", color: "var(--color-text-tertiary)", margin: "8px 0 0" }}>
+        <p style={{ fontSize: "13px", color: "var(--text-3)", margin: "8px 0 0" }}>
           Used on the job page, in the texts you share and in new emails. Emails you already drafted or approved keep their words.
           {named ? " The job description keeps its words too." : " The job description says “our client” too."} Emails still come from your company.
         </p>
-        {error && <p role="alert" style={{ fontSize: "13px", color: "var(--color-danger)" }}>{error}</p>}
+        {error && <p role="alert" style={{ fontSize: "13px", color: "var(--danger)" }}>{error}</p>}
         <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "16px", flexWrap: "wrap" }}>
           {goal.client_name && <button type="button" style={btn(false)} disabled={busy} onClick={() => void save(null, false)}>Remove client</button>}
           <button type="submit" style={btn(true)} disabled={busy || !client}>Save</button>

@@ -6,8 +6,8 @@ import { useLookAgain } from "@/lib/use-look-again";
 import { toCanonical, CanonicalCandidate } from "@/lib/canonical-state";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { TwinPanel } from "@/components/search-room-twin/twin-panel";
-import { TwinChatProvider } from "@/components/search-room-twin/hooks/use-twin-chat";
+import { AssistantPanel } from "@/components/search-room-assistant/assistant-panel";
+import { AssistantChatProvider } from "@/components/search-room-assistant/hooks/use-assistant-chat";
 import { useToast } from "@/components/ui/toast";
 
 import { WorkspaceHeader, type RoleDialog } from "@/components/hiring-workspace/workspace-header";
@@ -21,13 +21,13 @@ import { ScorecardDrawer } from "@/components/hiring-workspace/scorecard-drawer"
 import { StaleCriteriaBanner } from "@/components/hiring-workspace/stale-criteria-banner";
 import { RoleFunctionPicker } from "@/components/role-function-picker";
 import { Button } from "@/components/ui/button";
-import { TwinTab } from "@/components/hiring-workspace/twin-tab";
+import { AssistantTab } from "@/components/hiring-workspace/assistant-tab";
 import { CandidatesTab } from "@/components/hiring-workspace/candidates-tab";
 import { useCandidateStatusPolling } from "@/hooks/use-candidate-status-polling";
 import { landingTab } from "@/lib/role-tab";
 import { newestOnly } from "@/lib/newest";
 import "@/components/hiring-workspace/hiring-workspace.css";
-import { TwinSinceLine } from "@/components/twin-since-line";
+import { AssistantSinceLine } from "@/components/assistant-since-line";
 import { useReadingNow } from "@/lib/use-reading-now";
 import { onMessagesChanged, onPeopleChanged } from "@/lib/messages-events";
 
@@ -50,8 +50,8 @@ export default function HiringGoalDetailPage() {
     setSelectedCandidateId(candidateParam);
   }, [candidateParam]);
 
-  // The role opens on its candidates, where the work is (D41). The Twin's read
-  // and the chat are one click away on the Twin tab, or ?tab=twin.
+  // The role opens on its candidates, where the work is (D41). The assistant's read
+  // and the chat are one click away on the assistant tab, or ?tab=assistant.
   const activeTab = landingTab(tabParam, selectedCandidateId);
 
   const [goal, setGoal] = useState<api.HiringGoalOut | null>(null);
@@ -69,7 +69,7 @@ export default function HiringGoalDetailPage() {
   // Bumped when something changes what candidates were judged against, so the
   // re-evaluation offer re-checks.
   const [staleKey, setStaleKey] = useState(0);
-  // The working line on the since line (D59): the same open reading jobs as Home's "Now:".
+  // The working line on the since line: the same open reading jobs as Home's "Now:".
   // Asked again when the list changes (an upload), and every 15 s while reading.
   const readingKey = `${candidates.length}:${candidates.filter((c) => c.judgment === "Processing").length}`;
   const reading = useReadingNow(goalId, readingKey);
@@ -100,7 +100,7 @@ export default function HiringGoalDetailPage() {
     loadData();
   }, [loadData]);
 
-  // A decision in Ask your Twin, or an email sent from a panel here, moves people on:
+  // A decision in Ask the assistant, or an email sent from a panel here, moves people on:
   // the counts and "Needs you" follow without a reload.
   useEffect(() => {
     const again = () => void loadData();
@@ -127,8 +127,8 @@ export default function HiringGoalDetailPage() {
 
   // Tab switching with URL preservation without full reload
   const handleTabChange = useCallback(
-    (newTab: "twin" | "candidates", view?: string) => {
-      if (newTab === "twin") {
+    (newTab: "assistant" | "candidates", view?: string) => {
+      if (newTab === "assistant") {
         setSelectedCandidateId(null);
       }
       const sp = new URLSearchParams(window.location.search);
@@ -136,7 +136,7 @@ export default function HiringGoalDetailPage() {
       // F-14: a count opens the people it counted.
       if (view) sp.set("view", view);
       else sp.delete("view");
-      if (newTab === "twin" && sp.has("candidate")) {
+      if (newTab === "assistant" && sp.has("candidate")) {
         sp.delete("candidate");
       }
       router.replace(`/goals/${goalId}?${sp.toString()}`, { scroll: false });
@@ -207,7 +207,7 @@ export default function HiringGoalDetailPage() {
         <div style={{ padding: "100px 48px", textAlign: "center" }}>
           <div
             style={{
-              color: "var(--color-text-secondary)",
+              color: "var(--text-2)",
               marginBottom: "16px",
               fontSize: "15px",
             }}
@@ -228,7 +228,7 @@ export default function HiringGoalDetailPage() {
 
   if (!goal) return null;
 
-  /* ── Derived Twin Status ────────────────────────────────── */
+  /* ── Derived Assistant Status ────────────────────────────────── */
   const numProcessing = candidates.filter(
     (c) => c.judgment === "Processing"
   ).length;
@@ -238,22 +238,22 @@ export default function HiringGoalDetailPage() {
   const numAttention = candidates.filter((c) => c.needsAttention).length;
 
   const isOpenRole = goal.status === "active" || goal.status === "published";
-  let twinStatus = isOpenRole ? "Working" : goal.status;
+  let assistantStatus = isOpenRole ? "Working" : goal.status;
   if (isOpenRole && numProcessing === 0 && numLane2 === 0) {
-    twinStatus = "Up to date";
+    assistantStatus = "Up to date";
   }
   if (numAttention > 0) {
-    twinStatus = "Waiting on you";
+    assistantStatus = "Waiting on you";
   }
 
   return (
-    <TwinChatProvider hiringGoalId={goalId}>
+    <AssistantChatProvider hiringGoalId={goalId}>
     <AppShell fullWidth>
       <div className="hw-container">
         {/* Full-width Workspace Header with Tabs */}
         <WorkspaceHeader
           goal={goal}
-          twinStatus={twinStatus}
+          assistantStatus={assistantStatus}
           candidateCount={candidates.length}
           shortlistedCount={candidates.filter((c) => c.decision?.action === "advance").length}
           activeTab={activeTab}
@@ -300,9 +300,9 @@ export default function HiringGoalDetailPage() {
             role="alert"
             style={{
               margin: "16px 32px 0",
-              border: "1px solid var(--color-warning-border)",
-              background: "var(--color-warning-subtle)",
-              borderRadius: "var(--radius-lg)",
+              border: "1px solid var(--caution-edge)",
+              background: "var(--caution-wash)",
+              borderRadius: "var(--round-l)",
               padding: "14px 16px",
               display: "flex",
               gap: "12px",
@@ -311,10 +311,10 @@ export default function HiringGoalDetailPage() {
             }}
           >
             <div style={{ flex: "1 1 280px" }}>
-              <p style={{ margin: 0, fontWeight: 500, fontSize: "14px", color: "var(--color-text-primary)" }}>
+              <p style={{ margin: 0, fontWeight: 500, fontSize: "14px", color: "var(--text)" }}>
                 This role has no must-haves
               </p>
-              <p style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+              <p style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--text-2)" }}>
                 Without one, I can&apos;t tell who meets the bar, so I recommend no one and send every
                 candidate to you. Mark the requirements that are essential.
               </p>
@@ -366,9 +366,9 @@ export default function HiringGoalDetailPage() {
 
         {/* Workspace Tab Contents */}
         <div className="hw-workspace-content">
-          <TwinSinceLine hiringGoalId={goal.id} working={reading > 0} className={activeTab === "twin" ? "twin-since-in-column" : undefined} />
-          {activeTab === "twin" ? (
-            <TwinTab
+          <AssistantSinceLine hiringGoalId={goal.id} working={reading > 0} />
+          {activeTab === "assistant" ? (
+            <AssistantTab
               goal={goal}
               candidates={candidates}
               onSelectCandidate={(id) => selectCandidate(id)}
@@ -396,10 +396,10 @@ export default function HiringGoalDetailPage() {
       </div>
 
       {/* Floating Assistant launcher for quick access anywhere */}
-      <TwinPanel
+      <AssistantPanel
         hiringGoalId={goalId}
         selectedCandidateId={selectedCandidateId}
-        hideLauncher={activeTab === "twin"}
+        hideLauncher={activeTab === "assistant"}
         hasCandidates={candidates.length > 0}
       />
 
@@ -445,6 +445,6 @@ export default function HiringGoalDetailPage() {
         />
       )}
     </AppShell>
-    </TwinChatProvider>
+    </AssistantChatProvider>
   );
 }

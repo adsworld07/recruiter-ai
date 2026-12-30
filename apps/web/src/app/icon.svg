@@ -1,13 +1,8 @@
-<svg width="104" height="104" viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
   <title>Recruiter AI</title>
-  <defs>
-    <linearGradient id="twin-light" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1D4ED8"/>
-      <stop offset="0.55" stop-color="#0891B2"/>
-      <stop offset="1" stop-color="#5EEAD4"/>
-    </linearGradient>
-  </defs>
-  <rect x="6" y="6" width="92" height="92" rx="25" fill="url(#twin-light)"/>
-  <rect x="14" y="14" width="76" height="76" rx="18" fill="#0B0D10"/>
-  <path d="M32 46 L47 61 L73 33 M34 77 L70 77" stroke="#F7F6F2" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="14" fill="#14523f"/>
+  <g>
+    <rect x="22" y="26.5" width="20" height="11" fill="#e3bd2b"/>
+    <path d="M23 15H14v34h9M41 15h9v34h-9" stroke="#ffffff" stroke-width="5" stroke-linecap="square"/>
+  </g>
 </svg>

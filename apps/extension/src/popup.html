@@ -11,24 +11,15 @@
     <!-- Header -->
     <header class="app-header">
       <div class="header-brand">
-        <svg class="brand-mark" viewBox="0 0 104 104" fill="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="popup-twin-light" x1="0" y1="0" x2="1" y2="1">
-              <stop class="mark-stop-1" offset="0" />
-              <stop class="mark-stop-2" offset="0.55" />
-              <stop class="mark-stop-3" offset="1" />
-            </linearGradient>
-          </defs>
-          <rect class="mark-twin" x="6" y="6" width="92" height="92" rx="25" />
-          <rect class="mark-ink" x="14" y="14" width="76" height="76" rx="18" />
-          <path class="mark-y" d="M32 46 L47 61 L73 33 M34 77 L70 77" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <rect class="mark-line" x="6.5" y="9" width="11" height="6" />
+          <path class="mark-brackets" d="M8 3H3.5v18H8M16 3h4.5v18H16" stroke-width="2.5" stroke-linecap="square" />
         </svg>
         <div class="brand-meta">
           <div class="brand-title-row">
             <h1 class="brand-title">Recruiter <span class="wordmark-product">AI</span></h1>
             <span id="env-badge" class="env-badge local">Local</span>
           </div>
-          <span class="brand-subtitle">Add people to your roles</span>
         </div>
       </div>
       <div id="header-actions" class="header-actions hidden">
@@ -168,10 +159,12 @@
         </div>
 
         <!-- Import Button -->
-        <button type="submit" id="btn-import" class="btn btn-primary btn-block">
-          Add to Recruiter AI
-        </button>
-        <p class="form-footnote">Nobody is contacted.</p>
+        <div class="form-submit">
+          <button type="submit" id="btn-import" class="btn btn-primary btn-block">
+            Add to Recruiter AI
+          </button>
+          <p class="form-footnote">Nobody is contacted.</p>
+        </div>
       </form>
 
       <!-- Import Progress & Success View -->
@@ -180,7 +173,7 @@
           <span id="result-icon" class="result-icon">✓</span>
           <div class="result-meta">
             <h4 id="result-status-title">Added</h4>
-            <p id="result-line" class="result-line twin-line"><span class="twin-glyph" aria-hidden="true"><svg viewBox="0 0 104 104" width="14" height="14" fill="none" focusable="false"><rect class="mark-twin" x="6" y="6" width="92" height="92" rx="25" /><rect class="mark-ink" x="14" y="14" width="76" height="76" rx="18" /><path class="mark-y" d="M32 46 L47 61 L73 33 M34 77 L70 77" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span id="result-message">I'm reading their profile.</span></p>
+            <p id="result-line" class="result-line assistant-line"><span class="assistant-glyph" aria-hidden="true"></span><span id="result-message">I'm reading their profile.</span></p>
           </div>
         </div>
         <div class="result-actions">

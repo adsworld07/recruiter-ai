@@ -68,7 +68,7 @@ export function JobFeedPanel({ isAdmin }: { isAdmin: boolean }) {
       )}
       {feed && (
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
             {feed.enabled ? "On" : "Off"} · {feed.published_jobs} open {feed.published_jobs === 1 ? "role" : "roles"} would be
             listed.
           </p>
@@ -130,7 +130,7 @@ export function JobFeedPanel({ isAdmin }: { isAdmin: boolean }) {
               )}
             </div>
           ) : (
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-tertiary)" }}>Only a workspace admin can change this.</p>
+            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-3)" }}>Only a workspace admin can change this.</p>
           )}
         </div>
       )}

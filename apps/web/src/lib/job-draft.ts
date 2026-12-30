@@ -69,11 +69,11 @@ export function forRevision(draft: JobDraft) {
 const FACT_KEYS: Record<string, keyof JobFacts> = { location: "location", work_mode: "workMode", employment_type: "employmentType", pay: "pay" };
 
 /**
- * The Twin's words over the draft we have. A field already filled in is only
+ * The assistant's words over the draft we have. A field already filled in is only
  * replaced by what the recruiter's newest message says about it (`saidNow`,
  * the server's names); anything else they typed there stands.
  */
-export function withTwinText(draft: JobDraft, said: JobFacts, written: PublicJobDraftResult, saidNow: string[] = []): JobDraft {
+export function withAssistantText(draft: JobDraft, said: JobFacts, written: PublicJobDraftResult, saidNow: string[] = []): JobDraft {
   const now = new Set(saidNow.map((k) => FACT_KEYS[k]));
   const fact = (key: keyof JobFacts) => (now.has(key) && said[key]) || draft[key] || said[key];
   return {

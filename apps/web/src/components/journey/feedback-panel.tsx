@@ -39,12 +39,12 @@ const RESUME_STATE: Record<string, string> = {
   not_assessable: "not assessable from the resume",
 };
 
-const lbl: React.CSSProperties = { display: "block", fontSize: "12px", color: "var(--color-text-secondary)", margin: "8px 0 3px" };
+const lbl: React.CSSProperties = { display: "block", fontSize: "12px", color: "var(--text-2)", margin: "8px 0 3px" };
 const sourceTag: React.CSSProperties = {
   display: "inline-block",
   fontSize: "12px",
   fontWeight: 400,
-  color: "var(--color-text-tertiary)",
+  color: "var(--text-3)",
 };
 
 type Draft = api.FeedbackIn & { id?: string };
@@ -128,7 +128,7 @@ function FeedbackForm({
   };
 
   return (
-    <form aria-label="Interview feedback" onSubmit={(e) => e.preventDefault()} style={{ ...card, borderColor: "var(--color-border-strong)" }}>
+    <form aria-label="Interview feedback" onSubmit={(e) => e.preventDefault()} style={{ ...card, borderColor: "var(--rule-2)" }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "0 12px" }}>
         <div>
           <label style={lbl} htmlFor="fb-interview">Interview</label>
@@ -162,7 +162,7 @@ function FeedbackForm({
       </div>
 
       {early && (
-        <p role="status" style={{ fontSize: "13px", color: "var(--color-warning)", margin: "8px 0 0" }}>
+        <p role="status" style={{ fontSize: "13px", color: "var(--caution)", margin: "8px 0 0" }}>
           {booked && new Date(booked) > new Date() ? `This interview is booked for ${when(booked)}, so it hasn't happened yet.` : "That date hasn't happened yet."}{" "}
           Submit only if you have already spoken.
         </p>
@@ -172,7 +172,7 @@ function FeedbackForm({
         <fieldset style={{ border: "none", padding: 0, margin: "12px 0 0" }}>
           <legend style={{ fontSize: "13px", fontWeight: 500, marginBottom: "4px" }}>Rate what this interview covered (skip what it didn&apos;t)</legend>
           {d.ratings.map((r, i) => (
-            <div key={r.requirement_id ?? r.name} style={{ padding: "6px 0", borderBottom: "1px solid var(--color-border-subtle)" }}>
+            <div key={r.requirement_id ?? r.name} style={{ padding: "6px 0", borderBottom: "1px solid var(--rule)" }}>
               <div style={{ fontSize: "13px", marginBottom: "4px" }}>{r.name}</div>
               <div role="radiogroup" aria-label={`Rating for ${r.name}`} style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
                 {[{ value: null, label: "Not assessed" }, ...RATINGS].map((opt) => (
@@ -182,7 +182,7 @@ function FeedbackForm({
                     role="radio"
                     aria-checked={r.rating === opt.value}
                     onClick={() => set("ratings", d.ratings.map((x, j) => (j === i ? { ...x, rating: opt.value } : x)))}
-                    style={{ ...btn(false), padding: "4px 9px", fontWeight: 500, ...(r.rating === opt.value ? { background: "var(--color-ink)", color: "var(--white)", borderColor: "var(--color-ink)" } : {}) }}
+                    style={{ ...btn(false), padding: "4px 9px", fontWeight: 500, ...(r.rating === opt.value ? { background: "var(--action)", color: "var(--panel)", borderColor: "var(--action)" } : {}) }}
                   >
                     {opt.label}
                   </button>
@@ -220,7 +220,7 @@ function FeedbackForm({
               role="radio"
               aria-checked={d.recommendation === r.value}
               onClick={() => set("recommendation", r.value)}
-              style={{ ...btn(false), ...(d.recommendation === r.value ? { background: "var(--color-ink)", color: "var(--white)", borderColor: "var(--color-ink)" } : {}) }}
+              style={{ ...btn(false), ...(d.recommendation === r.value ? { background: "var(--action)", color: "var(--panel)", borderColor: "var(--action)" } : {}) }}
             >
               {r.label}
             </button>
@@ -228,7 +228,7 @@ function FeedbackForm({
         </div>
       </div>
 
-      {error && <div role="alert" style={{ color: "var(--color-danger)", fontSize: "13px", marginTop: "8px" }}>{error}</div>}
+      {error && <div role="alert" style={{ color: "var(--danger)", fontSize: "13px", marginTop: "8px" }}>{error}</div>}
       <div style={{ display: "flex", gap: "8px", marginTop: "12px", flexWrap: "wrap" }}>
         <button type="button" style={btn(true)} disabled={busy} onClick={() => save(true)}>Submit feedback</button>
         <button type="button" style={btn(false)} disabled={busy} onClick={() => save(false)}>Save draft</button>
@@ -238,7 +238,7 @@ function FeedbackForm({
           </button>
         )}
       </div>
-      <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "6px" }}>
+      <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "6px" }}>
         Drafts are visible only to you. Submitted feedback is shared with your team and can&apos;t be changed.
       </div>
     </form>
@@ -272,7 +272,7 @@ function FeedbackItem({ f, onEdit }: { f: api.FeedbackOut; onEdit: () => void })
       )}
       {(["strengths", "concerns", "observations", "comments"] as const).map((k) => f[k] ? (
         <div key={k} style={{ fontSize: "13px", marginTop: "4px", whiteSpace: "pre-wrap" }}>
-          <span style={{ color: "var(--color-text-tertiary)" }}>{{ strengths: "Strengths", concerns: "Concerns", observations: "Observations", comments: "Comments" }[k]}: </span>{f[k]}
+          <span style={{ color: "var(--text-3)" }}>{{ strengths: "Strengths", concerns: "Concerns", observations: "Observations", comments: "Comments" }[k]}: </span>{f[k]}
         </div>
       ) : null)}
       {f.status === "draft" && f.is_mine && (
@@ -295,11 +295,11 @@ function Assessment({ a }: { a: api.InterviewAssessment }) {
       </ul>
       <div style={{ overflowX: "auto", maxWidth: "100%" }}>
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px", marginTop: "6px", wordBreak: "normal", overflowWrap: "normal" }}>
-        <caption style={{ textAlign: "left", fontSize: "12px", color: "var(--color-text-tertiary)", marginBottom: "4px" }}>
+        <caption style={{ textAlign: "left", fontSize: "12px", color: "var(--text-3)", marginBottom: "4px" }}>
           Each requirement: what the resume showed, and what each interviewer rated
         </caption>
         <thead>
-          <tr style={{ textAlign: "left", color: "var(--color-text-tertiary)" }}>
+          <tr style={{ textAlign: "left", color: "var(--text-3)" }}>
             <th scope="col" style={{ padding: "8px 8px 8px 0", fontWeight: 500 }}>Requirement</th>
             <th scope="col" style={{ padding: "8px 8px 8px 0", fontWeight: 500 }}>Resume evidence</th>
             <th scope="col" style={{ padding: "8px 8px 8px 0", fontWeight: 500 }}>Interviewers</th>
@@ -307,12 +307,12 @@ function Assessment({ a }: { a: api.InterviewAssessment }) {
         </thead>
         <tbody>
           {a.criteria.map((c) => (
-            <tr key={c.requirement_id ?? c.name} style={{ borderTop: "1px solid var(--color-border-subtle)" }}>
+            <tr key={c.requirement_id ?? c.name} style={{ borderTop: "1px solid var(--rule)" }}>
               <th scope="row" style={{ padding: "8px 8px 8px 0", fontWeight: 500, textAlign: "left" }}>{c.name}</th>
-              <td style={{ padding: "8px 8px 8px 0", color: "var(--color-text-secondary)" }}>{c.resume_state ? RESUME_STATE[c.resume_state] ?? c.resume_state : "—"}</td>
-              <td style={{ padding: "8px 8px 8px 0", color: "var(--color-text-secondary)" }}>
-                {c.ratings.length ? c.ratings.map((r) => `${r.interviewer}: ${r.label}`).join("; ") : <span style={{ color: "var(--color-text-tertiary)" }}>Not assessed</span>}
-                {(c.conflict || c.resume_disagrees) && <span style={{ color: "var(--color-warning)", fontWeight: 500 }}> · {c.conflict ? "interviewers differ" : "differs from resume"}</span>}
+              <td style={{ padding: "8px 8px 8px 0", color: "var(--text-2)" }}>{c.resume_state ? RESUME_STATE[c.resume_state] ?? c.resume_state : "—"}</td>
+              <td style={{ padding: "8px 8px 8px 0", color: "var(--text-2)" }}>
+                {c.ratings.length ? c.ratings.map((r) => `${r.interviewer}: ${r.label}`).join("; ") : <span style={{ color: "var(--text-3)" }}>Not assessed</span>}
+                {(c.conflict || c.resume_disagrees) && <span style={{ color: "var(--caution)", fontWeight: 500 }}> · {c.conflict ? "interviewers differ" : "differs from resume"}</span>}
               </td>
             </tr>
           ))}
@@ -390,11 +390,11 @@ export function Notes({ applicationId, interviews, onUseDraft, startAdding = fal
           </select>
         </div>
       )}
-      <p style={{ fontSize: "12px", color: "var(--color-text-tertiary)", margin: "0 0 8px" }}>
-        Text files up to 1 MB (.txt, .vtt, .srt, .md). Recruiter AI never records interviews; your Twin reads a transcript only when you ask.
+      <p style={{ fontSize: "12px", color: "var(--text-3)", margin: "0 0 8px" }}>
+        Text files up to 1 MB (.txt, .vtt, .srt, .md). Recruiter AI never records interviews; the assistant reads a transcript only when you ask.
       </p>
       {(adding || editing) && (
-        <div style={{ ...card, borderColor: "var(--color-border-strong)" }}>
+        <div style={{ ...card, borderColor: "var(--rule-2)" }}>
           <label style={lbl} htmlFor="note-title">Title (optional)</label>
           <input id="note-title" value={title} onChange={(e) => setTitle(e.target.value)} style={inputStyle} maxLength={200} placeholder="Left blank, the note's first words are used" />
           <label style={lbl} htmlFor="note-body">Notes</label>
@@ -408,7 +408,7 @@ export function Notes({ applicationId, interviews, onUseDraft, startAdding = fal
           </div>
         </div>
       )}
-      {notes.length === 0 && !adding && <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)" }}>No notes yet.</div>}
+      {notes.length === 0 && !adding && <div style={{ fontSize: "13px", color: "var(--text-3)" }}>No notes yet.</div>}
       {notes.map((n) => (
         <article key={n.id} aria-label={n.title} style={card}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
@@ -419,18 +419,18 @@ export function Notes({ applicationId, interviews, onUseDraft, startAdding = fal
             <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", marginTop: "6px", maxHeight: "360px", overflow: "auto" }}>{n.body}</div>
           ) : (
             <details style={{ marginTop: "6px" }}>
-              <summary style={{ cursor: "pointer", fontSize: "13px", color: "var(--color-text-secondary)" }}>Show {n.kind}</summary>
+              <summary style={{ cursor: "pointer", fontSize: "13px", color: "var(--text-2)" }}>Show {n.kind}</summary>
               <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", marginTop: "6px", maxHeight: "360px", overflow: "auto" }}>{n.body}</div>
             </details>
           )}
           <div style={{ display: "flex", gap: "8px", alignItems: "center", marginTop: "6px" }}>
             <button type="button" style={btn(false)} onClick={() => { setEditing(n.id); setAdding(false); setTitle(n.title); setBody(n.body); }}>Edit</button>
-            {n.updated_by && <span style={{ fontSize: "12px", color: "var(--color-text-tertiary)" }}>Edited by {n.updated_by}</span>}
+            {n.updated_by && <span style={{ fontSize: "12px", color: "var(--text-3)" }}>Edited by {n.updated_by}</span>}
           </div>
           {n.kind === "transcript" && <TranscriptBrief note={n} onChanged={load} onUseDraft={onUseDraft && ((d) => onUseDraft(n, d))} />}
         </article>
       ))}
-      {note && <div role="status" style={{ fontSize: "13px", color: "var(--color-danger)" }}>{note}</div>}
+      {note && <div role="status" style={{ fontSize: "13px", color: "var(--danger)" }}>{note}</div>}
     </section>
   );
 }
@@ -493,7 +493,7 @@ export function FeedbackPanel({ applicationId, refreshKey = 0, start }: {
         <FeedbackItem key={f.id} f={f} onEdit={() => setDraft({ ...f, submit: false, id: f.id })} />
       ))}
       {submitted.length === 0 && mine.length === 0 && !draft && (
-        <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)" }}>No feedback yet.</div>
+        <div style={{ fontSize: "13px", color: "var(--text-3)" }}>No feedback yet.</div>
       )}
       {submitted.map((f) => <FeedbackItem key={f.id} f={f} onEdit={() => undefined} />)}
       <Notes

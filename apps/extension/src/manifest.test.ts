@@ -28,7 +28,7 @@ describe("Recruiter AI Chrome Extension Manifest & Packaging Verification", () =
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
 
     expect(manifest.manifest_version).toBe(3);
-    expect(manifest.name).toBe("Recruiter AI"); // D49: the extension says the product's name
+    expect(manifest.name).toBe("Recruiter AI"); // The extension says the product's name
     expect(manifest.action.default_title).toBe("Recruiter AI");
     expect(manifest.permissions).toEqual(["storage"]);
 

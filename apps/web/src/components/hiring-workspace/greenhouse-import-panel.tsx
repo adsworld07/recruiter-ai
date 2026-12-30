@@ -80,7 +80,7 @@ export function GreenhouseImportPanel({
         <p style={{ margin: 0, fontWeight: 500 }}>
           Added {result.imported} {result.imported === 1 ? "person" : "people"} from Greenhouse. I'm reading them now.
         </p>
-        <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <p style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
           {result.with_resume} with a resume
           {result.from_profile > 0 && ` · ${result.from_profile} from their Greenhouse profile`}
           {result.needs_resume > 0 && ` · ${result.needs_resume} with too little to read: each is a "Needs you" item asking for a resume`}
@@ -109,7 +109,7 @@ export function GreenhouseImportPanel({
     return (
       <div style={{ fontSize: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
         <p style={{ margin: 0 }}>Greenhouse isn&apos;t connected yet.</p>
-        <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <p style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
           {status.can_manage
             ? "Connect it once in Settings, then import candidates into any role."
             : "Ask a workspace admin to connect it in Settings → Integrations. Until then, a Greenhouse export works under Spreadsheet."}
@@ -147,13 +147,13 @@ export function GreenhouseImportPanel({
       )}
       {busy && !people && jobId !== null && <p style={{ margin: 0, fontSize: "13px" }}>Reading the job&apos;s candidates…</p>}
       {error && (
-        <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--color-danger)" }}>
+        <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--danger)" }}>
           {error}
         </p>
       )}
       {people && (
         <>
-          <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
             {people.length} active {people.length === 1 ? "candidate" : "candidates"}
             {people.length > fresh.length && `, ${people.length - fresh.length} already on this role`}. Nobody is contacted.
           </p>
@@ -167,9 +167,9 @@ export function GreenhouseImportPanel({
               </button>
             </div>
           )}
-          <ul style={{ listStyle: "none", margin: 0, padding: 0, maxHeight: "320px", overflowY: "auto", border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-md)" }}>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, maxHeight: "320px", overflowY: "auto", border: "1px solid var(--rule)", borderRadius: "var(--round)" }}>
             {people.map((p) => (
-              <li key={p.application_id} style={{ borderTop: "1px solid var(--color-border-subtle)", padding: "6px 10px" }}>
+              <li key={p.application_id} style={{ borderTop: "1px solid var(--rule)", padding: "6px 10px" }}>
                 <label style={{ display: "flex", gap: "8px", alignItems: "flex-start", fontSize: "13px", cursor: p.already_on_role ? "default" : "pointer" }}>
                   <input
                     type="checkbox"
@@ -187,7 +187,7 @@ export function GreenhouseImportPanel({
                   <span>
                     <strong>{p.name || p.email}</strong>
                     {[p.title, p.company].filter(Boolean).length > 0 && ` · ${[p.title, p.company].filter(Boolean).join(", ")}`}
-                    <span style={{ display: "block", fontSize: "12px", color: "var(--color-text-tertiary)" }}>
+                    <span style={{ display: "block", fontSize: "12px", color: "var(--text-3)" }}>
                       {p.stage ? `${p.stage} · ` : ""}
                       {p.already_on_role ? "Already on this role" : p.has_resume ? "Resume on file" : "No resume: read from the profile"}
                     </span>
@@ -202,7 +202,7 @@ export function GreenhouseImportPanel({
             </button>
           </div>
           {chosen.size > max && (
-            <p style={{ margin: 0, fontSize: "12px", color: "var(--color-warning)" }}>Import up to {max} at a time.</p>
+            <p style={{ margin: 0, fontSize: "12px", color: "var(--caution)" }}>Import up to {max} at a time.</p>
           )}
         </>
       )}

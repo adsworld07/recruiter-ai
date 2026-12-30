@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The candidate's floating action bar (D26): decide in one key, then
+ * The candidate's decision bar: decide in one key, then
  * optionally tell the candidate.
  *
  *   [Not progressing N] [Shortlist S] [▾]   → a one-line reason (required, internal)
@@ -17,12 +17,12 @@
  * Send on the exact text and recipient shown (that press is the approval).
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
 import * as api from "@/lib/api";
 import { announceMessagesChanged } from "@/lib/messages-events";
 import { LiveEmailPreview } from "@/components/email-preview";
-import { TwinGlyph } from "@/components/twin-glyph";
+import { AssistantGlyph } from "@/components/assistant-glyph";
 import { when } from "./message-card";
 import { firstName } from "@/lib/first-name";
 
@@ -75,48 +75,17 @@ function typingIn(target: EventTarget | null): boolean {
 }
 
 function Kbd({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
-  return (
-    <kbd
-      className="cw-kbd"
-      aria-hidden="true"
-      style={{
-        marginLeft: "8px",
-        minWidth: "20px",
-        padding: "1px 5px",
-        borderRadius: "var(--radius-md)",
-        fontSize: "12px",
-        fontFamily: "inherit",
-        border: `1px solid ${dark ? "var(--on-ink-tint-strong)" : "var(--color-border)"}`,
-        color: dark ? "var(--white)" : "var(--color-text-secondary)",
-      }}
-    >
-      {children}
-    </kbd>
-  );
+  return <kbd className={`cw-kbd${dark ? " cw-kbd--on" : ""}`} aria-hidden="true">{children}</kbd>;
 }
-
-
-const popover: React.CSSProperties = {
-  position: "absolute",
-  bottom: "calc(100% + 10px)",
-  right: 0,
-  width: "min(460px, calc(100vw - 32px))",
-  background: "var(--color-surface)",
-  border: "1px solid var(--color-border)",
-  borderRadius: "var(--radius-lg)",
-  boxShadow: "var(--shadow-pop)",
-  padding: "16px",
-  textAlign: "left",
-};
 
 const field: React.CSSProperties = {
   width: "100%",
   fontSize: "14px",
   padding: "10px 12px",
-  borderRadius: "var(--radius-lg)",
-  border: "1px solid var(--color-border-input)",
-  background: "var(--color-surface)",
-  color: "var(--color-text-primary)",
+  borderRadius: "var(--round-l)",
+  border: "1px solid var(--rule-field)",
+  background: "var(--panel)",
+  color: "var(--text)",
   fontFamily: "inherit",
   resize: "vertical",
 };
@@ -400,7 +369,7 @@ export function CandidateActionBar({
             {/* The decision is a state, not a button: set as words. */}
             <span className="cw-action-bar-state" aria-live="polite">
               <span>Decided:&nbsp;</span>
-              <strong style={{ color: "var(--color-text-primary)", fontWeight: 500 }}>{ACTION_COPY[current.action!].done}</strong>
+              <strong>{ACTION_COPY[current.action!].done}</strong>
             </span>
             {review && (
               <button type="button" data-emphasis="primary" className="btn btn-primary" disabled={held} onClick={onReview}>
@@ -460,39 +429,36 @@ export function CandidateActionBar({
         </button>
 
         {menuOpen && (
-          <div role="menu" aria-label="Actions" style={{ ...popover, width: "260px", padding: "6px" }}>
+          <div role="menu" aria-label="Actions" className="decide-pop decide-pop--menu">
             {menuItems.map((m) => (
+              <Fragment key={m.label}>
+              {m.divider && <div className="decide-sep" role="separator" />}
               <button
-                key={m.label}
                 type="button"
                 role="menuitem"
                 disabled={m.current}
                 onClick={m.onSelect}
-                style={{
-                  display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%",
-                  padding: "9px 10px", border: "none", borderRadius: "var(--radius-md)", background: "none", fontSize: "14px",
-                  cursor: m.current ? "default" : "pointer", color: m.current ? "var(--color-text-tertiary)" : "var(--color-text-primary)",
-                  borderTop: m.divider ? "1px solid var(--color-border-subtle)" : "none",
-                }}
+                className="menu-item"
               >
                 <span>{m.current ? "✓ " : ""}{m.label}</span>
                 {m.key && <Kbd>{m.key}</Kbd>}
               </button>
+              </Fragment>
             ))}
           </div>
         )}
 
         {step?.kind === "reason" && (
-          <div role="dialog" aria-label={`${ACTION_COPY[step.action].verb} ${first}`} style={popover} onKeyDown={onPopoverKey}>
+          <div role="dialog" aria-label={`${ACTION_COPY[step.action].verb} ${first}`} className="decide-pop" onKeyDown={onPopoverKey}>
             <Header title={`${ACTION_COPY[step.action].verb}: ${first}`} onClose={close} />
-            <label htmlFor="bar-reason" style={{ display: "block", fontSize: "13px", color: "var(--color-text-secondary)", margin: "2px 0 6px" }}>
+            <label htmlFor="bar-reason" style={{ display: "block", fontSize: "13px", color: "var(--text-2)", margin: "2px 0 6px" }}>
               {REASON_OPTIONAL.includes(step.action) ? "Anything to note? Optional, internal only." : "Why? Needed, internal only."} {step.action === "reject" ? `${first} is not told unless you send an email next.` : ""}
             </label>
             <textarea id="bar-reason" ref={firstField} value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={2000} style={field} placeholder={decisionsPlaceholder(step.action)} />
             {!isJudgment(step.action) ? null : showMissed ? (
               <>
-                <label htmlFor="bar-missed" style={{ display: "block", fontSize: "13px", color: "var(--color-text-secondary)", margin: "10px 0 6px" }}>
-                  What did the Twin miss? Optional. Kept on their timeline with your reason.
+                <label htmlFor="bar-missed" style={{ display: "block", fontSize: "13px", color: "var(--text-2)", margin: "10px 0 6px" }}>
+                  What did the assistant miss? Optional. Kept on their timeline with your reason.
                 </label>
                 <textarea id="bar-missed" value={missed} onChange={(e) => setMissed(e.target.value)} rows={2} maxLength={2000} style={field} />
               </>
@@ -500,7 +466,7 @@ export function CandidateActionBar({
               <button
                 type="button"
                 onClick={() => setShowMissed(true)}
-                style={{ marginTop: "8px", background: "none", border: "none", padding: 0, fontSize: "13px", color: "var(--color-text-tertiary)", cursor: "pointer" }}
+                style={{ marginTop: "8px", background: "none", border: "none", padding: 0, fontSize: "13px", color: "var(--text-3)", cursor: "pointer" }}
               >
                 + Note what I missed
               </button>
@@ -510,18 +476,18 @@ export function CandidateActionBar({
         )}
 
         {step?.kind === "reply" && (
-          <div role="dialog" aria-label={replyTitle(step.action, first)} style={{ ...popover, maxHeight: "calc(100vh - 150px)", overflowY: "auto" }} onKeyDown={onPopoverKey}>
+          <div role="dialog" aria-label={replyTitle(step.action, first)} className="decide-pop" onKeyDown={onPopoverKey}>
             <Header title={replyTitle(step.action, first)} onClose={close} />
             {step.action === "reject" && step.preview.body && (
-              <p className="twin-line twin-did" style={{ fontSize: "13px", margin: "2px 0 6px" }}>
-                <TwinGlyph />
+              <p className="assistant-line assistant-did" style={{ fontSize: "13px", margin: "2px 0 6px" }}>
+                <AssistantGlyph />
                 <span>I drafted a kind note for {first}. Change anything; nothing is sent until you press Send.</span>
               </p>
             )}
-            <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "2px 0 10px" }}>
+            <div style={{ fontSize: "13px", color: "var(--text-2)", margin: "2px 0 10px" }}>
               Goes to <strong>{step.preview.recipient_email}</strong>
               {step.preview.from_label ? <> from {step.preview.from_label}</> : null}; replies come to you.{" "}
-              <button type="button" onClick={() => setShowSubject((v) => !v)} style={{ background: "none", border: "none", padding: 0, color: "var(--color-link)", textDecoration: "underline", cursor: "pointer", fontSize: "13px" }}>
+              <button type="button" onClick={() => setShowSubject((v) => !v)} style={{ background: "none", border: "none", padding: 0, color: "var(--action)", textDecoration: "underline", cursor: "pointer", fontSize: "13px" }}>
                 {showSubject ? "Hide subject" : "Edit subject"}
               </button>
             </div>
@@ -544,7 +510,7 @@ export function CandidateActionBar({
               </div>
             )}
             {step.action === "advance" && (
-              <button type="button" onClick={() => { close(); onScheduleInterview(); }} style={{ background: "none", border: "none", padding: "6px 0 0", color: "var(--color-link)", textDecoration: "underline", cursor: "pointer", fontSize: "13px" }}>
+              <button type="button" onClick={() => { close(); onScheduleInterview(); }} style={{ background: "none", border: "none", padding: "6px 0 0", color: "var(--action)", textDecoration: "underline", cursor: "pointer", fontSize: "13px" }}>
                 Schedule an interview instead
               </button>
             )}
@@ -592,8 +558,8 @@ function replyTitle(action: Action, first: string): string {
 function Header({ title, onClose }: { title: string; onClose: () => void }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-      <div style={{ fontSize: "16px", fontWeight: 500, color: "var(--color-text-primary)" }}>{title}</div>
-      <button type="button" aria-label="Close" onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-tertiary)", display: "flex" }}>
+      <h3>{title}</h3>
+      <button type="button" aria-label="Close" onClick={onClose} className="icon-button">
         <X size={18} />
       </button>
     </div>
@@ -608,17 +574,17 @@ function Footer({
 }) {
   return (
     <>
-      {error && <div role="alert" style={{ color: "var(--color-danger)", fontSize: "13px", marginTop: "8px" }}>{error}</div>}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "12px" }}>
-        <button type="button" onClick={onCancel} disabled={busy} style={{ height: "42px", borderRadius: "var(--radius-lg)", border: "1px solid var(--color-border)", background: "var(--color-surface)", fontSize: "14px", fontWeight: 500, cursor: "pointer", color: "var(--color-text-primary)" }}>
+      {error && <div role="alert" style={{ color: "var(--danger)", fontSize: "13px", marginTop: "8px" }}>{error}</div>}
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "14px" }}>
+        <button type="button" onClick={onCancel} disabled={busy} className="btn btn-secondary">
           {cancelLabel}
         </button>
-        <button type="button" onClick={onConfirm} disabled={busy || disabled} style={{ height: "42px", borderRadius: "var(--radius-lg)", border: "none", background: "var(--color-ink)", color: "var(--white)", fontSize: "14px", fontWeight: 500, cursor: busy || disabled ? "default" : "pointer", opacity: busy || disabled ? 0.6 : 1 }}>
+        <button type="button" onClick={onConfirm} disabled={busy || disabled} className="btn btn-primary">
           {busy ? "…" : confirmLabel}
           {shortcut && <Kbd dark>{shortcut}</Kbd>}
         </button>
       </div>
-      {note && <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "6px" }}>{note}</div>}
+      {note && <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "6px" }}>{note}</div>}
     </>
   );
 }

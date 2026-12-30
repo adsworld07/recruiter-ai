@@ -5,11 +5,11 @@ import * as api from "@/lib/api";
 import { readingNow } from "@/lib/home-tasks";
 
 /**
- * How many résumés the Twin is reading right now: applications whose newest
+ * How many résumés the assistant is reading right now: applications whose newest
  * reading job is queued, running or waiting to retry (`roles[].reading` on
- * GET /v1/next-steps), the same source as Home's "Now:" line (D48). Scoped to
+ * GET /v1/next-steps), the same source as Home's "Now:" line. Scoped to
  * one role when given. Asked again every 15 s while above zero, and once more
- * whenever `nudge` changes (e.g. after an upload), so the working line (D59)
+ * whenever `nudge` changes (e.g. after an upload), so the working line
  * appears with real work and stops when it ends.
  */
 export function useReadingNow(hiringGoalId?: string, nudge: unknown = 0, pollMs = 15_000): number {

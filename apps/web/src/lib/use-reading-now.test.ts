@@ -5,7 +5,7 @@ import { useReadingNow } from "./use-reading-now";
 
 const steps = (reading: number) => ({ as_of: "", people: [], roles: [{ hiring_goal_id: "g1", title: "R", status: "published", candidates: 6, needs_you: 0, not_told: 0, reading, phases: {} }] });
 
-describe("useReadingNow: the role page's working line, from the same source as Home's Now: (D48, D59)", () => {
+describe("useReadingNow: the role page's working line, from the same source as Home's Now:", () => {
   afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
   it("asks GET /v1/next-steps for the role, again every 15 s while reading, and stops at zero", async () => {

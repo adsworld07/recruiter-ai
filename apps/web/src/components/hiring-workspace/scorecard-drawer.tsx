@@ -41,12 +41,12 @@ export function ScorecardDrawer({ goal, isOpen, onGoalUpdated }: ScorecardDrawer
       <div>
         <div className="hw-scorecard-col-title">Function</div>
         {!(goal.role && onGoalUpdated && goal.status === "published") && (
-          <div style={{ fontWeight: 500, fontSize: "14px", color: "var(--color-text-primary)" }}>
+          <div style={{ fontWeight: 500, fontSize: "14px", color: "var(--text)" }}>
             {goal.role?.function_label || (goal.role?.function_decided ? "No single function" : "Not set")}
           </div>
         )}
         {goal.role?.seniority && (
-          <div style={{ fontSize: "12px", color: "var(--color-text-secondary)", marginTop: "4px" }}>
+          <div style={{ fontSize: "12px", color: "var(--text-2)", marginTop: "4px" }}>
             Seniority: {goal.role.seniority}
           </div>
         )}
@@ -62,14 +62,14 @@ export function ScorecardDrawer({ goal, isOpen, onGoalUpdated }: ScorecardDrawer
           Must-haves · {mustHaves.length}
         </div>
         {mustHaves.length === 0 ? (
-          <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)", }}>
+          <div style={{ fontSize: "13px", color: "var(--text-3)", }}>
             None for this role
           </div>
         ) : (
           <ul className="hw-scorecard-list">
             {mustHaves.map((r) => (
               <li key={r.id}>
-                <span style={{ color: "var(--color-text-tertiary)" }}>•</span>
+                <span style={{ color: "var(--text-3)" }}>•</span>
                 <span>{r.name}</span>
               </li>
             ))}
@@ -82,14 +82,14 @@ export function ScorecardDrawer({ goal, isOpen, onGoalUpdated }: ScorecardDrawer
           Nice-to-haves · {niceToHaves.length}
         </div>
         {niceToHaves.length === 0 ? (
-          <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)", }}>
+          <div style={{ fontSize: "13px", color: "var(--text-3)", }}>
             None for this role
           </div>
         ) : (
           <ul className="hw-scorecard-list">
             {niceToHaves.map((r) => (
               <li key={r.id}>
-                <span style={{ color: "var(--color-text-tertiary)" }}>•</span>
+                <span style={{ color: "var(--text-3)" }}>•</span>
                 <span>{r.name}</span>
               </li>
             ))}

@@ -7,7 +7,7 @@ import * as api from "@/lib/api";
 vi.mock("@/lib/api", () => ({ uploadResume: vi.fn() }));
 
 describe("ResumeUploadButton", () => {
-  it("uploads the chosen file and says the Twin is reading it", async () => {
+  it("uploads the chosen file and says the assistant is reading it", async () => {
     vi.mocked(api.uploadResume).mockResolvedValue({ application_id: "a1", processing_job_id: "j1", status: "queued" });
     const onUploaded = vi.fn();
     render(<ResumeUploadButton applicationId="a1" onUploaded={onUploaded} />);

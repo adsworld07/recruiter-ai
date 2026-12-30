@@ -2,18 +2,18 @@ import type { NextStep } from "@/lib/api";
 import { firstName } from "@/lib/first-name";
 
 /**
- * The ONE place where a person's next step is put into words (D48, and the
- * Twin-voice brief of 2026-12-20). Home's "Needs you", the role page's "Needs
- * you" box, the Twin tab, the list's Next step column, the phone cards and the
+ * The ONE place where a person's next step is put into words (and the
+ * assistant-voice brief of 2026-12-20). Home's "Needs you", the role page's "Needs
+ * you" box, the assistant tab, the list's Next step column, the phone cards and the
  * candidate panel all read from here, so they cannot drift apart.
  *
- * Two parts: what the Twin already did (first person, led by the Twin glyph),
- * then the one thing left (ink). Pure: the server's next step in, words out.
+ * Two parts: what the assistant already did (first person, led by the assistant glyph),
+ * then the one thing left. Pure: the server's next step in, words out.
  *
- * It claims only what the record shows. `did` is null when the Twin did
+ * It claims only what the record shows. `did` is null when the assistant did
  * nothing for this step (a client's question, a failed send, an interview to
  * cancel, a draft the recruiter may have written themselves): the line then
- * says only what is left. It never says the Twin found times, because nothing
+ * says only what is left. It never says the assistant found times, because nothing
  * here looks at anyone's calendar.
  */
 export interface NeedsYouWords {
@@ -23,8 +23,8 @@ export interface NeedsYouWords {
   next: string | null;
   /**
    * Set when `did` is someone else's doing (a client's yes, interviewers'
-   * feedback): the line then has no Twin glyph, because the glyph marks only
-   * the Twin's own work (D59).
+   * feedback): the line then has no Assistant glyph, because the glyph marks only
+   * the assistant's own work.
    */
   by?: "others";
 }
@@ -81,7 +81,7 @@ export function needsYouWords(step: Pick<NextStep, "kind" | "label">, person: { 
       }
       return { did: `I couldn't read ${their} ${resume}.`, next: "Open it and check the file." };
     case "message_draft":
-      // A draft may be the recruiter's own (an interview invitation they wrote), so the Twin claims nothing.
+      // A draft may be the recruiter's own (an interview invitation they wrote), so the assistant claims nothing.
       return { did: null, next: `${label} Review it; nothing reaches ${them} until you approve.` };
     case "schedule": {
       // The client's own words stay: "can we meet them next week?" is what to act on.
@@ -97,11 +97,11 @@ export function needsYouWords(step: Pick<NextStep, "kind" | "label">, person: { 
     }
     case "decide_after_interviews":
       return { did: "Interview feedback is in.", next: "Make an offer, arrange another interview, or decide.", by: "others" };
-    // Steps that are not the recruiter's, where the Twin is the one at work.
+    // Steps that are not the recruiter's, where the assistant is the one at work.
     case "reading":
       return { did: `I'm reading ${their} ${resume}.`, next: null };
     case "confirm_no":
-      // D38: the Twin's "no" is "Not a match on the evidence"; the decision stays the recruiter's.
+      // D38: the assistant's "no" is "Not a match on the evidence"; the decision stays the recruiter's.
       return { did: `I read ${their} ${resume}. Not a match on the evidence.`, next: "The decision is yours." };
     case "feedback_late":
     case "feedback_ask":

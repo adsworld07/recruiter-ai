@@ -1,25 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { ToastProvider } from "@/components/ui/toast";
 import { COLOURS } from "./design-system/tokens";
 
-// D87: Newsreader for page titles and key names, Geist for everything else, Geist Mono for
-// counts. latin-ext: names are international.
-const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], variable: "--font-serif", display: "swap", axes: ["opsz"], weight: "variable" });
-const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-sans-face", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
+// Schibsted Grotesk for headings, IBM Plex Sans for everything else, IBM Plex Mono for counts
+// and shortcuts. latin-ext: names are international.
+const head = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], weight: ["600", "700"], variable: "--font-head", display: "swap" });
+const body = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
+const code = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-code", display: "swap" });
 
 export const metadata: Metadata = {
-  // D49: the app's screens say the product's name, "Recruiter AI".
   title: { default: "Recruiter AI", template: "%s · Recruiter AI" },
   applicationName: "Recruiter AI",
-  description: "Recruiter AI: your recruiter Twin. Describe the role; your Twin reads every candidate and shows you the evidence.",
+  description: "Recruiter AI reads every candidate against the role and quotes the evidence behind each assessment. People make the decisions.",
 };
 
 export const viewport: Viewport = {
-  themeColor: COLOURS.paper,
+  themeColor: COLOURS.panel,
   width: "device-width",
   initialScale: 1,
 };
@@ -30,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${head.variable} ${body.variable} ${code.variable}`}>
       <body>
         <AuthProvider>
           <ToastProvider>{children}</ToastProvider>

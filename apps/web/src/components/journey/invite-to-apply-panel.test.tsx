@@ -58,10 +58,10 @@ describe("InviteToApplyPanel (D32)", () => {
 
     fireEvent.change(screen.getByLabelText("Their email"), { target: { value: "asha@example.com" } });
     fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Hi Asha — edited." } });
-    // The Twin says what it did; the button names who it goes to.
-    // The Twin's line, led by its glyph (D59).
-    expect((screen.getByText("I drafted this invitation from the job. Read it, then send it yourself.")).parentElement!.querySelector(".twin-glyph")).not.toBeNull();
-    expect((screen.getByText("I drafted this invitation from the job. Read it, then send it yourself.")).parentElement).toHaveClass("twin-line");
+    // The assistant says what it did; the button names who it goes to.
+    // The assistant's line, led by its glyph.
+    expect((screen.getByText("I drafted this invitation from the job. Read it, then send it yourself.")).parentElement!.querySelector(".assistant-glyph")).not.toBeNull();
+    expect((screen.getByText("I drafted this invitation from the job. Read it, then send it yourself.")).parentElement).toHaveClass("assistant-line");
     fireEvent.click(screen.getByRole("button", { name: "Send invitation to asha@example.com" }));
     await waitFor(() => expect(api.approveMessages).toHaveBeenCalled());
     expect(api.draftInvitation).toHaveBeenCalledWith("a1", {

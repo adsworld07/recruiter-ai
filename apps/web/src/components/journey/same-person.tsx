@@ -48,7 +48,7 @@ export function SamePerson({ applicationId, entries, decided, onChanged }: {
           Close this entry
         </button>
       )}
-      {error && <span role="alert" style={{ color: "var(--color-danger)" }}>{error}</span>}
+      {error && <span role="alert" style={{ color: "var(--danger)" }}>{error}</span>}
     </div>
   );
 }

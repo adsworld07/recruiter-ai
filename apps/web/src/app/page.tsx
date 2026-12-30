@@ -3,17 +3,16 @@
 import AppShell from "@/components/app-shell";
 import { Plus, Search, ArrowRight, CheckCircle2, AlertCircle, ChevronRight, RefreshCw } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
-import { AttentionPill, RoleStatusBadge, roleMeta } from "@/components/role-status";
+import { RolesTable } from "@/components/roles-table";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import * as api from "@/lib/api";
 import { useLookAgain } from "@/lib/use-look-again";
-import { DoneByTwin } from "@/components/hiring-workspace/done-by-twin";
-import { Texture } from "@/components/texture";
-import { TwinSinceLine } from "@/components/twin-since-line";
-import { TwinGlyph } from "@/components/twin-glyph";
-import { TwinDid } from "@/components/step-words";
+import { DoneByAssistant } from "@/components/hiring-workspace/done-by-assistant";
+import { AssistantSinceLine } from "@/components/assistant-since-line";
+import { AssistantGlyph } from "@/components/assistant-glyph";
+import { AssistantDid } from "@/components/step-words";
 import { briefing, deriveActionRequiredTasks, deriveRolesList, deriveWaitingOn, needsYouPeople, readingNow } from "@/lib/home-tasks";
 import { needsYouWords } from "@/lib/needs-you-words";
 import { firstName } from "@/lib/first-name";
@@ -76,7 +75,7 @@ export default function HomePage() {
   });
 
   const allTasks = useMemo(() => deriveActionRequiredTasks(goals, steps), [goals, steps]);
-  // D48: "Needs you" is people; finishing a role's setup is listed on its own, below.
+  // "Needs you" is people; finishing a role's setup is listed on its own, below.
   const actionTasks = useMemo(() => allTasks.filter((t) => t.kind !== undefined), [allTasks]);
   const setupTasks = useMemo(() => allTasks.filter((t) => t.kind === undefined), [allTasks]);
   const peopleCount = needsYouPeople(steps);
@@ -127,17 +126,10 @@ export default function HomePage() {
       <div className="page">
         <header className="page-header">
           <div>
-            <h1>{greeting(user?.name)}</h1>
+            <h1>Overview</h1>
             <p className="page-subtitle">
-              {loading ? "\u00a0" : error && !hasRoles ? "Your roles couldn't be loaded just now. Nothing has changed." : !hasRoles ? "Your workspace is ready. Describe your first role and your Twin starts work." : briefing(goals, steps)}
+              {loading ? greeting(user?.name) : error && !hasRoles ? "Your roles couldn't be loaded just now. Nothing has changed." : !hasRoles ? "Your workspace is ready. Describe your first role and the assistant starts work." : `${greeting(user?.name)}. ${briefing(goals, steps)}`}
             </p>
-          </div>
-          <div className="page-header-actions new-role-action" hidden={!loading && !hasRoles && !error}>
-            {/* Outlined: the ink buttons on this page are the things that need you. */}
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => router.push("/goals/new")}>
-              <Plus size={16} aria-hidden="true" />
-              New role
-            </button>
           </div>
         </header>
 
@@ -161,11 +153,10 @@ export default function HomePage() {
           </div>
         ) : error && !hasRoles ? null : !hasRoles ? (
           <section className="onboard" aria-labelledby="onboard-title">
-            <div className="onboard-art" aria-hidden="true"><Texture tone="slate" /></div>
             <div>
               <h2 id="onboard-title">Describe your first role</h2>
               <p className="onboard-lede">
-                Tell your Twin who you are hiring in plain words. It drafts the job description and
+                Tell the assistant who you are hiring in plain words. It drafts the job description and
                 what to look for; you confirm both before anything goes live.
               </p>
               <button type="button" className="btn btn-primary" onClick={() => router.push("/goals/new")}>
@@ -176,12 +167,12 @@ export default function HomePage() {
               <li>
                 <div>
                   <strong>Describe the role</strong>
-                  <span>A few sentences is enough. Your Twin asks if something is unclear.</span>
+                  <span>A few sentences is enough. The assistant asks if something is unclear.</span>
                 </div>
               </li>
               <li>
                 <div>
-                  <strong>Your Twin reads every resume</strong>
+                  <strong>The assistant reads every resume</strong>
                   <span>Each requirement is checked against quotes from the resume itself.</span>
                 </div>
               </li>
@@ -194,21 +185,9 @@ export default function HomePage() {
             </ol>
           </section>
         ) : (
-          <div className="stack-lg">
-            {/* D48: the Twin first. What it did since the last visit, counted from the record. */}
-            <TwinSinceLine roles={liveRoles} refresh={sinceRefresh} working={reading > 0} />
-
-            {/* "Now:" only while real work runs: résumés whose reading job is open. */}
-            {reading > 0 && (
-              <p className="twin-now" role="status">
-                <TwinGlyph />
-                <span className="twin-now-label">Now:</span>
-                <span>
-                  I&apos;m reading <span className="twin-count">{reading}</span> {reading === 1 ? "resume" : "resumes"}.
-                </span>
-              </p>
-            )}
-
+          <div className="overview">
+            {/* The decisions waiting on the recruiter lead; what the assistant did sits beside them. */}
+            <div className="overview-main">
             <section aria-labelledby="needs-you-title">
               <div className="section-head">
                 <div className="section-head-left">
@@ -249,7 +228,7 @@ export default function HomePage() {
                                 </span>
                               )}
                             </span>
-                            {words.did && (words.by === "others" ? <span className="needs-did">{words.did}</span> : <TwinDid className="needs-did">{words.did}</TwinDid>)}
+                            {words.did && (words.by === "others" ? <span className="needs-did">{words.did}</span> : <AssistantDid className="needs-did">{words.did}</AssistantDid>)}
                             <span className="needs-next">{words.next}</span>
                           </div>
                           <button
@@ -303,6 +282,22 @@ export default function HomePage() {
               </section>
             )}
 
+            </div>
+            <aside className="overview-side" aria-label="Activity">
+            {/* The assistant first. What it did since the last visit, counted from the record. */}
+            <AssistantSinceLine roles={liveRoles} refresh={sinceRefresh} working={reading > 0} />
+
+            {/* "Now:" only while real work runs: résumés whose reading job is open. */}
+            {reading > 0 && (
+              <p className="assistant-now" role="status">
+                <AssistantGlyph />
+                <span className="assistant-now-label">Now:</span>
+                <span>
+                  I&apos;m reading <span className="assistant-count">{reading}</span> {reading === 1 ? "resume" : "resumes"}.
+                </span>
+              </p>
+            )}
+
             {waiting.length > 0 && (
               <section aria-labelledby="waiting-title">
                 <div className="section-head">
@@ -337,11 +332,12 @@ export default function HomePage() {
               </section>
             )}
 
-            <div id="done-by-twin">
-              <DoneByTwin />
+            <div id="done-by-assistant">
+              <DoneByAssistant />
             </div>
 
-            <section aria-labelledby="roles-title">
+            </aside>
+            <section aria-labelledby="roles-title" className="overview-wide">
               <div className="section-head">
                 <div className="section-head-left">
                   <h2 id="roles-title" className="block-title">Your roles</h2>
@@ -376,28 +372,7 @@ export default function HomePage() {
                   <p>Try a different search, or another filter.</p>
                 </div>
               ) : (
-                <div className="list-card">
-                  {visibleRoles.map((role) => (
-                    <Link key={role.id} href={role.actionHref} className="list-row">
-                      <div className="list-row-main">
-                        <h3 className="list-row-title">{role.title}</h3>
-                        <span className="list-row-meta">
-                          {roleMeta(role).map((part, i) => (
-                            <span key={part} className={i > 0 ? "dot" : undefined}>{part}</span>
-                          ))}
-                        </span>
-                        {(signals[role.id]?.health ?? signals[role.id]?.suggestion) && (
-                          <span className="list-row-meta">{(signals[role.id].health ?? signals[role.id].suggestion)!.text}</span>
-                        )}
-                      </div>
-                      <div className="list-row-side">
-                        <AttentionPill count={role.attentionCount} />
-                        <RoleStatusBadge role={role} />
-                        <ChevronRight size={16} className="list-row-chevron" aria-hidden="true" />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                <RolesTable roles={visibleRoles} signals={signals} heading="h3" />
               )}
 
               {filteredRoles.length > LIST_LIMIT && (
@@ -417,7 +392,7 @@ export default function HomePage() {
 
 function ShowAll({ open, total, onToggle }: { open: boolean; total: number; onToggle: () => void }) {
   return (
-    <div style={{ marginTop: 12, textAlign: "right" }}>
+    <div style={{ marginTop: 12 }}>
       <button type="button" className="text-link" style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }} aria-expanded={open} onClick={onToggle}>
         {open ? "Show fewer" : `Show all ${total}`}
       </button>

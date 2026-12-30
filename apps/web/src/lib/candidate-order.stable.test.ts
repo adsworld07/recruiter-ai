@@ -5,7 +5,7 @@ import type { CanonicalCandidate } from "./canonical-state";
 
 /**
  * Two equally strong people, read in the same millisecond, must not swap places
- * between visits (Twin-voice brief, problem 3). The last word is the server's:
+ * between visits (assistant-voice brief, problem 3). The last word is the server's:
  * earliest added first, then the id (next_step.in_turn).
  */
 const YES = "Strong evidence";

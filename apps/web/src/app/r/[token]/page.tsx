@@ -8,7 +8,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { PublicArt, PublicFooter, PublicHeader } from '@/components/public-frame';
+import { PublicFooter, PublicHeader } from '@/components/public-frame';
 import { PublicLinkGone } from '@/components/public-link-gone';
 import { ShortlistPerson } from '@/components/shortlist-person';
 import * as api from '@/lib/api';
@@ -54,19 +54,19 @@ function PersonCard({ token, person }: { token: string; person: Person }) {
         {button('yes', 'Yes', `Yes to ${person.name}`)}
         {button('no', 'No', `No to ${person.name}`)}
         {button('question', 'Ask', `Ask about ${person.name}`)}
-        {answer && <span role="status" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>{SAID[answer.verdict]} You can change it.</span>}
+        {answer && <span role="status" style={{ fontSize: '13px', color: 'var(--text-2)' }}>{SAID[answer.verdict]} You can change it.</span>}
       </div>
       {/* A note written after answering is not sent until they say so; say that, and give them the button. */}
       {answer && note.trim() !== (answer.note ?? '').trim() && (
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '8px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '13px', color: 'var(--color-warning, var(--text-secondary))' }}>Your note isn&apos;t sent yet.</span>
+          <span style={{ fontSize: '13px', color: 'var(--caution, var(--text-2))' }}>Your note isn&apos;t sent yet.</span>
           <button type="button" className="btn btn-secondary btn-sm" disabled={busy} onClick={() => void send(answer.verdict)}>
             {`Send note about ${person.name}`}
           </button>
         </div>
       )}
       {answer?.reply && <p style={{ margin: '10px 0 0', fontSize: '14px' }}><strong>The hiring team replied:</strong> {answer.reply}</p>}
-      {error && <div role="alert" style={{ color: 'var(--color-danger)', marginTop: '8px' }}>{error}</div>}
+      {error && <div role="alert" style={{ color: 'var(--danger)', marginTop: '8px' }}>{error}</div>}
     </article>
   );
 }
@@ -100,7 +100,6 @@ export default function ManagerShortlistPage() {
   return (
     <div className="public-page">
       <PublicHeader organization={data.organization} />
-      <PublicArt />
       <main className="public-main">
         <div>
           <h1>{data.role}: who should we go ahead with?</h1>

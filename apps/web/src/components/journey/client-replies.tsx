@@ -27,14 +27,14 @@ function Reply({ said, decision, nextKind, onSaved }: { said: api.ClientReply; d
   const answered = said.reply && !unsent;
   const decidedSince = decision?.at && said.at && new Date(decision.at) > new Date(said.at) ? decision.label : null;
   return (
-    <div style={{ padding: "10px 0", borderTop: "1px solid var(--color-border-subtle)" }}>
+    <div style={{ padding: "10px 0", borderTop: "1px solid var(--rule)" }}>
       <div style={{ fontSize: "14px" }}>
         <strong style={{ fontWeight: 500 }}>{said.from}</strong> {SAID[said.verdict]}{said.note ? ":" : "."}
-        <span style={{ fontSize: "13px", color: "var(--color-text-tertiary)" }}> {when(said.at)}</span>
+        <span style={{ fontSize: "13px", color: "var(--text-3)" }}> {when(said.at)}</span>
       </div>
       {said.note && <div style={{ fontSize: "14px", marginTop: "2px", overflowWrap: "anywhere" }}>{said.note}</div>}
       {said.verdict === "no" && (
-        <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap", marginTop: "8px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap", marginTop: "8px", fontSize: "13px", color: "var(--text-2)" }}>
           {said.kept ? "You're going ahead anyway." : decidedSince ? `After this you decided: ${decidedSince}.` : (<>
             Nothing has changed yet. Decide below, or
             <button type="button" style={btn(false)} disabled={busy} onClick={() => void run(() => api.keepAnyway(said.id))}>Go ahead anyway</button>
@@ -42,7 +42,7 @@ function Reply({ said, decision, nextKind, onSaved }: { said: api.ClientReply; d
         </div>
       )}
       {said.verdict === "yes" && (said.kept || nextKind === "client_yes") && (
-        <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap", marginTop: "8px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap", marginTop: "8px", fontSize: "13px", color: "var(--text-2)" }}>
           {said.kept ? "You kept the interview." : (<>
             The interview is still arranged. Decide below, or
             <button type="button" style={btn(false)} disabled={busy} onClick={() => void run(() => api.keepAnyway(said.id))}>Keep the interview</button>
@@ -50,14 +50,14 @@ function Reply({ said, decision, nextKind, onSaved }: { said: api.ClientReply; d
         </div>
       )}
       {answered && (
-        <div style={{ marginTop: "8px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <div style={{ marginTop: "8px", fontSize: "13px", color: "var(--text-2)" }}>
           You replied {when(said.replied_at)}: {said.reply}
           {said.reply_state === "uncertain" && <div>The email may not have arrived. They can also see it on their page.</div>}
         </div>
       )}
       {!answered && (
         <form onSubmit={(e) => { e.preventDefault(); void run(() => api.replyToClient(said.id, text.trim())); }} style={{ marginTop: "8px" }}>
-          {unsent && <div style={{ fontSize: "13px", color: "var(--color-danger)", marginBottom: "4px" }}>Your reply wasn&apos;t sent. Send it again.</div>}
+          {unsent && <div style={{ fontSize: "13px", color: "var(--danger)", marginBottom: "4px" }}>Your reply wasn&apos;t sent. Send it again.</div>}
           <textarea
             aria-label={`Reply to ${said.from}`} rows={2} maxLength={2000} value={text} placeholder={`Write to ${said.from}`} disabled={busy}
             data-approve={said.verdict === "question" || undefined}
@@ -66,7 +66,7 @@ function Reply({ said, decision, nextKind, onSaved }: { said: api.ClientReply; d
           <button type="submit" style={{ ...btn(said.verdict === "question"), marginTop: "6px" }} disabled={busy || !text.trim()}>Email reply to {said.from}</button>
         </form>
       )}
-      {error && <div role="alert" style={{ fontSize: "13px", color: "var(--color-danger)", marginTop: "6px" }}>{error}</div>}
+      {error && <div role="alert" style={{ fontSize: "13px", color: "var(--danger)", marginTop: "6px" }}>{error}</div>}
     </div>
   );
 }

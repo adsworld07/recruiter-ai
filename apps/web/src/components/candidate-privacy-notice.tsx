@@ -8,7 +8,7 @@ export function CandidatePrivacyNotice({ employer }: { employer?: string | null 
   return (
     <p
       data-testid="candidate-privacy-notice"
-      style={{ fontSize: "12px", lineHeight: 1.5, color: "var(--color-text-tertiary)", margin: "12px 0" }}
+      style={{ fontSize: "12px", lineHeight: 1.5, color: "var(--text-3)", margin: "12px 0" }}
     >
       By sending this, you share your details and what you write here with {who} for this role only. {who} uses Recruiter AI, which reads
       your resume and answers to help the hiring team review them; a person on the hiring team makes every

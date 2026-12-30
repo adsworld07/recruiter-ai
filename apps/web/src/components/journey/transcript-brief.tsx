@@ -11,10 +11,10 @@ import { useState } from "react";
 import * as api from "@/lib/api";
 import { STANCE } from "./candidate-story";
 import { btn, inputStyle } from "./message-card";
+import { Cited } from "@/components/cited";
 
-const small: React.CSSProperties = { fontSize: "12px", color: "var(--color-text-tertiary)" };
+const small: React.CSSProperties = { fontSize: "12px", color: "var(--text-3)" };
 const heading: React.CSSProperties = { fontSize: "13px", fontWeight: 500, margin: "14px 0 6px" };
-const quote: React.CSSProperties = { margin: "2px 0 6px", paddingLeft: "10px", borderLeft: "2px solid var(--color-border)", fontSize: "13px", overflowWrap: "anywhere" };
 
 type Draft = { strengths: string; concerns: string; observations: string };
 
@@ -45,7 +45,7 @@ function Ask({ note, label, onChanged }: { note: api.InterviewNoteOut; label: st
   };
   return (
     <div style={{ marginTop: "10px", display: "grid", gap: "8px" }}>
-      <label style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>
+      <label style={{ fontSize: "13px", color: "var(--text-2)" }}>
         Who is the candidate?
         <select value={speaker} onChange={(e) => setSpeaker(e.target.value)} style={{ ...inputStyle, maxWidth: "280px", display: "block", marginTop: "3px" }}>
           <option value="">Choose a speaker</option>
@@ -61,7 +61,7 @@ function Ask({ note, label, onChanged }: { note: api.InterviewNoteOut; label: st
       <div>
         <button type="button" style={btn(false)} disabled={busy || !speaker || !agreed} onClick={() => void go()}>{busy ? "Starting…" : label}</button>
       </div>
-      {error && <div role="alert" style={{ fontSize: "13px", color: "var(--color-danger)" }}>{error}</div>}
+      {error && <div role="alert" style={{ fontSize: "13px", color: "var(--danger)" }}>{error}</div>}
     </div>
   );
 }
@@ -77,11 +77,11 @@ function Content({ c }: { c: NonNullable<api.InterviewBrief["content"]> }) {
           {r.said.map((s, i) => (
             <div key={i}>
               {s.asked && <div style={small}>Asked: {s.asked}</div>}
-              <blockquote style={quote}>“{s.quote}”</blockquote>
+              <Cited>“{s.quote}”</Cited>
               <div style={small}>{STANCE[s.stance]}</div>
             </div>
           ))}
-          {r.difference && <div style={{ fontSize: "13px", color: "var(--color-warning)" }}>{r.difference}</div>}
+          {r.difference && <div style={{ fontSize: "13px", color: "var(--caution)" }}>{r.difference}</div>}
         </div>
       ))}
       {c.not_discussed.length > 0 && <p style={{ fontSize: "13px", margin: "12px 0 0" }}>Didn&apos;t come up: {c.not_discussed.join(", ")}.</p>}
@@ -91,7 +91,7 @@ function Content({ c }: { c: NonNullable<api.InterviewBrief["content"]> }) {
           {c.also_discussed.map((t, i) => (
             <div key={i}>
               <div style={small}>{t.topic}</div>
-              <blockquote style={quote}>“{t.quote}”</blockquote>
+              <Cited>“{t.quote}”</Cited>
             </div>
           ))}
         </>
@@ -122,22 +122,22 @@ export function TranscriptBrief({ note, onChanged, onUseDraft }: {
   const brief = note.brief;
   if (!brief) return <Ask note={note} label="Read this transcript" onChanged={onChanged} />;
   if (brief.status === "queued" || brief.status === "running") {
-    return <p role="status" style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "8px 0 0" }}>I'm reading this transcript. You can leave this page.</p>;
+    return <p role="status" style={{ fontSize: "13px", color: "var(--text-2)", margin: "8px 0 0" }}>I'm reading this transcript. You can leave this page.</p>;
   }
   if (brief.status === "failed" || !brief.content) {
     return (
       <>
-        <p role="alert" style={{ fontSize: "13px", color: "var(--color-danger)", margin: "8px 0 0" }}>{brief.error ?? "I couldn't read this transcript."}</p>
+        <p role="alert" style={{ fontSize: "13px", color: "var(--danger)", margin: "8px 0 0" }}>{brief.error ?? "I couldn't read this transcript."}</p>
         <Ask note={note} label="Try again" onChanged={onChanged} />
       </>
     );
   }
   const c = brief.content;
   return (
-    <section aria-label={`What ${c.candidate_speaker} said`} style={{ marginTop: "10px", borderTop: "1px solid var(--color-border-subtle)", paddingTop: "10px" }}>
+    <section aria-label={`What ${c.candidate_speaker} said`} style={{ marginTop: "10px", borderTop: "1px solid var(--rule)", paddingTop: "10px" }}>
       <div style={{ fontSize: "13px", fontWeight: 500 }}>What {c.candidate_speaker} said, in their own words</div>
-      {brief.outdated && <p style={{ fontSize: "13px", color: "var(--color-warning)", margin: "6px 0 0" }}>This transcript was edited after I read it, so these quotes may be out of date.</p>}
-      {!c.complete && <p style={{ fontSize: "13px", color: "var(--color-warning)", margin: "6px 0 0" }}>This transcript was too long to read to the end. Check the last part yourself.</p>}
+      {brief.outdated && <p style={{ fontSize: "13px", color: "var(--caution)", margin: "6px 0 0" }}>This transcript was edited after I read it, so these quotes may be out of date.</p>}
+      {!c.complete && <p style={{ fontSize: "13px", color: "var(--caution)", margin: "6px 0 0" }}>This transcript was too long to read to the end. Check the last part yourself.</p>}
       <Content c={c} />
       {!brief.outdated && (
         <div style={{ marginTop: "12px" }}>

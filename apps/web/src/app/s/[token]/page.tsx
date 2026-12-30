@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useParams } from 'next/navigation';
-import { PublicArt, PublicFooter, PublicHeader } from '@/components/public-frame';
+import { PublicFooter, PublicHeader } from '@/components/public-frame';
 import { PublicLinkGone } from '@/components/public-link-gone';
 import { CandidatePrivacyNotice } from "@/components/candidate-privacy-notice";
 
@@ -145,7 +145,6 @@ export default function CandidateScreeningPage() {
       <PublicHeader organization={data?.organization_name}>
         <span>A question from the hiring team</span>
       </PublicHeader>
-      <PublicArt />
 
       <main className="public-main">
         <h1>{data?.role_title}</h1>
@@ -156,7 +155,7 @@ export default function CandidateScreeningPage() {
         </p>
 
         {/* Conversation Area */}
-        <div ref={scrollRef} aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: '28px', paddingTop: '32px', borderTop: '1px solid var(--color-border-strong)' }}>
+        <div ref={scrollRef} aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: '28px', paddingTop: '32px', borderTop: '1px solid var(--rule-2)' }}>
           {data?.conversation_history.map((turn, i) => (
             <div key={i}>
               <p className="public-question">{turn.question}</p>
@@ -169,8 +168,8 @@ export default function CandidateScreeningPage() {
 
           {/* Processing State */}
           {data?.is_processing && (
-            <div role="status" style={{ display: 'flex', gap: '12px', alignItems: 'center', color: 'var(--text-secondary)' }}>
-              <div className="spinner" style={{ width: '16px', height: '16px', borderTopColor: 'var(--color-text-primary)' }}></div>
+            <div role="status" style={{ display: 'flex', gap: '12px', alignItems: 'center', color: 'var(--text-2)' }}>
+              <div className="spinner" style={{ width: '16px', height: '16px', borderTopColor: 'var(--text)' }}></div>
               <span style={{ fontSize: '14px' }}>Reading your answer…</span>
             </div>
           )}
@@ -204,12 +203,12 @@ export default function CandidateScreeningPage() {
                 />
                 <CandidatePrivacyNotice employer={data.organization_name} />
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-                  <span style={{ fontSize: '12px', color: 'var(--text-tertiary)' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                     ⌘+Enter / Ctrl+Enter to send
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     {error && (
-                      <span role="alert" style={{ color: 'var(--negative)', fontSize: '13px' }}>
+                      <span role="alert" style={{ color: 'var(--danger)', fontSize: '13px' }}>
                         {error}
                       </span>
                     )}
