@@ -18,7 +18,7 @@ ALLOWED = {
     "trademarkrequest@linkedin.com",  # the public address the brand notes tell you to write to
     "recruiter_ai@db.internal",  # user@host in a database URL, not an address
 }
-SKIP = (".lock", "package-lock.json", ".svg", ".pdf", ".png", ".ico", ".zip", ".woff2")
+SKIP = (".lock", "package-lock.json", ".svg", ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".zip", ".woff2", ".mp4", ".webm")
 
 
 def _files() -> list[Path]:
