@@ -114,7 +114,7 @@ export function RejectionsPanel({ hiringGoalId }: { hiringGoalId: string }) {
       </button>
       {open && (
         <div style={{ marginTop: "12px" }}>
-          <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "0 0 10px" }}>
+          <p style={{ fontSize: "13px", color: "var(--text-2)", margin: "0 0 10px" }}>
             {undecided > 0 ? "Closing the role doesn't tell anyone." : "Marking someone not progressing doesn't tell them."} Choose who to tell; I draft a short, respectful email
             without your reasons. You review and approve every email before it is sent.
           </p>
@@ -138,9 +138,9 @@ export function RejectionsPanel({ hiringGoalId }: { hiringGoalId: string }) {
                   />
                   <span>
                     <strong>{p.candidate_name || p.email || "Unnamed candidate"}</strong>{" "}
-                    <span style={{ color: "var(--color-text-tertiary)" }}>{p.email || "no email address, can't be told from Recruiter AI"}</span>
+                    <span style={{ color: "var(--text-3)" }}>{p.email || "no email address, can't be told from Recruiter AI"}</span>
                     <br />
-                    <span style={{ color: "var(--color-text-secondary)" }}>{p.role_closed ? "No decision was made before the role closed" : `Your reason (internal): ${p.reason}`}</span>
+                    <span style={{ color: "var(--text-2)" }}>{p.role_closed ? "No decision was made before the role closed" : `Your reason (internal): ${p.reason}`}</span>
                   </span>
                 </label>
               ))}
@@ -170,7 +170,7 @@ export function RejectionsPanel({ hiringGoalId }: { hiringGoalId: string }) {
             </button>
           )}
           {confirming && (
-            <div role="group" aria-label="Approve these emails" style={{ ...card, borderColor: "var(--color-border-strong)" }}>
+            <div role="group" aria-label="Approve these emails" style={{ ...card, borderColor: "var(--rule-2)" }}>
               <div style={{ fontSize: "14px", fontWeight: 500, marginBottom: "6px" }}>
                 You are approving {approvable.length} emails, exactly as drafted below:
               </div>
@@ -181,11 +181,11 @@ export function RejectionsPanel({ hiringGoalId }: { hiringGoalId: string }) {
                   </li>
                 ))}
               </ol>
-              <div style={{ fontSize: "12px", color: "var(--color-text-secondary)", marginBottom: "8px" }}>
+              <div style={{ fontSize: "12px", color: "var(--text-2)", marginBottom: "8px" }}>
                 Sent emails can&apos;t be recalled. If any message changed since you opened this list, nothing is approved.
               </div>
               {editing.length > 0 && (
-                <p role="status" style={{ fontSize: "13px", color: "var(--color-warning)", margin: "0 0 8px" }}>{`Save your changes to ${joinNames(editing)}'s email${editing.length === 1 ? "" : "s"} first.`}</p>
+                <p role="status" style={{ fontSize: "13px", color: "var(--caution)", margin: "0 0 8px" }}>{`Save your changes to ${joinNames(editing)}'s email${editing.length === 1 ? "" : "s"} first.`}</p>
               )}
               <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 <button
@@ -219,7 +219,7 @@ export function RejectionsPanel({ hiringGoalId }: { hiringGoalId: string }) {
               </div>
             )
           ))}
-          {note && <div role="status" style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginTop: "8px" }}>{outcome ?? note}</div>}
+          {note && <div role="status" style={{ fontSize: "13px", color: "var(--text-2)", marginTop: "8px" }}>{outcome ?? note}</div>}
         </div>
       )}
     </section>

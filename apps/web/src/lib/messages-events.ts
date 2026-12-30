@@ -12,8 +12,8 @@ export function onMessagesChanged(fn: () => void): () => void {
   return () => window.removeEventListener(EVENT, fn);
 }
 
-/** A decision or a note was recorded somewhere on the page (Ask your Twin):
- * lists and pages showing that person read themselves again. */
+/** A decision or a note was recorded somewhere on the page (Ask the assistant):
+ * lists and pages showing that person read itself again. */
 const PEOPLE_EVENT = "recruiter-ai:people-changed";
 
 export function announcePeopleChanged(): void {
@@ -26,7 +26,7 @@ export function onPeopleChanged(fn: () => void): () => void {
   return () => window.removeEventListener(PEOPLE_EVENT, fn);
 }
 
-/** A role went live or closed on this page: the sidebar's shortcuts read themselves again. */
+/** A role went live or closed on this page: the recent roles menu reads itself again. */
 const ROLES_EVENT = "recruiter-ai:roles-changed";
 
 export function announceRolesChanged(): void {

@@ -1,4 +1,4 @@
-"""The one layout every Recruiter AI email uses (D89; docs/DESIGN_SYSTEM.md, "Email").
+"""The one layout every Recruiter AI email uses (docs/DESIGN_SYSTEM.md, "Email").
 
 An email is a list of parts: `Prose`, `Facts`, `Items`, `Button`, `Small`. Each
 part holds its words once, as plain text. The text version is those words; the
@@ -28,12 +28,14 @@ POWERED_BY = f"Powered by {PRODUCT}"
 PRIVATE_LINK = "[their private link]"
 
 # docs/DESIGN_SYSTEM.md, "Shared values". tests/test_emails.py compares these with globals.css.
-PAPER, INK, INK_2, INK_3, LINE = "#fafaf9", "#0f0e0d", "#33312c", "#706d66", "#e2e0dc"
-NIGHT, ON_NIGHT, ON_NIGHT_2 = "#0f0e0d", "#fafaf9", "#a8a49d"
-ON_NIGHT_LINE = "#353433"  # --on-night-line (16% paper) on night: Outlook has no transparency
+GROUND, PANEL, TEXT, TEXT_2, TEXT_3, RULE = "#f3f5f4", "#ffffff", "#16201c", "#43504a", "#596660", "#dbe1de"
+ACTION, ON_ACTION = "#14523f", "#ffffff"
+# Dark mode exists only in email, so these live here. The button turns light, with dark words.
+DARK_GROUND, DARK_PANEL, DARK_TEXT, DARK_TEXT_2, DARK_RULE = "#0f1613", "#17201c", "#eef3f0", "#adbab4", "#2f3b36"
+DARK_ACTION, DARK_ON_ACTION = "#9ad4bc", "#0f1613"
 
-SERIF = "Newsreader,Georgia,'Times New Roman',serif"
-SANS = "Geist,Arial,Helvetica,sans-serif"
+HEAD = "'Schibsted Grotesk',Arial,Helvetica,sans-serif"
+SANS = "'IBM Plex Sans',Arial,Helvetica,sans-serif"
 WIDTH = 600
 
 
@@ -132,14 +134,14 @@ def _anchor(url: str, inner: str, css: str, style: str) -> str:
     return f'<a href="{escape(url, quote=True)}" class="{css}" style="{style}" target="_blank">{inner}</a>'
 
 
-def _text_link(url: str, inner: str, *, ink: str = INK) -> str:
-    css = "e-ink3" if ink == INK_3 else "e-ink"
-    return _anchor(url, inner, css, f"color:{ink};text-decoration:underline;{_WRAP}")
+def _text_link(url: str, inner: str, *, colour: str = TEXT) -> str:
+    css = "e-text3" if colour == TEXT_3 else "e-text"
+    return _anchor(url, inner, css, f"color:{colour};text-decoration:underline;{_WRAP}")
 
 
 def _paragraph(text: str) -> str:
     # dir="auto": a message written in Urdu or Arabic reads from the right.
-    return f'<p dir="auto" class="e-ink2 sans" style="{_style(16, 26, INK_2, more="padding:0 0 16px;")}">{_lines(text)}</p>'
+    return f'<p dir="auto" class="e-text2 sans" style="{_style(16, 26, TEXT_2, more="padding:0 0 16px;")}">{_lines(text)}</p>'
 
 
 def _prose(text: str) -> str:
@@ -148,10 +150,10 @@ def _prose(text: str) -> str:
 
 def _row(label: str, value: str) -> str:
     shown = _text_link(value, escape(value)) if _WEB_LINK.fullmatch(value) else escape(value)
-    cell = f"border-top:1px solid {LINE};padding:11px 0;vertical-align:top;"
+    cell = f"border-top:1px solid {RULE};padding:11px 0;vertical-align:top;"
     return (
-        f'<tr><td class="e-ink3 e-line sans" width="84" style="{_style(14, 22, INK_3)}{cell}">{escape(label)}</td>'
-        f'<td dir="auto" class="e-ink e-line sans" style="{_style(16, 22, INK)}{cell}">{shown}</td></tr>'
+        f'<tr><td class="e-text3 e-rule sans" width="84" style="{_style(14, 22, TEXT_3)}{cell}">{escape(label)}</td>'
+        f'<td dir="auto" class="e-text e-rule sans" style="{_style(16, 22, TEXT)}{cell}">{shown}</td></tr>'
     )
 
 
@@ -163,12 +165,12 @@ def _facts(text: str) -> str:
     def flush() -> None:
         if rows:
             out.append(
-                '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="e-line" '
-                f'style="table-layout:fixed;border-bottom:1px solid {LINE};margin:4px 0 20px;">{"".join(rows)}</table>'
+                '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="e-rule" '
+                f'style="table-layout:fixed;border-bottom:1px solid {RULE};margin:4px 0 20px;">{"".join(rows)}</table>'
             )
         if bullets:
             out.append(
-                f'<ul class="e-ink sans" style="{_style(16, 24, INK, more="padding:0 0 16px 20px;")}">'
+                f'<ul class="e-text sans" style="{_style(16, 24, TEXT, more="padding:0 0 16px 20px;")}">'
                 + "".join(f'<li style="padding:0 0 6px;">{b}</li>' for b in bullets) + "</ul>"
             )
         rows.clear()
@@ -193,9 +195,9 @@ def _facts(text: str) -> str:
 def _items(items: Sequence[Item]) -> str:
     return "".join(
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">'
-        f'<tr><td class="e-line" style="border-top:1px solid {LINE};padding:16px 0;">'
-        f'<p dir="auto" class="sans" style="{_style(16, 24, INK, more="font-weight:500;")}">{_text_link(i.url, escape(i.title))}</p>'
-        + "".join(f'<p dir="auto" class="e-ink2 sans" style="{_style(15, 23, INK_2, more="padding:4px 0 0;")}">{escape(x)}</p>' for x in i.lines)
+        f'<tr><td class="e-rule" style="border-top:1px solid {RULE};padding:16px 0;">'
+        f'<p dir="auto" class="sans" style="{_style(16, 24, TEXT, more="font-weight:600;")}">{_text_link(i.url, escape(i.title))}</p>'
+        + "".join(f'<p dir="auto" class="e-text2 sans" style="{_style(15, 23, TEXT_2, more="padding:4px 0 0;")}">{escape(x)}</p>' for x in i.lines)
         + "</td></tr></table>"
         for i in items
     )
@@ -205,26 +207,26 @@ def _button(b: Button) -> str:
     # The colour is on the cell, so Outlook (which ignores padding on links) still draws a button.
     label = _anchor(
         b.url, escape(b.label), "e-btn-t sans",
-        f"display:inline-block;padding:13px 24px;font-family:{SANS};font-size:16px;line-height:22px;font-weight:500;"
-        f"color:{PAPER};text-decoration:none;border-radius:4px;",
+        f"display:inline-block;padding:13px 24px;font-family:{SANS};font-size:16px;line-height:22px;font-weight:600;"
+        f"color:{ON_ACTION};text-decoration:none;border-radius:6px;",
     )
-    small = _style(13, 20, INK_3, more="padding:12px 0 20px;")
+    small = _style(13, 20, TEXT_3, more="padding:12px 0 20px;")
     return (
         '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0;"><tr>'
-        f'<td class="e-btn" bgcolor="{INK}" style="background-color:{INK};border-radius:4px;mso-padding-alt:13px 24px;">{label}</td>'
+        f'<td class="e-btn" bgcolor="{ACTION}" style="background-color:{ACTION};border-radius:6px;mso-padding-alt:13px 24px;">{label}</td>'
         "</tr></table>"
-        f'<p class="e-ink3 sans" style="{small}">Or open this link: {_text_link(b.url, escape(b.url), ink=INK_3)}</p>'
+        f'<p class="e-text3 sans" style="{small}">Or open this link: {_text_link(b.url, escape(b.url), colour=TEXT_3)}</p>'
     )
 
 
-def _small(text: str, *, ink: str = INK_3) -> str:
+def _small(text: str, *, colour: str = TEXT_3) -> str:
     parts, at = [], 0
     for m in _WEB_LINK.finditer(text):
         url = m[0].rstrip(".,;:)")
-        parts += [_lines(text[at:m.start()]), _text_link(url, escape(url), ink=ink)]
+        parts += [_lines(text[at:m.start()]), _text_link(url, escape(url), colour=colour)]
         at = m.start() + len(url)
     parts.append(_lines(text[at:]))
-    return f'<p class="e-ink3 sans" style="{_style(14, 22, ink, more="padding:0 0 16px;")}">{"".join(parts)}</p>'
+    return f'<p class="e-text3 sans" style="{_style(14, 22, colour, more="padding:0 0 16px;")}">{"".join(parts)}</p>'
 
 
 def _part_html(part: Part) -> str:
@@ -241,9 +243,12 @@ def _part_html(part: Part) -> str:
             return _small(text)
 
 
+_EXT = "unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1E9F,U+1EF2-1EFF"
+
+
 def _head(subject: str, assets: str) -> str:
     def face(family: str, file: str, weight: str, only: str = "") -> str:
-        return (f"@font-face{{font-family:{family};font-style:normal;font-weight:{weight};"
+        return (f"@font-face{{font-family:'{family}';font-style:normal;font-weight:{weight};"
                 f"src:url({assets}/fonts/{file}.woff2) format('woff2');{only}}}")
 
     return (
@@ -255,42 +260,44 @@ def _head(subject: str, assets: str) -> str:
         f"<title>{escape(subject)}</title>"
         # Outlook on Windows shows Times when it doesn't know the first font, so it is told which to use.
         "<!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>"
-        "<style>.sans{font-family:Arial,sans-serif!important}.serif{font-family:Georgia,serif!important}</style><![endif]-->"
+        "<style>.sans{font-family:Arial,sans-serif!important}.head{font-family:Arial,sans-serif!important}</style><![endif]-->"
         "<!--[if !mso]><!--><style>"
-        + face("Newsreader", "newsreader-latin", "200 800")
-        + face("Newsreader", "newsreader-latin-ext", "200 800", "unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1E9F,U+1EF2-1EFF")
-        + face("Geist", "geist-latin", "100 900")
+        + face("Schibsted Grotesk", "schibsted-grotesk-latin", "400 900")
+        + face("Schibsted Grotesk", "schibsted-grotesk-latin-ext", "400 900", _EXT)
+        + face("IBM Plex Sans", "ibm-plex-sans-latin", "100 700")
+        + face("IBM Plex Sans", "ibm-plex-sans-latin-ext", "100 700", _EXT)
         + "</style><!--<![endif]-->"
         "<style>:root{color-scheme:light dark;supported-color-schemes:light dark}"
         "body{margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}"
-        "@media (max-width:480px){.e-pad{padding-left:20px!important;padding-right:20px!important}.e-title{font-size:24px!important;line-height:30px!important}}"
+        "@media (max-width:480px){.e-pad{padding-left:20px!important;padding-right:20px!important}.e-title{font-size:23px!important;line-height:29px!important}}"
         "@media (prefers-color-scheme:dark){"
-        f".e-bg{{background-color:{NIGHT}!important}}.e-ink,.e-ink2{{color:{ON_NIGHT}!important}}.e-ink3{{color:{ON_NIGHT_2}!important}}"
-        f".e-line{{border-color:{ON_NIGHT_LINE}!important}}.e-btn{{background-color:{PAPER}!important}}.e-btn-t{{color:{INK}!important}}"
+        f".e-bg{{background-color:{DARK_GROUND}!important}}.e-panel{{background-color:{DARK_PANEL}!important}}"
+        f".e-text,.e-text2{{color:{DARK_TEXT}!important}}.e-text3{{color:{DARK_TEXT_2}!important}}.e-rule{{border-color:{DARK_RULE}!important}}"
+        f".e-top{{border-top-color:{DARK_ACTION}!important}}.e-btn{{background-color:{DARK_ACTION}!important}}.e-btn-t{{color:{DARK_ON_ACTION}!important}}"
         ".e-day{display:none!important}.e-night{display:block!important;max-height:none!important}"
         "}</style></head>"
     )
 
 
 def _logo(assets: str) -> str:
-    """Two files, one shown: ink for paper, paper for night. The first also has a paper
-    edge, invisible on paper, so it can be read where an app darkens the email itself."""
-    alt = f"font-family:{SANS};font-size:18px;line-height:28px;font-weight:600;"
+    """Two files, one shown: dark words for the light email, light words for dark mode. The first
+    also has a pale edge, invisible on the ground, for apps that darken the email themselves."""
+    alt = f"font-family:{SANS};font-size:18px;line-height:28px;font-weight:700;"
     return (
         f'<img class="e-day" src="{assets}/recruiter-ai.png" width="132" height="28" alt="{PRODUCT}" '
-        f'style="display:block;border:0;color:{INK};{alt}">'
+        f'style="display:block;border:0;color:{TEXT};{alt}">'
         f'<!--[if !mso]><!--><img class="e-night" src="{assets}/recruiter-ai-night.png" width="132" height="28" alt="{PRODUCT}" '
-        f'style="display:none;max-height:0;border:0;color:{ON_NIGHT};{alt}"><!--<![endif]-->'
+        f'style="display:none;max-height:0;border:0;color:{DARK_TEXT};{alt}"><!--<![endif]-->'
     )
 
 
 def _footer(company: str | None, notes: Sequence[str], assets: str) -> str:
     out = "".join(_small(n) for n in notes)
     if company is None:
-        return out + f'<p class="e-ink3 sans" style="{_style(13, 20, INK_3)}">Sent by {PRODUCT}</p>'
+        return out + f'<p class="e-text3 sans" style="{_style(13, 20, TEXT_3)}">Sent by {PRODUCT}</p>'
     # The words beside the mark name it, so its alt text is empty: nothing is read twice.
     return out + (
-        f'<p class="e-ink3 sans" style="{_style(13, 20, INK_3)}">'
+        f'<p class="e-text3 sans" style="{_style(13, 20, TEXT_3)}">'
         f'<img src="{assets}/recruiter-ai-mark.png" width="16" height="16" alt="" '
         f'style="display:inline-block;vertical-align:-3px;border:0;margin:0 6px 0 0;">{POWERED_BY}</p>'
     )
@@ -315,33 +322,35 @@ def compose(
     subject, company = one_line(subject), one_line(company) or None
     assets = f"{app_url.rstrip('/')}/email"
     header = _logo(assets) if company is None else (
-        f'<p dir="auto" class="e-ink serif" style="{_style(20, 28, INK, family=SERIF)}">{escape(company)}</p>'
+        f'<p dir="auto" class="e-text head" style="{_style(18, 28, TEXT, family=HEAD, more="font-weight:700;")}">{escape(company)}</p>'
     )
     heading = (
-        f'<h1 dir="auto" class="e-ink e-title serif" style="{_style(28, 34, INK, family=SERIF, more="font-weight:400;letter-spacing:-0.2px;padding:0 0 20px;")}">'
+        f'<h1 dir="auto" class="e-text e-title head" style="{_style(26, 32, TEXT, family=HEAD, more="font-weight:700;letter-spacing:-0.4px;padding:0 0 18px;")}">'
         f"{escape(title)}</h1>" if title else ""
     )
 
-    def band(inner: str, padding: str, *, line: bool = False) -> str:
-        # The line is as wide as the words, so everything keeps one left edge.
-        edge = f"border-top:1px solid {LINE};" if line else ""
+    def band(inner: str, padding: str) -> str:
+        return f'<tr><td class="e-pad" style="padding:{padding};">{inner}</td></tr>'
+
+    def panel(inner: str) -> str:
+        # The message is a white sheet under an evergreen rule; who sent it and why sit around it.
         return (
-            '<tr><td class="e-pad" style="padding:0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-            f'style="table-layout:fixed;"><tr><td class="e-line" style="{edge}padding:{padding};">{inner}</td></tr></table></td></tr>'
+            f'<tr><td class="e-pad e-panel e-rule e-top" bgcolor="{PANEL}" style="background-color:{PANEL};border:1px solid {RULE};'
+            f'border-top:4px solid {ACTION};padding:32px 32px 16px;">{inner}</td></tr>'
         )
 
     html = (
         _head(subject, assets)
-        + f'<body class="e-bg" style="margin:0;padding:0;background-color:{PAPER};">'
+        + f'<body class="e-bg" style="margin:0;padding:0;background-color:{GROUND};">'
         f'<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;">{escape(preview_line(preview))}{_FILLER}</div>'
-        f'<table role="presentation" class="e-bg" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" '
-        f'style="background-color:{PAPER};"><tr><td align="center">'
+        f'<table role="presentation" class="e-bg" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{GROUND}" '
+        f'style="background-color:{GROUND};"><tr><td align="center">'
         f'<!--[if mso]><table role="presentation" width="{WIDTH}" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
         f'style="max-width:{WIDTH}px;table-layout:fixed;text-align:left;">'
-        + band(header, "24px 0 20px")
-        + band(heading + "".join(_part_html(p) for p in parts), "32px 0 16px", line=True)
-        + band(_footer(company, notes, assets), "20px 0 40px", line=True)
+        + band(header, "28px 32px 16px")
+        + panel(heading + "".join(_part_html(p) for p in parts))
+        + band(_footer(company, notes, assets), "20px 32px 40px")
         + "</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>"
     )
     text = [company or PRODUCT, *([title] if title and title != subject else []), parts_text(parts), *notes,

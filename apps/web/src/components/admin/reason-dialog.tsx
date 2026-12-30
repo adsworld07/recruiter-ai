@@ -50,10 +50,10 @@ export function ReasonDialog({
       <div
         ref={ref}
         onClick={(e) => e.stopPropagation()}
-        style={{ background: "var(--color-surface)", border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-lg)", padding: 24, maxWidth: 460, width: "100%", boxShadow: "var(--shadow-lg)" }}
+        style={{ background: "var(--panel)", border: "1px solid var(--rule)", borderRadius: "var(--round-l)", padding: 24, maxWidth: 460, width: "100%", boxShadow: "var(--lift-2)" }}
       >
         <h3 id="reason-dialog-title" style={{ fontSize: "16px", fontWeight: 500, marginBottom: 8 }}>{title}</h3>
-        <p style={{ fontSize: "var(--text-base)", color: "var(--color-text-secondary)", lineHeight: 1.5, marginBottom: 14 }}>{description}</p>
+        <p style={{ fontSize: "var(--size-base)", color: "var(--text-2)", lineHeight: 1.5, marginBottom: 14 }}>{description}</p>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -66,7 +66,7 @@ export function ReasonDialog({
             }
           }}
         >
-          <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: "var(--text-sm)", color: "var(--color-text-secondary)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: "var(--size-sm)", color: "var(--text-2)" }}>
             Reason (kept in the audit log)
             <Textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} maxLength={1000} required autoFocus />
           </label>

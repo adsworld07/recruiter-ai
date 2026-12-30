@@ -73,6 +73,9 @@ async def test_a_slow_file_is_stopped_and_the_worker_keeps_running(settings, ses
     from recruiter_ai.intelligence import file_reader
 
     monkeypatch.setattr(file_reader, "WALL_SECONDS", 3)
+    # Linux enforces the memory limit, which this file would reach before the
+    # clock. The memory limit has its own test below; this one is about time.
+    monkeypatch.setattr(file_reader, "MEMORY_BYTES", 4 * 1024**3)
     slow = await make_reading(session_factory, content=bad.slow_pdf(250_000), mime=PDF)
     good = await make_reading(session_factory, content=bad.good_pdf(), mime=PDF)
     llm, emb = gateways(settings, ScriptedModel())

@@ -1,89 +1,101 @@
-# Evidence Model — Recruiter AI
+# Evidence-grounded evaluation
 
-Evidence is first-class. Claims without provenance are not stored as evidence.
+A finding about a person is worth nothing if nobody can check it. So a finding exists here only if it points to words that
+are really in the résumé, and code, not the model, decides whether they are.
 
-## Record
-
-```text
-CandidateEvidence
-  id
-  organization_id
-  candidate_application_id
-  requirement_id          # nullable if observation not yet bound
-  source_type             # resume | screening | conversation | interview | interviewer | ats | recruiter | web
-  source_id
-  source_locator          # section, page, char offsets when available
-  verbatim_text           # required for resume/screening/transcript quotes
-  state
-  relevance               # to the bound requirement
-  function_relevance      # optional, when judging function
-  extractor_confidence    # internal; not a UI percentage
-  extraction_version
-  verifier_version
-  verified                # deterministic
-  twin_run_id
-  created_at
+```mermaid
+flowchart TB
+  R["Résumé text, stored unchanged"] --> M1["Copy with protected details masked"]
+  M1 --> E["Model proposes quotes per requirement"]
+  E --> V{"Found in the stored text?"}
+  V -- no --> U["Kept for audit as unverified,<br/>never used"]
+  V -- yes --> O["Evidence row with start and end offsets"]
+  O --> J["Model proposes one state per requirement<br/>name, contacts and protected details masked"]
+  R --> M2["Second copy, masked further"] --> J
+  J --> C["Contracts in code"]
+  C --> N{"Negative on<br/>a must-have?"}
+  N -- yes --> S["Independent second reading<br/>must also quote"] --> L
+  N -- no --> L["Eligibility rules, then a group"]
+  L --> H["Recruiter decides"]
 ```
 
-Append-only. Re-extraction under a new version inserts new rows. Judgments pin evidence ids.
+## Extraction and verification
 
-## States
+1. The model gets the whole résumé and the confirmed requirements, and returns quotes, each tied to a requirement.
+2. [`locate_span`](../apps/api/src/recruiter_ai/intelligence/segmentation.py) looks for each quote in the stored text: exactly
+   first, then ignoring differences in white space. Case must match. There is no fuzzy matching.
+3. A match is stored with its start and end positions, so `text[start:end]` gives back the quoted words. Anything else is
+   stored with `verified = false`, for audit, and cannot support a finding.
+
+A quote of a masked detail cannot be found in the original, so masking cannot be undone through evidence.
+
+**What this does not prove.** Verification shows that the words are there. It does not show that they support the
+requirement. That is a judgment, it can be wrong, and it is what the [evaluation](EVALUATION.md) measures.
+
+![A candidate's page: each requirement with the words that support it](screenshots/candidate.png)
+
+## Judging a requirement
+
+The model returns exactly one state for each requirement:
 
 | State | Meaning |
 |---|---|
-| `supported` | Verbatim (or equivalently verified) source actually supports the requirement |
-| `partially_supported` | Some but not all of what the requirement needs |
-| `adjacent` | Impressive or related, **not** the required thing |
-| `unknown` | Looked; could not determine |
-| `absent` | Source is the kind that should contain this; it does not |
-| `contradicted` | Source conflicts with the requirement or with other evidence |
-| `not_assessable` | Source cannot support a judgment (unreadable, wrong language, missing section the Twin will not invent) |
+| `supported` | The words show it |
+| `partially_supported` | They show part of it |
+| `adjacent` | Related, but not the thing asked for |
+| `unknown` | The source doesn't settle it |
+| `not_assessable` | The source can't settle it |
+| `absent` | The source shows they don't have it |
+| `contradicted` | The source says the opposite |
 
-**No evidence ≠ evidence of failure.**  
-**Absent** is only used when the Twin has a legitimate expectation that this source would show the thing if it were true (e.g. a must-have skill claimed nowhere in a detailed backend resume). When unsure, use `unknown` or `not_assessable`.
+[Contracts](../apps/api/src/recruiter_ai/intelligence/judgment_contracts.py) then decide what may be stored:
 
-**Evidence of something impressive ≠ evidence of the required thing.** Adjacent stays adjacent.
+- A state needs verified evidence behind it. Citations of unverified quotes are removed.
+- **Silence is never a "no".** `absent` and `contradicted` need a verified quote that denies the requirement in words.
+  Without one the state becomes `unknown`. (For a constraint such as a location, a different place is enough.)
+- Self-praise ("expert in SQL") does not count as having done it.
+- "4+ years" is worked out by code from the job dates, not estimated by the model.
+- A negative on a must-have goes to a [second reading](../apps/api/src/recruiter_ai/intelligence/second_opinion.py) that is
+  not told the first verdict. Unless it agrees and quotes text that can be found, the finding is softened.
 
-## Extraction vs verification
+## Handling the unknown
 
-1. LLM proposes spans and a candidate state, bound to `requirement_id`.
-2. Deterministic verifier checks the span occurs in the source (normalized whitespace). Fail → evidence is not `verified`; it cannot support `supported`.
-3. Unverified spans may be logged on the TwinRun as rejected proposals. They do not enter RequirementJudgment `evidence_ids` as support.
+A missing requirement that stays `unknown` keeps the person in play. It becomes one drafted question for a recruiter to
+approve, or an item for the recruiter to judge. It never becomes a rejection.
 
-The Twin must never fabricate verbatim_text.
+## Why there is no total score
 
-## Interview evidence (G1, D68 / D75 / D76 / D77)
+A single number lets a strong nice-to-have cover for a missing must-have, and it cannot be checked: nobody can say which
+words made it 74. Here, requirements are judged one by one and rules sort people into groups
+([DECISION_MODEL.md](DECISION_MODEL.md)). Preferred requirements can strengthen a case and never rescue one.
 
-Two `source_type`s come from an interview, both stored with `evidence_type = "interview"` and `extraction_version = "iv-v1"`:
+## Protected characteristics
 
-- **`interview`**: the candidate's own words in a transcript. Read only under D37: a recruiter asked, named the candidate's speaker and confirmed consent. Each quote is re-verified verbatim against that speaker's turns only (`intelligence.interview_evidence.from_brief`); an interviewer's line is never the candidate's evidence. A brief whose transcript changed since it was read (`text_hash`) is not used.
-- **`interviewer`**: an interviewer's written note beside a rating (`from_feedback`). It is labelled as a person's view. A rating with no note counts for nothing; ratings are never averaged and never a score (D75 default).
+[`fairness.py`](../apps/api/src/recruiter_ai/intelligence/fairness.py) masks labelled details such as age, date of birth,
+gender, marital status, religion, caste, nationality, disability and family names, and titles such as "Mrs", before
+the extracting model reads the résumé. The judging model also doesn't see the name, email or phone. Requirements that
+encode a protected characteristic ("young", "native speaker") are flagged. The chat declines questions about them.
 
-A quote must say what was done (an act, in the past, in first person, or for a note, what the candidate did) to count: `has_content`. Confidence, fluency, tone, hedges ("I think I could"), self-ratings ("I'm an expert") and wishes support nothing. The transcript text is masked (`mask_for_judgment`) before any model sees it.
+This is pattern matching, not a guarantee. A characteristic can still be inferred from a school, a club or a gap in dates,
+and no bias audit has been done.
 
-What a verified interview quote may do to a requirement is decided by code, not the model (see DECISION_MODEL.md, "Sources of evidence and re-judgment"): raise on content; contradict only on the candidate's own verbatim denial; when the resume and the interview disagree, record both as `sources_disagree` contradictions and leave the state `unknown` for a recruiter. Rejected proposals and their reasons are kept on the TwinRun.
+## Why the whole résumé, and not top-k retrieval
 
-## Function evidence
+The first design embedded résumé chunks and gave the model the closest ones. When a relevant section was not among them, the
+model saw nothing and reported nothing, which looks the same as missing experience. A résumé fits in one prompt, so the
+extractor now reads all of it.
 
-Function/profession is judged from responsibilities, trajectory, and evidence — not title regex alone. If function cannot be determined: hold / investigate, **never assume compatible**.
+What remains is grounding on the source document with verified quotes. The chunk index and hybrid search are still in the
+code with tests, for searching across many people, but **no screen uses them yet**. The cross-role search that does exist
+uses PostgreSQL full-text search with terms the model proposes, then an exact word match in code.
 
-Industry match is not function match. Record that distinction explicitly when the Twin sees it.
+## Interview evidence
 
-## Semantic retrieval
+If a recruiter adds a transcript and confirms consent, the candidate's own words can also be evidence. The same rules hold,
+with two more: an interviewer's line is never the candidate's evidence, and confidence, fluency or "I think I could" support
+nothing. If the résumé and the interview disagree, both quotes are shown and a person decides.
 
-pgvector may retrieve resume chunks or similar past evidence. Retrieval hits are **context**, not eligibility. A cosine score is never stored as CandidateEvidence.state.
+## The recruiter's authority
 
-## Roll-up to a requirement
-
-A RequirementJudgment aggregates evidence for one requirement:
-
-- any verified `contradicted` → requirement state `contradicted` (does not auto-ineligible until Decision/eligibility policy)
-- else any verified `supported` with no contradiction → `supported` or `partially_supported` per schema
-- else only `adjacent` → `adjacent`
-- else `unknown` / `absent` / `not_assessable` as appropriate
-
-Roll-up is deterministic given evidence rows. The LLM does not get a second vote that overrides verified contradiction.
-
-## Recruiter display
-
-Default: one line per requirement (“Node.js — supported”) + why. Expand: verbatim quotes and source, each quote named: “From the resume”, “From their answer”, “From the interview”, “Interviewer's note”. Where the sources disagree the row says “Sources disagree” and shows both; it never picks one. A must-have the interview discussed without showing says “Discussed in the interview, not shown” and holds nothing against the candidate. Never show extractor confidence as a fake-precise percentage.
+The model's read is a proposal. The recruiter's decision is stored beside it with a reason, the read is not rewritten, and
+a later read never replaces a recruiter's decision.

@@ -3,7 +3,7 @@
  * meant the same thing, one was kept (D43's labels win; D54 is the spelling of
  * "resume"). This fails when a retired word comes back into text a recruiter,
  * candidate or client reads: the web app, the public pages, the extension, and
- * the Twin's chat answers. Internal keys ("Strongly Recommended", "preferred")
+ * the assistant's chat answers. Internal keys ("Strongly Recommended", "preferred")
  * are not text and are not checked. The full glossary is in
  */
 import { readdirSync, readFileSync, statSync } from "fs";
@@ -70,7 +70,7 @@ describe("one vocabulary", () => {
     expect(found).toEqual([]);
   });
 
-  it("the Twin's chat answers call it a role, never a search", () => {
+  it("the assistant's chat answers call it a role, never a search", () => {
     const SAID = /\b(on|in|for|from|to) this search\b|\bthis search's\b|\bthe search's record\b/;
     const found = files(CHAT)
       .filter((f) => f.endsWith(".py") && !/(criteria|classifier)\.py$/.test(f)) // these read the recruiter's words

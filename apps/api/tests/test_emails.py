@@ -1,4 +1,4 @@
-"""D89: every email Recruiter AI sends, in one layout.
+"""Every email Recruiter AI sends, in one layout.
 
 `scripts/email_gallery.samples()` is the inventory: each entry is made by the function
 that makes the real email. tests/test_emails_sent.py checks that what a recruiter
@@ -125,14 +125,15 @@ def test_it_is_safe_for_email_apps(sample) -> None:
     assert len(html.encode()) < 100_000 and html.startswith("<!DOCTYPE html>")
     assert not page.tags & {"script", "svg", "form", "input", "button", "iframe", "video", "link", "object"}
     assert "max-width:600px" in html and "prefers-color-scheme:dark" in html
-    assert "Newsreader,Georgia" in html and "Geist,Arial" in html
+    assert "'Schibsted Grotesk',Arial" in html and "'IBM Plex Sans',Arial" in html
     for img in page.images:
         assert img["src"].startswith(f"{APP}/email/") and img["src"].endswith(".png") and img["width"] and img["height"] and "alt" in img
         assert (PUBLIC / img["src"].rsplit("/", 1)[1]).is_file()
     # The same few files for everyone, with nothing added: opening an email tells us nothing.
     assert {u for u in re.findall(rf"{re.escape(APP)}/email/[^\"')]+", html)} <= {
-        f"{APP}/email/{f}" for f in ("recruiter-ai.png", "recruiter-ai-night.png", "recruiter-ai-mark.png", "fonts/newsreader-latin.woff2",
-                                     "fonts/newsreader-latin-ext.woff2", "fonts/geist-latin.woff2")}
+        f"{APP}/email/{f}" for f in ("recruiter-ai.png", "recruiter-ai-night.png", "recruiter-ai-mark.png", "fonts/schibsted-grotesk-latin.woff2",
+                                     "fonts/schibsted-grotesk-latin-ext.woff2", "fonts/ibm-plex-sans-latin.woff2", "fonts/ibm-plex-sans-latin-ext.woff2")}
+    assert all((PUBLIC / f).is_file() for f in re.findall(rf"{re.escape(APP)}/email/(fonts/[^)]+)\)", html))
 
 
 @every
@@ -204,14 +205,15 @@ def contrast(a: str, b: str) -> float:
 def test_the_colours_are_the_design_systems_and_readable() -> None:
     css = (SRC.parents[2] / "web/src/app/globals.css").read_text()
     token = dict(re.findall(r"--([\w-]+): (#[0-9a-f]{6});", css))
-    assert (layout.PAPER, layout.INK, layout.INK_2, layout.INK_3, layout.LINE) == tuple(token[k] for k in ("paper", "ink", "ink-2", "ink-3", "line"))
-    assert (layout.NIGHT, layout.ON_NIGHT, layout.ON_NIGHT_2) == (token["night"], token["on-night"], token["on-night-2"])
-    for ink in (layout.INK, layout.INK_2, layout.INK_3):
-        assert contrast(ink, layout.PAPER) >= 4.5
-    for ink in (layout.ON_NIGHT, layout.ON_NIGHT_2):
-        assert contrast(ink, layout.NIGHT) >= 4.5
+    light = ("GROUND", "PANEL", "TEXT", "TEXT_2", "TEXT_3", "RULE", "ACTION", "ON_ACTION")
+    assert {n: getattr(layout, n) for n in light} == {n: token[n.lower().replace("_", "-")] for n in light}
+    for words in (layout.TEXT, layout.TEXT_2, layout.TEXT_3):
+        assert contrast(words, layout.PANEL) >= 4.5 and contrast(words, layout.GROUND) >= 4.5
+    for words in (layout.DARK_TEXT, layout.DARK_TEXT_2):
+        assert contrast(words, layout.DARK_PANEL) >= 4.5 and contrast(words, layout.DARK_GROUND) >= 4.5
+    assert contrast(layout.ON_ACTION, layout.ACTION) >= 4.5 and contrast(layout.DARK_ON_ACTION, layout.DARK_ACTION) >= 4.5
     used = set(re.findall(r"#[0-9a-f]{6}\b", "".join(s.email.html for s in ALL)))
-    assert used <= {layout.PAPER, layout.INK, layout.INK_2, layout.INK_3, layout.LINE, layout.ON_NIGHT_2, layout.ON_NIGHT_LINE}
+    assert used <= {getattr(layout, n) for n in light} | {v for n, v in vars(layout).items() if n.startswith("DARK_")}
 
 
 def test_the_gallery_shows_every_email_five_ways(tmp_path) -> None:

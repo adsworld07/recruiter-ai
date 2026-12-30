@@ -36,7 +36,7 @@ export function ExtensionPanel() {
         )}
       </div>
       {!STORE_URL && (
-        <ol style={{ margin: 0, paddingLeft: "18px", fontSize: "13px", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>
+        <ol style={{ margin: 0, paddingLeft: "18px", fontSize: "13px", color: "var(--text-2)", lineHeight: 1.6 }}>
           <li>Unzip the download.</li>
           <li>
             In Chrome, open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong> (top right).
@@ -47,7 +47,7 @@ export function ExtensionPanel() {
           <li>Pin Recruiter AI from the puzzle icon, then sign in with your Recruiter AI email and password.</li>
         </ol>
       )}
-      <p style={{ margin: "10px 0 0", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+      <p style={{ margin: "10px 0 0", fontSize: "13px", color: "var(--text-2)" }}>
         Then click the Recruiter AI icon and choose the role once; it is remembered.
       </p>
     </div>

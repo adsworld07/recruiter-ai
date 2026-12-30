@@ -30,7 +30,7 @@ function goal(role: Partial<api.RoleOut>): api.HiringGoalOut {
 describe("RoleFunctionPicker", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("asks for a function the Twin could not read, and saves the recruiter's choice", async () => {
+  it("asks for a function the assistant could not read, and saves the recruiter's choice", async () => {
     const saved = goal({ function_label: "Sales", function_decided: true, function_set_by: "recruiter" });
     vi.mocked(api.setRoleFunction).mockResolvedValue(saved);
     const onSaved = vi.fn();
@@ -52,7 +52,7 @@ describe("RoleFunctionPicker", () => {
     await waitFor(() => expect(api.setRoleFunction).toHaveBeenCalledWith("g1", null));
   });
 
-  it("shows the Twin's reading and lets the recruiter correct it", () => {
+  it("shows the assistant's reading and lets the recruiter correct it", () => {
     render(<RoleFunctionPicker goal={goal({ function_label: "Software Engineering", function_decided: true, function_set_by: "twin" })} onSaved={() => {}} />);
     expect(screen.getByText(/^I read this from your description/)).toBeInTheDocument();
     expect(screen.getByLabelText("What kind of work is this role?")).toHaveValue("Software Engineering");

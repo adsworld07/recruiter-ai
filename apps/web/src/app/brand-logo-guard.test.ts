@@ -1,10 +1,10 @@
 /**
- * D60 guard: an external product named as a LABEL in the interface carries its logo
+ * An external product named as a LABEL in the interface carries its logo
  * through <BrandLogo>/<BrandLabel>, and nothing draws a brand by other means.
  *
  * A label is a short visible name: a JSX text node of at most five words, a `name="…"`
  * prop, or a `label: "…"` entry. Running prose is not a label: a logo in the middle of
- * a sentence breaks the reading and names nothing new (D60); a
+ * a sentence breaks the reading and names nothing new; a
  * full sentence (ending . … ! ?) is prose too.
  *
  * One logo per anchor: an action inside a row or panel whose heading already carries
@@ -82,7 +82,7 @@ function labels(src: string): { line: number; text: string }[] {
   return out;
 }
 
-describe("brand logos (D60 guard)", () => {
+describe("brand logos", () => {
   it("no lucide brand stand-ins", () => {
     const offenders = files
       .filter((f) => /from "lucide-react"/.test(f.src))

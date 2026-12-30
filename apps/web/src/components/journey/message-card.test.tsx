@@ -37,9 +37,9 @@ describe("MessageCard", () => {
     vi.mocked(api.approveMessages).mockResolvedValue({ approved: 1, queued: 1, batch_id: null, messages: [] });
     const onChanged = vi.fn();
     render(<MessageCard message={draft} onChanged={onChanged} />);
-    // The Twin's line, led by its glyph (D59).
-    expect((screen.getByText(/^I drafted this rejection email for Asha\./)).parentElement!.querySelector(".twin-glyph")).not.toBeNull();
-    expect((screen.getByText(/^I drafted this rejection email for Asha\./)).parentElement).toHaveClass("twin-line");
+    // The assistant's line, led by its glyph.
+    expect((screen.getByText(/^I drafted this rejection email for Asha\./)).parentElement!.querySelector(".assistant-glyph")).not.toBeNull();
+    expect((screen.getByText(/^I drafted this rejection email for Asha\./)).parentElement).toHaveClass("assistant-line");
     fireEvent.click(screen.getByRole("button", { name: "Approve and send to Asha" }));
     expect(api.approveMessages).not.toHaveBeenCalled();
     expect(screen.getByRole("group", { name: "Confirm sending" })).toHaveTextContent("cannot be recalled");
@@ -147,7 +147,7 @@ describe("MessageCard", () => {
     });
   });
 
-  it("never claims the Twin wrote an email the recruiter may have written", () => {
+  it("never claims the assistant wrote an email the recruiter may have written", () => {
     render(<MessageCard message={{ ...draft, kind: "general" }} onChanged={vi.fn()} />);
     expect(screen.queryByText(/I drafted/)).toBeNull();
     expect(screen.getByRole("button", { name: "Approve and send to Asha" })).toBeInTheDocument();

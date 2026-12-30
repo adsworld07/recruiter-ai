@@ -225,7 +225,7 @@ describe("Hire Benchmark Lab: live runs", () => {
     expect(String(est?.[0])).toContain("mode=resume&roles=BE&pairs=true");
     expect(within(confirm).getByText("BE · backend engineer")).toBeTruthy();
     expect(within(confirm).getByText("Resume only")).toBeTruthy();
-    expect(within(confirm).getByText(/^21 \(including fairness twins\)/)).toBeTruthy();
+    expect(within(confirm).getByText(/^21 \(including fairness assistants\)/)).toBeTruthy();
     expect(within(confirm).getByText("about $0.011")).toBeTruthy();
     expect(within(confirm).getByText(/measured on the last live report, bl-0-resume-live01 \(20 candidates\)/)).toBeTruthy();
     expect(within(confirm).getByText("1 of 3 (UTC day)")).toBeTruthy();

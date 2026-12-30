@@ -121,13 +121,13 @@ export function CandidateMessagesPanel({ applicationId, hasEmail, onCount, refre
           </button>
         </div>
       </div>
-      <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "0 0 12px" }}>
+      <p style={{ fontSize: "13px", color: "var(--text-2)", margin: "0 0 12px" }}>
         {hasEmail
           ? "Nothing is sent until you approve the exact message and recipient. Drafts can be edited or discarded."
           : "There is no email address for this candidate, so nothing can be sent from Recruiter AI."}
       </p>
       {loaded && visible.length === 0 && (
-        <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)", padding: "12px 0" }}>
+        <div style={{ fontSize: "13px", color: "var(--text-3)", padding: "12px 0" }}>
           No emails to this candidate yet.
           {isNotProgressing ? " You marked them as not progressing; they have not been told." : ""}
         </div>
@@ -139,13 +139,13 @@ export function CandidateMessagesPanel({ applicationId, hasEmail, onCount, refre
         <button
           type="button"
           onClick={() => setShowCancelled((v) => !v)}
-          style={{ background: "none", border: "none", color: "var(--color-link)", textDecoration: "underline", fontSize: "13px", cursor: "pointer", padding: 0 }}
+          style={{ background: "none", border: "none", color: "var(--action)", textDecoration: "underline", fontSize: "13px", cursor: "pointer", padding: 0 }}
         >
           {showCancelled ? "Hide" : "Show"} {cancelledCount} cancelled
         </button>
       )}
       {note && (
-        <div role="status" style={{ fontSize: "13px", color: "var(--color-danger)", marginTop: "8px" }}>
+        <div role="status" style={{ fontSize: "13px", color: "var(--danger)", marginTop: "8px" }}>
           {note}
         </div>
       )}

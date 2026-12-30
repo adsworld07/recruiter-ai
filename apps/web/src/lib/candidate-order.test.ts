@@ -8,7 +8,7 @@ const c = (id: string, lane: CanonicalCandidate["lane"], assessments: string[], 
 const YES = "Strong evidence", NO = "Unknown", NEAR = "Related evidence";
 
 describe("strongest first", () => {
-  it("orders by how many must-haves are still missing, then by the Twin's view; ruled out comes last", () => {
+  it("orders by how many must-haves are still missing, then by the assistant's view; ruled out comes last", () => {
     const people = [
       c("not-match", "3", [YES, YES]), c("unread", null, []), c("question", "2", [YES, YES]),
       c("strong", "1", [YES, YES]), c("review-1-missing", "4", [YES, NO]), c("review-full", "4", [YES, YES]),
@@ -17,7 +17,7 @@ describe("strongest first", () => {
       ["strong", "review-full", "question", "review-1-missing", "unread", "not-match"]);
   });
 
-  it("four of four never sits below none of four, whatever the Twin's view (simulation, problem 3)", () => {
+  it("four of four never sits below none of four, whatever the assistant's view (simulation, problem 3)", () => {
     for (const lane of ["1", "2", "4", "5"] as const) {
       for (const other of ["2", "4", "5", "3"] as const) {
         const people = [c("none", other, [NO, NO, NO, NO]), c("all", lane, [YES, YES, YES, YES], "2026-05-01")];

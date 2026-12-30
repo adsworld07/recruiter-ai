@@ -95,10 +95,10 @@ export function CompactRequirementCard({
         data-testid="compact-requirement-card-editor"
         style={{ 
           padding: "16px", 
-          background: "var(--color-surface)", 
-          border: "1px solid var(--color-border-focus)", 
-          borderRadius: "var(--radius-md, 6px)", 
-          boxShadow: "0 0 0 1px var(--color-border-focus)", 
+          background: "var(--panel)", 
+          border: "1px solid var(--focus)", 
+          borderRadius: "var(--round, 6px)", 
+          boxShadow: "0 0 0 1px var(--focus)", 
           marginBottom: "12px" 
         }}
         onKeyDown={(e) => {
@@ -123,12 +123,12 @@ export function CompactRequirementCard({
             width: "100%", 
             padding: "8px", 
             border: "none", 
-            borderBottom: "1px solid var(--color-border-subtle)", 
+            borderBottom: "1px solid var(--rule)", 
             fontSize: "15px", 
             fontWeight: 500, 
             outline: "none", 
             marginBottom: "8px", 
-            color: "var(--color-text-primary)" 
+            color: "var(--text)" 
           }}
           placeholder="What they need, e.g. Python"
           aria-label="Requirement"
@@ -152,21 +152,21 @@ export function CompactRequirementCard({
             lineHeight: 1.5, 
             fontSize: "14px", 
             outline: "none", 
-            color: "var(--color-text-secondary)" 
+            color: "var(--text-2)" 
           }}
           placeholder="What it means in a sentence, e.g. Has built and run services in Python"
           aria-label="What it means"
         />
 
         {showDiscardConfirm ? (
-          <div data-testid="discard-confirm-banner" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "12px", padding: "8px 12px", background: "var(--color-warning-subtle)", borderRadius: "var(--radius-md)", border: "1px solid var(--color-warning-border)" }}>
-            <span style={{ fontSize: "13px", color: "var(--color-warning)", fontWeight: 500 }}>Unsaved changes. Discard?</span>
+          <div data-testid="discard-confirm-banner" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "12px", padding: "8px 12px", background: "var(--caution-wash)", borderRadius: "var(--round)", border: "1px solid var(--caution-edge)" }}>
+            <span style={{ fontSize: "13px", color: "var(--caution)", fontWeight: 500 }}>Unsaved changes. Discard?</span>
             <div style={{ display: "flex", gap: "8px" }}>
               <Button data-testid="keep-editing-btn" variant="ghost" size="small" onClick={() => setShowDiscardConfirm(false)}>Keep editing</Button>
               <Button 
                 data-testid="confirm-discard-btn"
                 size="small" 
-                style={{ background: "var(--color-danger)", color: "var(--white)", borderColor: "var(--color-danger)" }}
+                style={{ background: "var(--danger)", color: "var(--panel)", borderColor: "var(--danger)" }}
                 onClick={() => {
                   setDraft(req);
                   setShowDiscardConfirm(false);
@@ -179,7 +179,7 @@ export function CompactRequirementCard({
           </div>
         ) : (
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "12px" }}>
-            <span style={{ fontSize: "12px", color: "var(--color-text-tertiary)" }}>
+            <span style={{ fontSize: "12px", color: "var(--text-3)" }}>
               Press Enter or Cmd+Enter to save · Esc to cancel
             </span>
             <div style={{ display: "flex", gap: "8px" }}>

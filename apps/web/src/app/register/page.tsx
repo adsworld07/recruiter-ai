@@ -79,7 +79,7 @@ export default function RegisterPage() {
           <p className="subtitle">
             {access.mode === "invite_only"
               ? "Recruiter AI is invite-only. Sign up with your work email, or enter the access code you were given."
-              : "Set up your workspace. Your Twin starts reading candidates as soon as you describe a role."}
+              : "Set up your workspace. The assistant starts reading candidates as soon as you describe a role."}
           </p>
 
           {localError && (

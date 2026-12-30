@@ -1,5 +1,7 @@
 import { act, render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { readFileSync } from "fs";
+import path from "path";
 import * as api from "@/lib/api";
 import { announceRolesChanged } from "@/lib/messages-events";
 import AppShell from "./app-shell";
@@ -13,90 +15,86 @@ vi.mock("@/lib/auth-context", () => ({
   useAuth: () => ({ user: { name: "Asha Recruiter", email: "asha@example.com" }, loading: false, logout: vi.fn() }),
 }));
 
-const sidebar = () => screen.getByRole("complementary", { name: "Primary" });
+const topNav = () => screen.getByRole("navigation", { name: "Main" });
+const phoneNav = () => screen.getByRole("navigation", { name: "Main, phone" });
+const lit = (nav: HTMLElement) => [...nav.querySelectorAll('[aria-current="page"]')].map((e) => e.textContent);
+const css = () => readFileSync(path.resolve(__dirname, "../app/globals.css"), "utf8");
 
-describe("sidebar", () => {
-  test("shows the whole email address: it may wrap after the @, never cut off", () => {
-    render(<AppShell>x</AppShell>);
-    const email = document.querySelector(".sidebar-account .sidebar-account-email")!;
-    expect(email.textContent).toBe("asha@example.com");
-    expect(email.querySelector("wbr")).not.toBeNull();
-    const css = require("fs").readFileSync(require("path").resolve(__dirname, "../app/globals.css"), "utf8") as string;
-    const rule = css.match(/\.sidebar-account-email \{[^}]*\}/)![0];
-    expect(rule).toContain("white-space: normal");
-    expect(rule).not.toContain("ellipsis");
-  });
-
+describe("the top bar", () => {
   beforeEach(() => {
-    window.localStorage.clear();
     pathname = "/";
   });
 
-  test("the account button's name is what it shows: the name and the email (WCAG 2.5.3, axe)", () => {
+  test("the account menu shows the whole email address: it may wrap after the @, never cut off", () => {
     render(<AppShell>x</AppShell>);
-    const button = document.querySelector(".sidebar-account")!;
-    expect(button.getAttribute("aria-label")).toBeNull();
-    expect(screen.getByRole("button", { name: /^Asha Recruiter\s*asha@/ })).toBe(button);
+    fireEvent.click(screen.getByRole("button", { name: "Account: Asha Recruiter" }));
+    const email = document.querySelector(".account-email")!;
+    expect(email.textContent).toBe("asha@example.com");
+    expect(email.querySelector("wbr")).not.toBeNull();
+    expect(css().match(/\.account-email \{[^}]*\}/)![0]).not.toMatch(/ellipsis|nowrap/);
   });
 
-  test("collapsed, the account button is still named, with no label differing from what shows", () => {
-    pathname = "/goals/g1"; // a role page starts collapsed
+  test("the account button says whose account it is, and whether its menu is open", () => {
     render(<AppShell>x</AppShell>);
-    const button = document.querySelector(".sidebar-account")!;
-    expect(button.getAttribute("aria-label")).toBeNull();
-    expect(screen.getByRole("button", { name: "Account: Asha Recruiter" })).toBe(button);
+    const button = screen.getByRole("button", { name: "Account: Asha Recruiter" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    const menu = screen.getByRole("group", { name: "Account" });
+    expect(within(menu).getByRole("link", { name: "Settings" })).toHaveAttribute("href", "/settings");
+    expect(within(menu).getByRole("button", { name: "Log out" })).toBeInTheDocument();
   });
 
-  test("the sidebar and the phone header say Recruiter AI (D49)", () => {
-    render(<AppShell>x</AppShell>);
-    const homes = screen.getAllByRole("link", { name: "Recruiter AI home" });
-    expect(homes).toHaveLength(2); // the sidebar and the phone header
-    for (const home of homes) expect(home.textContent).toBe("Recruiter AI");
+  test("the account menu closes on Escape, on a press outside it, and when focus leaves", () => {
+    render(<AppShell><button type="button">On the page</button></AppShell>);
+    const button = screen.getByRole("button", { name: "Account: Asha Recruiter" });
+    const page = screen.getByRole("button", { name: "On the page" });
+    for (const leave of [() => fireEvent.keyDown(document, { key: "Escape" }), () => fireEvent.mouseDown(page), () => fireEvent.focusIn(page)]) {
+      fireEvent.click(button);
+      expect(screen.getByRole("group", { name: "Account" })).toBeInTheDocument();
+      leave();
+      expect(screen.queryByRole("group", { name: "Account" })).toBeNull();
+    }
   });
 
-  test("expanded by default; a role page starts collapsed", () => {
-    const { unmount } = render(<AppShell>x</AppShell>);
-    expect(sidebar()).not.toHaveClass("collapsed");
-    unmount();
-    pathname = "/goals/123";
+  test("the brand says Recruiter AI and goes home", () => {
     render(<AppShell>x</AppShell>);
-    expect(sidebar()).toHaveClass("collapsed");
+    const home = screen.getByRole("link", { name: "Recruiter AI home" });
+    expect(home).toHaveAttribute("href", "/");
+    expect(home.textContent).toBe("Recruiter AI");
   });
 
-  test("the recruiter's choice is remembered across pages", () => {
-    pathname = "/goals/123";
-    const { unmount } = render(<AppShell>x</AppShell>);
-    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }));
-    expect(sidebar()).not.toHaveClass("collapsed");
-    expect(window.localStorage.getItem("recruiter_ai.sidebar")).toBe("expanded");
-    unmount();
-    render(<AppShell>x</AppShell>); // another Search Room visit
-    expect(sidebar()).not.toHaveClass("collapsed");
+  test("the place you are in is lit, and only that one, on a computer and on a phone", () => {
+    for (const [at, place] of [["/", "Overview"], ["/hiring", "Roles"], ["/goals/123", "Roles"], ["/candidates", "People"], ["/applications/a1", "People"]]) {
+      pathname = at;
+      const { unmount } = render(<AppShell>x</AppShell>);
+      expect(lit(topNav())).toEqual([place]);
+      expect(lit(phoneNav())).toEqual([place]);
+      unmount();
+    }
   });
 
-  test("collapsed items keep an accessible name and a visible label", () => {
-    window.localStorage.setItem("recruiter_ai.sidebar", "collapsed");
+  test("New role is one press away on every page, and describing one lights no other place", () => {
+    pathname = "/goals/new";
     render(<AppShell>x</AppShell>);
-    const link = within(sidebar()).getByRole("link", { name: "People" });
-    expect(link).toHaveAttribute("data-tip", "People");
+    expect(screen.getByRole("link", { name: "New role" })).toHaveAttribute("href", "/goals/new");
+    expect(lit(topNav())).toEqual([]);
   });
 
-  test("works when storage is unavailable", () => {
-    const get = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
-    const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
+  test("a phone gets the same places and Settings, each with its name written out", () => {
     render(<AppShell>x</AppShell>);
-    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
-    expect(sidebar()).toHaveClass("collapsed");
-    get.mockRestore();
-    set.mockRestore();
+    expect(within(phoneNav()).getAllByRole("link").map((l) => l.textContent)).toEqual(["Overview", "Roles", "People", "Settings"]);
+    expect(css()).toMatch(/@media \(max-width: 900px\) \{\s*\.topnav \{ display: none; \}/);
+  });
+
+  test("a keyboard user can skip to the page", () => {
+    render(<AppShell>x</AppShell>);
+    expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main-content");
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
   });
 });
 
-describe("recent roles in the sidebar", () => {
+describe("recent roles, beside Roles in the top bar", () => {
   const goal = (id: string, title: string, status: string, updated_at: string) => ({ id, title, status, updated_at }) as unknown as api.HiringGoalOut;
   const GOALS = [
     goal("g1", "Product Designer", "published", "2026-12-20T10:00:00Z"),
@@ -104,7 +102,6 @@ describe("recent roles in the sidebar", () => {
     goal("g3", "Old role", "closed", "2026-12-23T10:00:00Z"),
   ];
   beforeEach(() => {
-    window.localStorage.clear();
     vi.spyOn(api, "listHiringGoals").mockResolvedValue(GOALS);
   });
   afterEach(() => vi.restoreAllMocks());
@@ -112,7 +109,8 @@ describe("recent roles in the sidebar", () => {
   test("lists open roles, last changed first, and says which are drafts", async () => {
     pathname = "/";
     render(<AppShell>x</AppShell>);
-    const nav = await screen.findByRole("navigation", { name: "Recent roles" });
+    fireEvent.click(await screen.findByRole("button", { name: "Recent roles" }));
+    const nav = screen.getByRole("navigation", { name: "Recent roles" });
     await waitFor(() => expect(within(nav).getAllByRole("link").map((l) => l.textContent)).toEqual(["Data EngineerDraft", "Product Designer"]));
     expect(within(nav).getByRole("link", { name: /Data Engineer/ })).toHaveAttribute("href", "/goals/new?id=g2");
   });
@@ -120,7 +118,8 @@ describe("recent roles in the sidebar", () => {
   test("a role that has just gone live is not left as a draft", async () => {
     pathname = "/goals/new";
     render(<AppShell>x</AppShell>);
-    const nav = await screen.findByRole("navigation", { name: "Recent roles" });
+    fireEvent.click(await screen.findByRole("button", { name: "Recent roles" }));
+    const nav = screen.getByRole("navigation", { name: "Recent roles" });
     await waitFor(() => expect(within(nav).getByText("Draft")).toBeInTheDocument());
     const goals = await api.listHiringGoals();
     vi.mocked(api.listHiringGoals).mockResolvedValue(goals.map((g) => ({ ...g, status: "published" as const })));
@@ -128,24 +127,31 @@ describe("recent roles in the sidebar", () => {
     await waitFor(() => expect(within(nav).queryByText("Draft")).toBeNull());
   });
 
-  test("on a listed role, only that row is lit; collapsed, Roles is", async () => {
+  test("on a listed role, Roles is lit, and that role in the menu", async () => {
     pathname = "/goals/g1";
-    window.localStorage.setItem("recruiter_ai.sidebar", "expanded");
-    const { unmount } = render(<AppShell>x</AppShell>);
-    const lit = () => [...sidebar().querySelectorAll('[aria-current="page"]')].map((e) => e.getAttribute("aria-label") || e.textContent);
-    await waitFor(() => expect(lit()).toEqual(["Product Designer"]));
-    unmount();
-    window.localStorage.setItem("recruiter_ai.sidebar", "collapsed");
     render(<AppShell>x</AppShell>);
-    expect(lit()).toEqual(["Roles"]);
-    await waitFor(() => expect(api.listHiringGoals).toHaveBeenCalledTimes(2));
+    expect(lit(topNav())).toEqual(["Roles"]);
+    fireEvent.click(await screen.findByRole("button", { name: "Recent roles" }));
+    expect(lit(screen.getByRole("navigation", { name: "Recent roles" }))).toEqual(["Product Designer"]);
   });
 
-  test("the rail still works when the list can't load", async () => {
+  test("choosing a role closes the menu", async () => {
     pathname = "/";
-    vi.mocked(api.listHiringGoals).mockRejectedValue(new Error("down"));
     render(<AppShell>x</AppShell>);
-    await waitFor(() => expect(api.listHiringGoals).toHaveBeenCalled());
-    expect(within(sidebar()).getByRole("link", { name: "People" })).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: "Recent roles" }));
+    fireEvent.click(screen.getByRole("link", { name: "Product Designer" }));
+    expect(screen.queryByRole("navigation", { name: "Recent roles" })).toBeNull();
+  });
+
+  test("the bar still works when the list can't load, with no empty menu", async () => {
+    pathname = "/";
+    vi.resetModules(); // the last list is kept between pages; start without one
+    const freshApi = await import("@/lib/api");
+    vi.spyOn(freshApi, "listHiringGoals").mockRejectedValue(new Error("down"));
+    const { default: FreshShell } = await import("./app-shell");
+    render(<FreshShell>x</FreshShell>);
+    await waitFor(() => expect(freshApi.listHiringGoals).toHaveBeenCalled());
+    expect(within(topNav()).getByRole("link", { name: "People" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Recent roles" })).toBeNull();
   });
 });

@@ -45,7 +45,7 @@ export function PayLine({ applicationId, pay, onSaved }: { applicationId: string
         style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "flex-end", marginTop: "8px" }}
       >
         {PAY_FIELDS.map((f) => (
-          <label key={f.key} style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>
+          <label key={f.key} style={{ fontSize: "13px", color: "var(--text-2)" }}>
             {f.label}
             <input
               value={text[f.key] ?? held(f.key)} maxLength={80} placeholder={`e.g. ${f.hint}`} disabled={busy}
@@ -55,15 +55,15 @@ export function PayLine({ applicationId, pay, onSaved }: { applicationId: string
         ))}
         <button type="submit" style={btn(true)} disabled={busy}>Save</button>
         <button type="button" style={btn(false)} disabled={busy} onClick={() => setEditing(false)}>Back</button>
-        {error && <div role="alert" style={{ width: "100%", fontSize: "13px", color: "var(--color-danger)" }}>{error}</div>}
+        {error && <div role="alert" style={{ width: "100%", fontSize: "13px", color: "var(--danger)" }}>{error}</div>}
       </form>
     );
   }
   return (
-    <div data-testid="pay-line" style={{ display: "flex", gap: "4px 16px", flexWrap: "wrap", marginTop: "6px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+    <div data-testid="pay-line" style={{ display: "flex", gap: "4px 16px", flexWrap: "wrap", marginTop: "6px", fontSize: "13px", color: "var(--text-2)" }}>
       {pay?.mentioned && (
         <span title={`${pay.mentioned.source_label}: “${pay.mentioned.quote ?? pay.mentioned.text}”`}>
-          Pay: <strong style={{ color: "var(--color-text-primary)", fontWeight: 500 }}>{pay.mentioned.text}</strong>
+          Pay: <strong style={{ color: "var(--text)", fontWeight: 500 }}>{pay.mentioned.text}</strong>
           {" "}(the resume doesn&apos;t say if this is current or expected)
         </span>
       )}
@@ -72,14 +72,14 @@ export function PayLine({ applicationId, pay, onSaved }: { applicationId: string
         return (
           <span key={f.key} title={v ? (v.quote ? `${v.source_label}: “${v.quote}”` : v.source_label) : undefined}>
             {f.label}:{" "}
-            {v ? <strong style={{ color: "var(--color-text-primary)", fontWeight: 500 }}>{v.text}</strong>
-              : <span style={{ color: "var(--color-text-tertiary)" }}>not stated</span>}
+            {v ? <strong style={{ color: "var(--text)", fontWeight: 500 }}>{v.text}</strong>
+              : <span style={{ color: "var(--text-3)" }}>not stated</span>}
           </span>
         );
       })}
       <button
         type="button" aria-label="Edit pay and notice period" onClick={() => { setText({}); setError(null); setEditing(true); }}
-        style={{ background: "none", border: "none", padding: 0, fontSize: "13px", color: "var(--color-link)", textDecoration: "underline", cursor: "pointer" }}
+        style={{ background: "none", border: "none", padding: 0, fontSize: "13px", color: "var(--action)", textDecoration: "underline", cursor: "pointer" }}
       >
         Edit
       </button>
@@ -95,7 +95,7 @@ export function PayCell({ pay, inline = false, unread = false }: { pay?: api.Pay
   const notice = pay?.notice_period?.text;
   const says = pay?.mentioned?.text;
   if (!now && !wants && !notice && !says && unread) return null;
-  if (!now && !wants && !notice && !says) return <span style={{ color: "var(--color-text-tertiary)" }}>Not stated</span>;
+  if (!now && !wants && !notice && !says) return <span style={{ color: "var(--text-3)" }}>Not stated</span>;
   // On a phone card: the same words on one line that wraps where it must.
   if (inline) {
     const parts = [says && `Says ${says}`, now && `Now ${now}`, wants && `Wants ${wants}`, notice && `Notice: ${notice}`].filter(Boolean);
@@ -105,7 +105,7 @@ export function PayCell({ pay, inline = false, unread = false }: { pay?: api.Pay
     <div style={{ fontSize: "13px", lineHeight: 1.45, whiteSpace: "normal", overflowWrap: "anywhere" }}>
       {says && <div>Says {says}</div>}
       {(now || wants) && <div>{now ? `Now ${now}` : ""}{now && wants ? " · " : ""}{wants ? `Wants ${wants}` : ""}</div>}
-      {notice && <div style={{ color: "var(--color-text-secondary)" }}>Notice: {notice}</div>}
+      {notice && <div style={{ color: "var(--text-2)" }}>Notice: {notice}</div>}
     </div>
   );
 }

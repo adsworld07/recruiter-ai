@@ -55,12 +55,12 @@ function formatDate(dateStr: string): string {
   }
 }
 
-/** Past the Twin's read: shortlisted, interviewing, offer, or out. */
+/** Past the assistant's read: shortlisted, interviewing, offer, or out. */
 function inHiring(c: CanonicalCandidate): boolean {
   return !!c.nextStep && c.nextStep.phase !== "new" && c.nextStep.phase !== "not_applied";
 }
 
-/** The colour of the Twin's read: a kind of view, never a grade. */
+/** The colour of the assistant's read: a kind of view, never a grade. */
 function recClass(c: CanonicalCandidate): string {
   return c.judgment === "Strongly Recommended" ? "hw-rec-badge--promising"
     : c.judgment === "Not a match" ? "hw-rec-badge--notmatch"
@@ -176,7 +176,7 @@ export function CandidatesTab({
     return cols;
   }, [goal.public_job?.application_form, candidates]);
 
-  // Five columns: who (and where they are in hiring), what is next, the Twin's view,
+  // Five columns: who (and where they are in hiring), what is next, the assistant's view,
   // must-haves in words, pay and notice. Everything else is under "Columns", on
   // hover, or in the candidate's panel.
   const SHOWN_AT_FIRST = ["candidate", "next", "recommendation", "evaluation", "pay"];
@@ -200,7 +200,7 @@ export function CandidatesTab({
     return [
       { id: "candidate", label: "Name", defaultWidth: 206, minWidth: 140 },
       { id: "next", label: "Next step", defaultWidth: 250, minWidth: 160 },
-      { id: "recommendation", label: "Twin's read", defaultWidth: 150, minWidth: 120 },
+      { id: "recommendation", label: "AI assessment", defaultWidth: 150, minWidth: 120 },
       { id: "evaluation", label: "Must-haves", defaultWidth: 124, minWidth: 120 },
       { id: "pay", label: "Pay and notice", defaultWidth: 326, minWidth: 150 },
       { id: "stage", label: "Stage", defaultWidth: 145, minWidth: 110 },
@@ -462,7 +462,7 @@ export function CandidatesTab({
       ...PAY_FIELDS.map((f) => f.label),
       "Pay as Written",
       ...customHeaders,
-      "Twin's Read",
+      "AI assessment",
       "Your Decision",
       "Your Reason",
       "Stage",
@@ -567,7 +567,7 @@ export function CandidatesTab({
   const isSomeSelected =
     selectedIds.size > 0 && !isAllSelected;
 
-  // Binary modal navigation
+  // Next and previous in the record
   // The order is fixed while someone is open: deciding on them may take them out
   // of this list, and the next person must still be one key away.
   const [openOrder, setOpenOrder] = useState<string[]>([]);
@@ -645,23 +645,23 @@ export function CandidatesTab({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            background: "var(--color-danger-subtle)",
-            color: "var(--color-danger)",
-            border: "1px solid var(--color-danger-border)",
+            background: "var(--danger-wash)",
+            color: "var(--danger)",
+            border: "1px solid var(--danger-edge)",
             padding: "8px 14px",
-            borderRadius: "var(--radius-md)",
+            borderRadius: "var(--round)",
             fontSize: "13px",
             margin: "12px 24px 0 24px",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <AlertTriangle size={15} color="var(--color-danger)" />
+            <AlertTriangle size={15} color="var(--danger)" />
             <span>{retryError}</span>
           </div>
           <button
             type="button"
             onClick={() => setRetryError(null)}
-            style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-danger)" }}
+            style={{ background: "none", border: "none", cursor: "pointer", color: "var(--danger)" }}
             aria-label="Dismiss error"
           >
             <X size={14} />
@@ -713,7 +713,7 @@ export function CandidatesTab({
                   background: "none",
                   border: "none",
                   cursor: "pointer",
-                  color: "var(--color-text-disabled)",
+                  color: "var(--text-off)",
                   padding: "2px",
                 }}
                 aria-label="Clear search"
@@ -853,7 +853,7 @@ export function CandidatesTab({
         </div>
       </div>
 
-      {/* ── Status View Pills Bar (Binary inspired) ──────────── */}
+      {/* ── Status View Pills Bar ──────────── */}
       <div className="hw-status-views-bar" role="group" aria-label="Filter candidates by status">
         {/* Empty lists are noise, except All. "Needs you" is the box above; its list
             opens from a link (?view=needs_review) and then shows here. */}
@@ -872,13 +872,13 @@ export function CandidatesTab({
       </div>
 
       {downloaded !== null && (
-        <p role="status" style={{ margin: "0 0 8px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <p role="status" style={{ margin: "0 0 8px", fontSize: "13px", color: "var(--text-2)" }}>
           Downloaded {downloaded} {downloaded === 1 ? "person" : "people"}.
         </p>
       )}
 
       {downloadFailed && (
-        <p role="alert" style={{ margin: "0 0 8px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <p role="alert" style={{ margin: "0 0 8px", fontSize: "13px", color: "var(--text-2)" }}>
           Couldn&apos;t prepare the download. Try again.
         </p>
       )}
@@ -986,7 +986,7 @@ export function CandidatesTab({
                       </div>
                       <div className="hw-table-empty-desc">
                         {candidates.length === 0
-                          ? "Add resumes, or share the job link. Your Twin reads everyone who comes in."
+                          ? "Add resumes, or share the job link. The assistant reads everyone who comes in."
                           : "Try a different search or another view above."}
                       </div>
                       {searchQuery ? (
@@ -1083,9 +1083,9 @@ export function CandidatesTab({
                               >
                                 {c.displayName}
                               </button>
-                              {/* Where they are in hiring, once past the Twin's read (the Stage column, in place) */}
+                              {/* Where they are in hiring, once past the assistant's read (the Stage column, in place) */}
                               {!visibleColumns.has("stage") && (c.processingStatus === "failed" || c.decision || inHiring(c)) && (
-                                <span className="hw-cand-stage" style={c.processingStatus === "failed" ? { color: "var(--color-danger)" } : undefined}>
+                                <span className="hw-cand-stage" style={c.processingStatus === "failed" ? { color: "var(--danger)" } : undefined}>
                                   {c.processingStatus === "failed" ? "Couldn't read" : statusLabel(c)}
                                 </span>
                               )}
@@ -1104,7 +1104,7 @@ export function CandidatesTab({
                         >
                           <span
                             className={`hw-stage-badge ${stageBadgeClass}`}
-                            style={c.processingStatus === "failed" ? { color: "var(--color-danger)" } : undefined}
+                            style={c.processingStatus === "failed" ? { color: "var(--danger)" } : undefined}
                           >
                             {c.processingStatus === "failed" ? "Couldn't read" : c.decision || inHiring(c) ? statusLabel(c) : displayLabel(c.stageLabel || c.stage)}
                           </span>
@@ -1117,7 +1117,7 @@ export function CandidatesTab({
                           className="hw-td-wrap"
                           style={{
                             width: `${columnWidths["next"] ?? 420}px`, maxWidth: `${columnWidths["next"] ?? 420}px`,
-                            color: c.needsAttention ? "var(--color-text-primary)" : "var(--color-text-secondary)",
+                            color: c.needsAttention ? "var(--text)" : "var(--text-2)",
                           }}
                         >
                           {/* Who needs the recruiter, said short: the sentence is in the box above and in their panel. */}
@@ -1125,7 +1125,7 @@ export function CandidatesTab({
                         </td>
                       )}
 
-                      {/* Twin Recommendation (single-line badge) */}
+                      {/* Assistant Recommendation (single-line badge) */}
                       {visibleColumns.has("recommendation") && (
                         <td
                           style={{
@@ -1149,7 +1149,7 @@ export function CandidatesTab({
                         >
                           <div className="hw-eval-cell-single">
                             {c.processingStatus === "failed" ? (
-                              <span className="hw-musthaves" style={{ color: "var(--color-danger)" }} title={c.processingError || undefined}>
+                              <span className="hw-musthaves" style={{ color: "var(--danger)" }} title={c.processingError || undefined}>
                                 <AlertTriangle size={12} aria-hidden="true" /> Couldn&apos;t read
                                 {!visibleColumns.has("action") && (
                                   <button
@@ -1164,7 +1164,7 @@ export function CandidatesTab({
                               </span>
                             ) : c.processingStatus === "retry_wait" && c.processingError ? (
                               // Daily AI limit: waiting, not failed; it is read automatically after the reset.
-                              <span className="hw-musthaves" style={{ color: "var(--color-warning)" }} title={c.processingError}>
+                              <span className="hw-musthaves" style={{ color: "var(--caution)" }} title={c.processingError}>
                                 <Clock size={12} aria-hidden="true" /> Read after today&apos;s AI limit resets
                               </span>
                             ) : criteria.length === 0 ? (
@@ -1209,13 +1209,13 @@ export function CandidatesTab({
                       {visibleColumns.has("role") && (
                         <td
                           style={{
-                            color: "var(--color-text-secondary)",
+                            color: "var(--text-2)",
                             width: columnWidths["role"] ? `${columnWidths["role"]}px` : "160px",
                             maxWidth: columnWidths["role"] ? `${columnWidths["role"]}px` : "160px",
                           }}
                           title={c.displayFunction || undefined}
                         >
-                          {c.displayFunction || <span style={{ color: "var(--color-text-tertiary)" }}>—</span>}
+                          {c.displayFunction || <span style={{ color: "var(--text-3)" }}>—</span>}
                         </td>
                       )}
 
@@ -1223,13 +1223,13 @@ export function CandidatesTab({
                       {visibleColumns.has("email") && (
                         <td
                           style={{
-                            color: "var(--color-text-secondary)",
+                            color: "var(--text-2)",
                             width: columnWidths["email"] ? `${columnWidths["email"]}px` : "180px",
                             maxWidth: columnWidths["email"] ? `${columnWidths["email"]}px` : "180px",
                           }}
                           title={c.email || ""}
                         >
-                          {c.email || <span style={{ color: "var(--color-text-disabled)" }}>—</span>}
+                          {c.email || <span style={{ color: "var(--text-off)" }}>—</span>}
                         </td>
                       )}
 
@@ -1251,7 +1251,7 @@ export function CandidatesTab({
                               {c.phone}
                             </a>
                           ) : (
-                            <span style={{ color: "var(--color-text-disabled)" }}>—</span>
+                            <span style={{ color: "var(--text-off)" }}>—</span>
                           )}
                         </td>
                       )}
@@ -1280,7 +1280,7 @@ export function CandidatesTab({
                               <ExternalLink size={10} style={{ opacity: 0.6, flexShrink: 0 }} />
                             </a>
                           ) : (
-                            <span style={{ color: "var(--color-text-disabled)" }}>—</span>
+                            <span style={{ color: "var(--text-off)" }}>—</span>
                           )}
                         </td>
                       )}
@@ -1313,7 +1313,7 @@ export function CandidatesTab({
                             {ansText ? (
                               <span className="hw-custom-ans-text">{ansText}</span>
                             ) : (
-                              <span style={{ color: "var(--color-text-disabled)" }}>—</span>
+                              <span style={{ color: "var(--text-off)" }}>—</span>
                             )}
                           </td>
                         );
@@ -1323,7 +1323,7 @@ export function CandidatesTab({
                       {visibleColumns.has("added") && (
                         <td
                           style={{
-                            color: "var(--color-text-secondary)",
+                            color: "var(--text-2)",
                             width: columnWidths["added"] ? `${columnWidths["added"]}px` : "125px",
                             maxWidth: columnWidths["added"] ? `${columnWidths["added"]}px` : "125px",
                           }}
@@ -1336,7 +1336,7 @@ export function CandidatesTab({
                       {visibleColumns.has("source") && (
                         <td
                           style={{
-                            color: "var(--color-text-secondary)",
+                            color: "var(--text-2)",
                             width: columnWidths["source"] ? `${columnWidths["source"]}px` : "110px",
                             maxWidth: columnWidths["source"] ? `${columnWidths["source"]}px` : "110px",
                           }}
@@ -1349,21 +1349,21 @@ export function CandidatesTab({
                                   alignItems: "center",
                                   gap: "4px",
                                   padding: "2px 6px",
-                                  borderRadius: "var(--radius-md)",
+                                  borderRadius: "var(--round)",
                                   fontSize: "12px",
                                   fontWeight: 500,
                                   background:
                                     c.sourcePlatform.toLowerCase() === "linkedin"
                                       ? "var(--source-linkedin-tint)"
                                       : c.sourcePlatform.toLowerCase() === "github"
-                                      ? "var(--color-surface-sunken)"
-                                      : "var(--color-info-subtle)",
+                                      ? "var(--well)"
+                                      : "var(--well)",
                                   color:
                                     c.sourcePlatform.toLowerCase() === "linkedin"
                                       ? "var(--source-linkedin)"
                                       : c.sourcePlatform.toLowerCase() === "github"
-                                      ? "var(--color-text-primary)"
-                                      : "var(--color-info)",
+                                      ? "var(--text)"
+                                      : "var(--text-2)",
                                   // A brand keeps its owner's spelling ("LinkedIn", "GitHub"); anything else is capitalised.
                                   textTransform: brandForSource(c.sourcePlatform) ? "none" : "capitalize",
                                 }}
@@ -1410,9 +1410,9 @@ export function CandidatesTab({
                                 style={{
                                   padding: "3px 6px",
                                   fontSize: "12px",
-                                  borderColor: "var(--color-danger-border)",
-                                  color: "var(--color-danger)",
-                                  background: "var(--color-danger-subtle)",
+                                  borderColor: "var(--danger-edge)",
+                                  color: "var(--danger)",
+                                  background: "var(--danger-wash)",
                                 }}
                                 onClick={(e) => handleRetryProcessing(c.id, e)}
                                 disabled={retryingId === c.id}
@@ -1488,35 +1488,30 @@ export function CandidatesTab({
         })}
       </ul>)}
 
-      {/* ── Binary-Style Centered Pop-Up Modal for Candidate Details ── */}
+      {/* ── The candidate record, docked to the right ── */}
       {selectedCandidateId && (
         <div
           ref={candidateDialogRef}
-          className="hw-modal-overlay"
+          className="person-overlay"
           onClick={() => onSelectCandidate(null)}
           role="dialog"
           aria-modal="true"
           aria-label="Candidate details"
         >
-          {prevId && (
-            <button
-              type="button"
-              className="hw-modal-nav-arrow hw-modal-nav-arrow--left"
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelectCandidate(prevId);
-              }}
-              aria-label="Previous candidate"
-              title="Previous candidate (Left arrow)"
-            >
-              <ChevronLeft size={24} />
-            </button>
-          )}
-
-          <div
-            className="hw-modal-card-binary"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="person-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="person-strip">
+              <span>{goal.public_job?.public_title || goal.title}</span>
+              {(prevId || nextId) && (
+                <>
+                  <button type="button" className="icon-button" disabled={!prevId} onClick={() => prevId && onSelectCandidate(prevId)} aria-label="Previous candidate" title="Previous candidate (Left arrow)">
+                    <ChevronLeft size={18} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="icon-button" disabled={!nextId} onClick={() => nextId && onSelectCandidate(nextId)} aria-label="Next candidate" title="Next candidate (Right arrow)">
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </button>
+                </>
+              )}
+            </div>
             <CandidateWorkspace
               applicationId={selectedCandidateId}
               compact
@@ -1525,20 +1520,6 @@ export function CandidatesTab({
             />
           </div>
 
-          {nextId && (
-            <button
-              type="button"
-              className="hw-modal-nav-arrow hw-modal-nav-arrow--right"
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelectCandidate(nextId);
-              }}
-              aria-label="Next candidate"
-              title="Next candidate (Right arrow)"
-            >
-              <ChevronRight size={24} />
-            </button>
-          )}
         </div>
       )}
 
@@ -1580,7 +1561,7 @@ export function CandidatesTab({
               </button>
             </div>
 
-            <div role="tablist" aria-label="How to add candidates" className="hw-add-tabs" style={{ display: "flex", gap: "4px", padding: "0 20px", borderBottom: "1px solid var(--color-border-subtle)" }}>
+            <div role="tablist" aria-label="How to add candidates" className="hw-add-tabs" style={{ display: "flex", gap: "4px", padding: "0 20px", borderBottom: "1px solid var(--rule)" }}>
               {(["resumes", "csv", "greenhouse", "extension"] as const).map((mode) => (
                 <button
                   key={mode}
@@ -1588,7 +1569,7 @@ export function CandidatesTab({
                   role="tab"
                   aria-selected={addMode === mode}
                   onClick={() => setAddMode(mode)}
-                  style={{ border: "none", background: "none", padding: "10px 12px", fontSize: "13px", fontWeight: 500, cursor: "pointer", color: addMode === mode ? "var(--color-text-primary)" : "var(--color-text-tertiary)", borderBottom: addMode === mode ? "2px solid var(--color-accent)" : "2px solid transparent" }}
+                  style={{ border: "none", background: "none", padding: "10px 12px", fontSize: "13px", fontWeight: 500, cursor: "pointer", color: addMode === mode ? "var(--text)" : "var(--text-3)", borderBottom: addMode === mode ? "2px solid var(--action)" : "2px solid transparent" }}
                 >
                   {mode === "greenhouse" ? (
                     <BrandLabel brand="greenhouse" />
@@ -1604,7 +1585,7 @@ export function CandidatesTab({
             {addMode === "csv" ? (
               <div className="hw-modal-body">
                 {uploadNote && (
-                  <div role="status" style={{ marginBottom: "14px", padding: "10px 12px", background: "var(--color-surface-sunken)", borderRadius: "var(--radius-md)", fontSize: "13px" }}>
+                  <div role="status" style={{ marginBottom: "14px", padding: "10px 12px", background: "var(--well)", borderRadius: "var(--round)", fontSize: "13px" }}>
                     {uploadNote}
                   </div>
                 )}
@@ -1627,9 +1608,9 @@ export function CandidatesTab({
               <div className="hw-modal-body" style={{ fontSize: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
                 <p style={{ margin: 0 }}>
                   Click the Recruiter AI icon in Chrome, choose this role, type the person&apos;s details and attach their
-                  resume. Your Twin then reads them like any candidate. Nobody is contacted.
+                  resume. The assistant then reads them like any candidate. Nobody is contacted.
                 </p>
-                <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+                <p style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
                   Many at once? Export them from Naukri Resdex, LinkedIn Recruiter or your ATS and use Spreadsheet: the
                   columns are matched for you.
                 </p>
@@ -1655,9 +1636,9 @@ export function CandidatesTab({
               >
                 <UploadCloud
                   size={32}
-                  style={{ margin: "0 auto 12px", color: "var(--color-text-tertiary)" }}
+                  style={{ margin: "0 auto 12px", color: "var(--text-3)" }}
                 />
-                <div style={{ fontWeight: 500, fontSize: "14px", color: "var(--color-text-primary)" }}>
+                <div style={{ fontWeight: 500, fontSize: "14px", color: "var(--text)" }}>
                   {(uploadFiles && uploadFiles.length > 0) || sheetFile
                     ? [
                         uploadFiles && uploadFiles.length > 0 ? `${uploadFiles.length} ${uploadFiles.length === 1 ? "resume" : "resumes"}` : null,
@@ -1665,7 +1646,7 @@ export function CandidatesTab({
                       ].filter(Boolean).join(" and ") + " selected"
                     : "Drop resumes or a spreadsheet here, or choose files"}
                 </div>
-                <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "4px" }}>
+                <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "4px" }}>
                   PDF or DOCX resumes; CSV or Excel spreadsheets.
                 </div>
                 <input
@@ -1680,7 +1661,7 @@ export function CandidatesTab({
 
               {uploadFiles && uploadFiles.length > 0 && (
                 <div style={{ marginTop: "14px", display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <div style={{ fontSize: "12px", fontWeight: 500, color: "var(--color-text-tertiary)" }}>
+                  <div style={{ fontSize: "12px", fontWeight: 500, color: "var(--text-3)" }}>
                     Resumes ({uploadFiles.length}):
                   </div>
                   <div style={{ maxHeight: "120px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -1692,12 +1673,12 @@ export function CandidatesTab({
                           display: "flex",
                           alignItems: "center",
                           gap: "6px",
-                          color: "var(--color-text-secondary)",
+                          color: "var(--text-2)",
                         }}
                       >
-                        <FileText size={12} color="var(--color-text-tertiary)" />
+                        <FileText size={12} color="var(--text-3)" />
                         <span>{f.name}</span>
-                        <span style={{ color: "var(--color-text-disabled)" }}>({Math.round(f.size / 1024)} KB)</span>
+                        <span style={{ color: "var(--text-off)" }}>({Math.round(f.size / 1024)} KB)</span>
                       </div>
                     ))}
                   </div>
@@ -1705,14 +1686,14 @@ export function CandidatesTab({
               )}
 
               {sheetFile && (
-                <div style={{ marginTop: "14px", fontSize: "12px", color: "var(--color-text-secondary)", display: "flex", gap: "6px", alignItems: "center" }}>
-                  <FileText size={12} color="var(--color-text-tertiary)" />
+                <div style={{ marginTop: "14px", fontSize: "12px", color: "var(--text-2)", display: "flex", gap: "6px", alignItems: "center" }}>
+                  <FileText size={12} color="var(--text-3)" />
                   <span><strong>Spreadsheet:</strong> {sheetFile.name}. You check its columns next; nobody is contacted.</span>
                 </div>
               )}
 
               {uploadNote && (
-                <div role="status" style={{ marginTop: "14px", padding: "10px 12px", background: "var(--color-surface-sunken)", borderRadius: "var(--radius-md)", fontSize: "13px" }}>
+                <div role="status" style={{ marginTop: "14px", padding: "10px 12px", background: "var(--well)", borderRadius: "var(--round)", fontSize: "13px" }}>
                   {uploadNote}
                 </div>
               )}
@@ -1723,9 +1704,9 @@ export function CandidatesTab({
                   style={{
                     marginTop: "14px",
                     padding: "10px 12px",
-                    background: "var(--color-danger-subtle)",
-                    color: "var(--color-danger)",
-                    borderRadius: "var(--radius-md)",
+                    background: "var(--danger-wash)",
+                    color: "var(--danger)",
+                    borderRadius: "var(--round)",
                     fontSize: "13px",
                   }}
                 >

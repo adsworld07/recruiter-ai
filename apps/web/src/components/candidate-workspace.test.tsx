@@ -86,7 +86,7 @@ describe("CandidateWorkspace", () => {
     vi.mocked(api.fetchResumeBlob).mockResolvedValue(new Blob(["pdf bytes"]));
   });
 
-  it("dates the Twin's read by when it was written, not by later events", async () => {
+  it("dates the assistant's read by when it was written, not by later events", async () => {
     vi.mocked(api.getJudgment).mockResolvedValue({ summary: { text: "Strong.", at: "2026-12-10T06:30:00Z" } });
     vi.mocked(api.getTimeline).mockResolvedValue([{ id: "e", event_type: "Feedback requested", summary: "x", created_at: "2026-12-15T06:30:00Z" }] as never);
     render(<CandidateWorkspace applicationId="app-1" />);
@@ -130,7 +130,7 @@ describe("CandidateWorkspace", () => {
     expect(screen.queryByText(/Add name|Add email|No email on|name not read|^Queued$/)).toBeNull();
   });
 
-  it("F-02: an override shows the decision, the Twin's read and what is next, each as itself", async () => {
+  it("F-02: an override shows the decision, the assistant's read and what is next, each as itself", async () => {
     const base = await api.getApplication("app-1");
     vi.mocked(api.getApplication).mockResolvedValue({
       ...base, current_lane: "1", twin_lane: "3", twin_judgment: "not_relevant",
@@ -138,7 +138,7 @@ describe("CandidateWorkspace", () => {
       next_step: { phase: "shortlisted", phase_label: "Shortlisted", who: "you", kind: "schedule", label: "Shortlisted. No interview arranged yet.", action: "Schedule interview", since: null },
     });
     render(<CandidateWorkspace applicationId="app-1" />);
-    expect(await screen.findByText((_, el) => /^Twin's read: Not a match/.test(el?.textContent ?? "") && !!el?.querySelector(".twin-label"))).toBeInTheDocument();
+    expect(await screen.findByText((_, el) => /^AI assessment: Not a match/.test(el?.textContent ?? "") && !!el?.querySelector(".assistant-label"))).toBeInTheDocument();
     expect(screen.getByText("Shortlisted", { selector: "span" })).toBeInTheDocument();
     expect(screen.getByText(/^Shortlisted. Pick a time and I'll draft the invitation to /, { selector: ".step-next" })).toBeInTheDocument();
   });
@@ -215,7 +215,7 @@ describe("CandidateWorkspace", () => {
     expect(screen.getByText("Ran Kafka")).toBeInTheDocument();
   });
 
-  it("problem 5: the Twin's read is one plain paragraph, its note is one click away, and Activity does not repeat it", async () => {
+  it("problem 5: the assistant's read is one plain paragraph, its note is one click away, and Activity does not repeat it", async () => {
     const note = "Recommended for the shortlist. Shown in the resume: Kafka, Python and five years of backend work.";
     vi.mocked(api.getJudgment).mockResolvedValue({ summary: { text: `The candidate provides strong evidence for 2 requirements. ${note}` } });
     vi.mocked(api.getStory).mockResolvedValueOnce({
@@ -236,14 +236,14 @@ describe("CandidateWorkspace", () => {
     expect(more.tagName).toBe("SUMMARY");
     expect(more.closest("details")).not.toHaveAttribute("open");
     // Activity keeps the event and drops the repeated words; other lines stay.
-    // An older row with no actor, under a title only the Twin writes, is said in its voice.
+    // An older row with no actor, under a title only the assistant writes, is said in its voice.
     expect(await screen.findByText("I updated my read")).toBeInTheDocument();
     expect(screen.getByText("Resume received.")).toBeInTheDocument();
     const said = [...document.querySelectorAll(".cw-vtimeline-desc")].map((e) => e.textContent);
     expect(said).not.toContain(note);
   });
 
-  it("names the Twin's read the same way as the list, and says Needs you once", async () => {
+  it("names the assistant's read the same way as the list, and says Needs you once", async () => {
     const base = await api.getApplication("app-1");
     vi.mocked(api.getApplication).mockResolvedValue({
       // As the sim API returns a person whose screening question awaits approval.
@@ -253,12 +253,12 @@ describe("CandidateWorkspace", () => {
     } as never);
     vi.mocked(api.getJudgment).mockResolvedValue({ lane: "2", decision_type: "needs_investigation", eligibility_status: "pending", summary: { text: "Read." } });
     render(<CandidateWorkspace applicationId="app-1" />);
-    // Needs you once, then what the Twin already did (led by the Twin glyph) and the one action (ink): the same words as Home.
+    // Needs you once, then what the assistant already did (led by the assistant glyph) and the one action (ink): the same words as Home.
     expect(await screen.findByText("Needs you", { selector: ".needs-marker" })).toBeInTheDocument();
-    expect(screen.getByText(/^I drafted one screening question for /, { selector: ".twin-line > span" }).parentElement!.querySelector(".twin-glyph")).not.toBeNull();
+    expect(screen.getByText(/^I drafted one screening question for /, { selector: ".assistant-line > span" }).parentElement!.querySelector(".assistant-glyph")).not.toBeNull();
     expect(screen.getByText(/^Approve it and I'll send it to /, { selector: ".step-next" })).toBeInTheDocument();
-    expect(document.body.textContent).not.toContain("The Twin's screening question");
-    expect(screen.getByText((_, el) => el?.textContent === "Twin's read: Possible match" && !!el.querySelector(".twin-label"))).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("The assistant's screening question");
+    expect(screen.getByText((_, el) => el?.textContent === "AI assessment: Possible match" && !!el.querySelector(".assistant-label"))).toBeInTheDocument();
     // No stage chip repeating that the recruiter is needed.
     expect(screen.queryByText("Your call")).toBeNull();
     expect(screen.queryByText("Needs Review")).toBeNull();
@@ -277,7 +277,7 @@ describe("CandidateWorkspace", () => {
     expect(screen.queryByText("Ready for you")).toBeNull();
   });
 
-  it("problem 4: Activity marks the Twin's own entries with the Twin glyph, with words; everyone else's keep a dot", async () => {
+  it("problem 4: Activity marks the assistant's own entries with the assistant glyph, with words; everyone else's keep a dot", async () => {
     vi.mocked(api.getTimeline).mockResolvedValue([
       { id: "t", title: "Role Fit Assessed", why: "Read against the requirements.", actor: "twin", created_at: "2026-12-15T06:30:00Z" },
       { id: "r", title: "Marked not progressing", why: "Rina: no Go.", actor: "recruiter", created_at: "2026-12-15T07:00:00Z" },
@@ -285,16 +285,16 @@ describe("CandidateWorkspace", () => {
     ] as never);
     render(<CandidateWorkspace applicationId="app-1" />);
     const item = async (title: string) => (await screen.findByText(title)).closest(".cw-vtimeline-item")!;
-    // In the Twin's own voice (A1b), still marked by the Twin glyph and with words (D59).
-    const twin = await item("I read them against your requirements");
-    expect(twin).toHaveClass("cw-vtimeline-item--twin");
-    // D59: the glyph takes the dot's place, decorative; the words say "Your Twin".
-    expect(twin.querySelector(".twin-glyph.cw-vtimeline-glyph")).toHaveAttribute("aria-hidden", "true");
-    expect(twin.querySelector(".cw-vtimeline-dot")).toBeNull();
-    expect(twin.querySelector(".cw-vtimeline-twin-tag")!.textContent).toBe("Your Twin · ");
+    // In the assistant's own voice (A1b), still marked by the assistant glyph and with words.
+    const assistant = await item("I read them against your requirements");
+    expect(assistant).toHaveClass("cw-vtimeline-item--assistant");
+    // The glyph takes the dot's place, decorative; the words say "Assistant".
+    expect(assistant.querySelector(".assistant-glyph.cw-vtimeline-glyph")).toHaveAttribute("aria-hidden", "true");
+    expect(assistant.querySelector(".cw-vtimeline-dot")).toBeNull();
+    expect(assistant.querySelector(".cw-vtimeline-assistant-tag")!.textContent).toBe("Assistant · ");
     for (const other of [await item("Marked not progressing"), await item("Applied")]) {
-      expect(other).not.toHaveClass("cw-vtimeline-item--twin");
-      expect(other.querySelector(".twin-glyph, .cw-vtimeline-twin-tag")).toBeNull();
+      expect(other).not.toHaveClass("cw-vtimeline-item--assistant");
+      expect(other.querySelector(".assistant-glyph, .cw-vtimeline-assistant-tag")).toBeNull();
       expect(other.querySelector(".cw-vtimeline-dot")).not.toBeNull();
     }
   });
@@ -393,7 +393,7 @@ describe("CandidateWorkspace screening delivery accuracy", () => {
     vi.mocked(api.listScreeningCommunications).mockResolvedValue([comm("awaiting_approval", "pending_approval")]);
     render(<CandidateWorkspace applicationId="app-1" />);
     const box = await screen.findByRole("group", { name: "Screening question" });
-    // One line in the Twin's voice, one action, and nothing that reads as sent.
+    // One line in the assistant's voice, one action, and nothing that reads as sent.
     expect(box).toHaveTextContent("My question is drafted. Nothing is sent until you approve it.");
     expect(within(box).getAllByRole("button")).toHaveLength(1);
     expect(within(box).getByRole("button", { name: "Review the question" })).toBeInTheDocument();
@@ -462,8 +462,8 @@ describe("screeningLine", () => {
     expect(line.action).toBe(action);
     // T4: only a sent question may read as contact.
     if (delivery !== "sent") expect(line.text).not.toMatch(SENT_WORDS);
-    // First person, never "the Twin".
-    expect(line.text).not.toMatch(/\bthe Twin\b|\byour Twin\b/i);
+    // First person, never "the assistant".
+    expect(line.text).not.toMatch(/\bthe Assistant\b|\byour Assistant\b/i);
   });
 
   it("never guesses a name", () => {

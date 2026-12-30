@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import * as api from "@/lib/api";
 
 const box: React.CSSProperties = {
-  margin: "16px 32px 0", border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-lg)", padding: "12px 16px", background: "var(--color-surface)",
+  margin: "16px 32px 0", border: "1px solid var(--rule)", borderRadius: "var(--round-l)", padding: "12px 16px", background: "var(--panel)",
   display: "flex", gap: "12px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", fontSize: "14px",
 };
 
@@ -41,7 +41,7 @@ export function RoleSignalsBanner({ hiringGoalId, onEditCriteria, onShare, onCha
   return (
     <>
       {health && (
-        <div role="status" style={{ ...box, borderColor: "var(--color-warning-border)", background: "var(--color-warning-subtle)" }}>
+        <div role="status" style={{ ...box, borderColor: "var(--caution-edge)", background: "var(--caution-wash)" }}>
           <span>{health.text}</span>
           {health.action && (
             <button type="button" className="hw-btn-secondary" onClick={health.action === "share" ? onShare : onEditCriteria}>
@@ -57,7 +57,7 @@ export function RoleSignalsBanner({ hiringGoalId, onEditCriteria, onShare, onCha
             <button type="button" className="hw-btn-secondary" disabled={busy} onClick={() => void answer(true)}>Make it a nice-to-have</button>
             <button type="button" className="hw-btn-secondary" disabled={busy} onClick={() => void answer(false)}>Keep it a must-have</button>
           </span>
-          {error && <span role="alert" style={{ color: "var(--color-danger)", fontSize: "13px" }}>{error}</span>}
+          {error && <span role="alert" style={{ color: "var(--danger)", fontSize: "13px" }}>{error}</span>}
         </div>
       )}
     </>

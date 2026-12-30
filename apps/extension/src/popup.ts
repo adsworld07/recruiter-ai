@@ -504,8 +504,8 @@ formImport.addEventListener("submit", async (e) => {
         result.message || "I'm reading their profile now.";
     }
 
-    // Only the Twin's own work is led by the Twin glyph (D59).
-    resultLine.classList.toggle("twin-line", result.status !== "already_exists");
+    // Only the assistant's own work is led by the assistant glyph.
+    resultLine.classList.toggle("assistant-line", result.status !== "already_exists");
 
     // Derive Search Room web URL safely without hardcoded replacements
     const baseUrl = await getStoredBaseUrl();

@@ -228,7 +228,7 @@ def determine_application_workflow_stage(
                 stage="shortlisted",
                 stage_label="Ready for you",
                 shortlisting_status="shortlisted",
-                shortlisting_label="Recommended by the Twin",
+                shortlisting_label="Recommended by the assistant",
                 investigation_status=inv_status,
             )
         elif decision_lane == "4":

@@ -13,14 +13,14 @@ import * as api from "@/lib/api";
 import { deliveryNote } from "@/lib/delivery-note";
 import { DELIVERY_COPY, TRANSIENT, btn, card } from "./message-card";
 import { LiveEmailPreview } from "@/components/email-preview";
-import { TwinGlyph } from "@/components/twin-glyph";
+import { AssistantGlyph } from "@/components/assistant-glyph";
 
 const label: React.CSSProperties = {
   display: "block",
   fontSize: "12px",
   fontWeight: 500,
   letterSpacing: "0",
-  color: "var(--color-text-tertiary)",
+  color: "var(--text-3)",
   margin: "12px 0 4px",
 };
 
@@ -28,10 +28,10 @@ const field: React.CSSProperties = {
   width: "100%",
   boxSizing: "border-box",
   padding: "8px 10px",
-  borderRadius: "var(--radius-md)",
-  border: "1px solid var(--color-border)",
-  background: "var(--color-surface)",
-  color: "var(--color-text-primary)",
+  borderRadius: "var(--round)",
+  border: "1px solid var(--rule)",
+  background: "var(--panel)",
+  color: "var(--text)",
   fontSize: "14px",
   fontFamily: "inherit",
 };
@@ -87,7 +87,7 @@ export function InviteToApplyPanel({
     return (
       <section aria-label="Invite to apply" style={card}>
         <div style={{ fontWeight: 500 }}>Invite to apply</div>
-        <p role="alert" style={{ color: "var(--color-danger)", fontSize: "13px" }}>{loadError}</p>
+        <p role="alert" style={{ color: "var(--danger)", fontSize: "13px" }}>{loadError}</p>
         <button type="button" style={btn(false)} onClick={() => void load()}>Try again</button>
       </section>
     );
@@ -130,11 +130,11 @@ export function InviteToApplyPanel({
   };
 
   return (
-    <section aria-label="Invite to apply" style={{ ...card, borderColor: "var(--color-accent-border, var(--color-border-subtle))" }}>
-      <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--color-text-primary)" }}>
+    <section aria-label="Invite to apply" style={{ ...card, borderColor: "var(--action-edge, var(--rule))" }}>
+      <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--text)" }}>
         {sent ? "Invitation to apply" : "Not yet applied: invite them to apply"}
       </div>
-      <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "6px 0 0" }}>
+      <p style={{ fontSize: "13px", color: "var(--text-2)", margin: "6px 0 0" }}>
         {sent
           ? "When they apply through the link, I read their resume and carry on from there. Until then nothing else happens."
           : fromEarlier
@@ -148,29 +148,29 @@ export function InviteToApplyPanel({
             {DELIVERY_COPY[sent.delivery_state].label}
           </span>
           {sent.recipient_email && (
-            <span style={{ color: "var(--color-text-secondary)" }}> To {sent.recipient_email}.</span>
+            <span style={{ color: "var(--text-2)" }}> To {sent.recipient_email}.</span>
           )}
           {deliveryNote(sent.error_detail) && (
-            <div style={{ color: "var(--color-danger)", marginTop: "4px" }}>{deliveryNote(sent.error_detail)}</div>
+            <div style={{ color: "var(--danger)", marginTop: "4px" }}>{deliveryNote(sent.error_detail)}</div>
           )}
         </div>
       ) : !view.can_invite ? (
-        <p style={{ marginTop: "10px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <p style={{ marginTop: "10px", fontSize: "13px", color: "var(--text-2)" }}>
           {view.reason ?? "An invitation can't be sent right now."}
         </p>
       ) : (
         <div>
           {error && (
-            <p role="alert" style={{ color: "var(--color-danger)", fontSize: "13px", margin: "10px 0 0" }}>{error}</p>
+            <p role="alert" style={{ color: "var(--danger)", fontSize: "13px", margin: "10px 0 0" }}>{error}</p>
           )}
-          <p className="twin-line twin-did" style={{ fontSize: "14px", margin: "10px 0 0" }}>
-            <TwinGlyph />
+          <p className="assistant-line assistant-did" style={{ fontSize: "14px", margin: "10px 0 0" }}>
+            <AssistantGlyph />
             <span>I drafted this invitation from the job. Read it, then send it yourself.</span>
           </p>
           <label style={label} htmlFor="invite-email">Their email</label>
           <input id="invite-email" type="email" style={field} value={email} placeholder="name@example.com"
                  autoComplete="off" spellCheck={false} onChange={(e) => setEmail(e.target.value)} />
-          <div style={{ fontSize: "12px", color: "var(--color-text-secondary)", marginTop: "8px" }}>
+          <div style={{ fontSize: "12px", color: "var(--text-2)", marginTop: "8px" }}>
             From <strong>{view.from_label}</strong>
             {view.reply_to ? ` · replies go to ${view.reply_to}` : ""}
           </div>
@@ -182,7 +182,7 @@ export function InviteToApplyPanel({
           {(view.message?.fixed_block ?? view.preview?.fixed_block) && (
             <>
               <span style={label}>Added by Recruiter AI (not editable)</span>
-              <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", color: "var(--color-text-secondary)", background: "var(--color-surface-sunken)", padding: "8px 10px", borderRadius: "var(--radius-md)" }}>
+              <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", color: "var(--text-2)", background: "var(--well)", padding: "8px 10px", borderRadius: "var(--round)" }}>
                 {"[Link to view the role and apply]\n"}
                 {view.message?.fixed_block ?? view.preview?.fixed_block}
               </div>
@@ -195,7 +195,7 @@ export function InviteToApplyPanel({
             <button type="button" style={btn(true)} disabled={busy} onClick={() => void send()}>
               {busy ? "Sending…" : email.trim() ? `Send invitation to ${email.trim()}` : "Send invitation"}
             </button>
-            <span style={{ fontSize: "12px", color: "var(--color-text-tertiary)" }}>
+            <span style={{ fontSize: "12px", color: "var(--text-3)" }}>
               Pressing Send is your approval. One email; if they don&apos;t apply, they aren&apos;t contacted again about this role.
             </span>
           </div>

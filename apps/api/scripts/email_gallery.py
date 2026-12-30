@@ -180,13 +180,13 @@ def views(email: Email) -> dict[str, str]:
 
 
 PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recruiter AI emails</title><style>
-@font-face{font-family:Newsreader;src:url(email/fonts/newsreader-latin.woff2);font-weight:200 800}@font-face{font-family:Geist;src:url(email/fonts/geist-latin.woff2);font-weight:100 900}
-*{box-sizing:border-box}body{margin:0;background:#f2f1f0;color:#0f0e0d;font:14px/22px Geist,Arial,sans-serif;display:grid;grid-template-columns:264px 1fr;min-height:100vh}
-nav{background:#fafaf9;border-right:1px solid #e2e0dc;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}nav b{display:block;margin:18px 8px 4px;font-weight:500;color:#706d66;font-size:12px}
-nav a{display:block;padding:5px 8px;border-radius:4px;color:#33312c;text-decoration:none}nav a[aria-current]{background:#e9e7e4;color:#0f0e0d}nav small{display:block;color:#706d66;line-height:16px}
-main{padding:32px;min-width:0}h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;margin:0}h1{font-size:24px;line-height:30px;padding:0 8px}h2{font-size:32px;line-height:40px}.meta{color:#55524b;margin:6px 0 24px}.meta strong{font-weight:500;color:#0f0e0d}
-.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}figure{margin:0 0 24px}figcaption{font-size:12px;color:#706d66;margin:0 0 6px}iframe{border:1px solid #cccac6;border-radius:8px;display:block;background:#fff}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/20px ui-monospace,monospace;background:#fff;border:1px solid #cccac6;border-radius:8px;padding:16px;margin:0;width:640px;max-width:100%}
+@font-face{font-family:Schibsted Grotesk;src:url(email/fonts/schibsted-grotesk-latin.woff2);font-weight:400 900}@font-face{font-family:IBM Plex Sans;src:url(email/fonts/ibm-plex-sans-latin.woff2);font-weight:100 700}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#16201c;font:14px/22px IBM Plex Sans,Arial,sans-serif;display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+nav{background:#ffffff;border-right:1px solid #dbe1de;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}nav b{display:block;margin:18px 8px 4px;font-weight:500;color:#596660;font-size:12px}
+nav a{display:block;padding:5px 8px;border-radius:4px;color:#43504a;text-decoration:none}nav a[aria-current]{background:#e5efea;color:#16201c}nav small{display:block;color:#596660;line-height:16px}
+main{padding:32px;min-width:0}h1,h2{font-family:Schibsted Grotesk,Arial,sans-serif;font-weight:700;margin:0}h1{font-size:24px;line-height:30px;padding:0 8px}h2{font-size:32px;line-height:40px}.meta{color:#43504a;margin:6px 0 24px}.meta strong{font-weight:500;color:#16201c}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}figure{margin:0 0 24px}figcaption{font-size:12px;color:#596660;margin:0 0 6px}iframe{border:1px solid #bfc9c4;border-radius:8px;display:block;background:#fff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/20px ui-monospace,monospace;background:#fff;border:1px solid #bfc9c4;border-radius:8px;padding:16px;margin:0;width:640px;max-width:100%}
 @media(max-width:800px){body{display:block}nav{position:static;height:auto}main{padding:16px}iframe{max-width:100%}}</style></head><body><nav><h1>Emails</h1><div id="list"></div></nav><main id="main"></main><script>
 const S=__DATA__;const list=document.getElementById("list"),main=document.getElementById("main");let last;
 const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};

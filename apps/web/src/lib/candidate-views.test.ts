@@ -15,7 +15,7 @@ describe("candidate views", () => {
     expect(inView(c({ needsAttention: true }), "needs_review")).toBe(true);
   });
 
-  it("strong match stays the Twin's view; a shortlisting doesn't make one", () => {
+  it("strong match stays the assistant's view; a shortlisting doesn't make one", () => {
     const override = c({ lane: "3", judgment: "Not a match", decision: decided("advance"), shortlistingStatus: "shortlisted" }, "shortlisted");
     expect(inView(override, "recommended")).toBe(false);
     expect(inView(override, "not_match")).toBe(true);
@@ -33,7 +33,7 @@ describe("candidate views", () => {
     expect(inView(c({}, "not_progressing"), "out")).toBe(true);
   });
 
-  it("37: possible match counts everyone the Twin's read says it of, decided or not, as strong match does", () => {
+  it("37: possible match counts everyone the assistant's read says it of, decided or not, as strong match does", () => {
     expect(inView(c({ lane: "2", judgment: "Needs Investigation" }), "investigating")).toBe(true);
     expect(inView(c({ lane: "2", judgment: "Needs Investigation", decision: decided("reject") }, "not_progressing"), "investigating")).toBe(true);
     // Shortlisted meanwhile, with a strong read: only the read decides which of these lists they are in.
@@ -47,7 +47,7 @@ describe("candidate views", () => {
     expect(inView(reading, "investigating")).toBe(false);
   });
 
-  it("D95: On hold is only who you put on hold; Still open is the Twin's read", () => {
+  it("D95: On hold is only who you put on hold; Still open is the assistant's read", () => {
     const unsettled = c({ lane: "5", judgment: "Hold / Stalled" });
     expect(inView(unsettled, "still_open")).toBe(true);
     expect(inView(unsettled, "hold")).toBe(false);

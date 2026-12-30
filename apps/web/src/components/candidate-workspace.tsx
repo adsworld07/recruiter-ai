@@ -19,17 +19,18 @@ import { CandidateActionBar } from "@/components/journey/candidate-action-bar";
 import { InviteToApplyPanel } from "@/components/journey/invite-to-apply-panel";
 import { CandidateStoryView } from "@/components/journey/candidate-story";
 import { useUiPreferences } from "@/lib/ui-preferences";
-import { nothingKnown, repeatsTheRead, twinReadParagraph } from "@/lib/twin-read";
+import { nothingKnown, repeatsTheRead, assistantReadParagraph } from "@/lib/assistant-read";
 import { activityTitle, activityWhy } from "@/lib/activity-voice";
 import { SamePerson } from "@/components/journey/same-person";
 import { InterviewsTab } from "@/components/journey/interviews-tab";
 import { NeedsYouMarker, StepWords, candidateWords } from "@/components/step-words";
-import { TwinGlyph } from "@/components/twin-glyph";
+import { AssistantGlyph } from "@/components/assistant-glyph";
 import { onPeopleChanged } from "@/lib/messages-events";
 import { firstName } from "@/lib/first-name";
+import { Cited } from "@/components/cited";
 
 /**
- * The screening box on the Requirements tab, as one line in the Twin's voice
+ * The screening box on the Requirements tab, as one line in the assistant's voice
  * with one action (partner-ready brief, A1a). The header's "Needs you" line
  * already says what to do, so this line says what the question is and where
  * it stands, never the same sentence again.
@@ -39,7 +40,7 @@ import { firstName } from "@/lib/first-name";
  */
 export interface ScreeningLine {
   text: string;
-  /** Who the sentence is about: the Twin's own act is led by the Twin glyph (D59). */
+  /** Who the sentence is about: the assistant's own act is led by the assistant glyph. */
   by: "twin" | "you";
   action: string;
 }
@@ -75,7 +76,7 @@ export function screeningLine(
 }
 
 /**
- * Sidebar "Investigation Status" value (T4). Like the banner, the email's
+ * The side column's "Investigation Status" value (T4). Like the banner, the email's
  * delivery state wins: only a sent question can be awaiting the candidate.
  */
 export function investigationStatusLabel(
@@ -206,7 +207,7 @@ function CharacteristicAssessment({ char, open }: { char: any; open: boolean }) 
             <div key={e.id || idx}>
               {/* G1: where each line came from — the resume, the interview, an interviewer's note, an answer. */}
               {e.source && <p className="cw-crit-note cw-crit-source">{e.source}</p>}
-              <blockquote className="cw-crit-quote">{e.text}</blockquote>
+              <Cited>{e.text}</Cited>
             </div>
           ))}
         </div>
@@ -319,7 +320,7 @@ export default function CandidateWorkspace({
   const [emailNote, setEmailNote] = useState<string | null>(null);
   useEffect(() => setEmailNote(null), [applicationId]);
 
-  // A decision or a note recorded in Ask your Twin: read this person again.
+  // A decision or a note recorded in Ask the assistant: read this person again.
   useEffect(() => onPeopleChanged(() => {
     void loadData().catch(() => {});
     setJourneyTick((t) => t + 1);
@@ -420,7 +421,7 @@ export default function CandidateWorkspace({
     return initialsOf(canonical.displayName);
   }, [canonical.displayName]);
 
-  // When the Twin wrote its read. Later events (an email, feedback) don't change it.
+  // When the assistant wrote its read. Later events (an email, feedback) don't change it.
   const readAt = judgment?.summary?.at
     ? new Date(judgment.summary.at).toLocaleDateString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })
     : null;
@@ -438,15 +439,15 @@ export default function CandidateWorkspace({
         .map((e) => {
           const rawTitle = e.title || "Activity Event";
           // Sentence case: "waiting_for_recruiter_approval" → "Waiting for recruiter approval".
-          // In the right voice from who did it: the Twin's own entries say "I".
+          // In the right voice from who did it: the assistant's own entries say "I".
           const formattedTitle = activityTitle(rawTitle, e.actor ?? null);
 
           let dotClass = "";
           const lower = rawTitle.toLowerCase();
-          // The Twin's own entries carry the Twin glyph in place of a dot (D59); everyone else's keep a dot.
+          // The assistant's own entries carry the assistant glyph in place of a dot; everyone else's keep a dot.
           const actor: api.TimelineActor | null = e.actor ?? null;
           if (actor === "twin") {
-            dotClass = "cw-vtimeline-dot--twin";
+            dotClass = "cw-vtimeline-dot--assistant";
           } else if (
             lower.includes("received") ||
             lower.includes("applied") ||
@@ -458,13 +459,13 @@ export default function CandidateWorkspace({
             lower.includes("completed") ||
             lower.includes("shortlist")
           ) {
-            dotClass = "cw-vtimeline-dot--green";
+            dotClass = "cw-vtimeline-dot--shown";
           } else if (
             lower.includes("investigation") ||
             lower.includes("attention") ||
             lower.includes("hold")
           ) {
-            dotClass = "cw-vtimeline-dot--amber";
+            dotClass = "cw-vtimeline-dot--clay";
           }
 
           let timeStr = "Recently";
@@ -486,7 +487,7 @@ export default function CandidateWorkspace({
             id: e.id,
             title: formattedTitle,
             time: timeStr,
-            // Said once: a line that only repeats the Twin's read is shown above, not here.
+            // Said once: a line that only repeats the assistant's read is shown above, not here.
             why: repeatsTheRead(e.why, judgment?.summary?.text) ? null : activityWhy(formattedTitle, e.why),
             dotClass,
             actor,
@@ -514,13 +515,13 @@ export default function CandidateWorkspace({
     });
 
     items.push({
-      id: "tl-twin-eval",
+      id: "tl-assistant-eval",
       title: "I read the resume",
       time: appliedDate,
       why:
         judgment?.summary?.text ||
         "I read their resume against your must-haves.",
-      dotClass: "cw-vtimeline-dot cw-vtimeline-dot--twin",
+      dotClass: "cw-vtimeline-dot cw-vtimeline-dot--assistant",
       actor: "twin",
     });
 
@@ -530,7 +531,7 @@ export default function CandidateWorkspace({
         title: "Candidate answered screening",
         time: "Completed",
         why: `${answeredTurns.length} clarification ${answeredTurns.length === 1 ? "question" : "questions"} answered directly by the candidate.`,
-        dotClass: "cw-vtimeline-dot--green",
+        dotClass: "cw-vtimeline-dot--shown",
       });
     }
 
@@ -545,8 +546,8 @@ export default function CandidateWorkspace({
             : "Evidence mapped across required characteristics.",
         dotClass:
           canonical.lane === "1"
-            ? "cw-vtimeline-dot--green"
-            : "cw-vtimeline-dot--amber",
+            ? "cw-vtimeline-dot--shown"
+            : "cw-vtimeline-dot--clay",
       });
     }
 
@@ -574,7 +575,7 @@ export default function CandidateWorkspace({
         list.push({
           id: `msg-turn-q-${idx}`,
           sender: "twin",
-          senderName: "Your Twin",
+          senderName: "Assistant",
           subject: `Screening Clarification #${idx + 1}`,
           body: turn.question,
           timestamp: when(sentAt),
@@ -602,7 +603,7 @@ export default function CandidateWorkspace({
   if (loading) {
     return (
       <div className="cw-loading">
-        <div style={{ color: "var(--color-text-tertiary)", fontSize: "14px" }}>
+        <div style={{ color: "var(--text-3)", fontSize: "14px" }}>
           Loading candidate profile...
         </div>
       </div>
@@ -612,7 +613,7 @@ export default function CandidateWorkspace({
   if (error || !app || !goal) {
     return (
       <div className="cw-error">
-        <div style={{ color: "var(--color-text-tertiary)", fontSize: "14px" }}>
+        <div style={{ color: "var(--text-3)", fontSize: "14px" }}>
           {error || "This candidate isn't part of this role."}
         </div>
       </div>
@@ -641,7 +642,7 @@ export default function CandidateWorkspace({
                 <h2 className="cw-name" style={{ margin: 0 }}>
                   {canonical.displayName}
                 </h2>
-                {/* F-02: the recruiter's decision first, the Twin's view beside it, never mixed. */}
+                {/* F-02: the recruiter's decision first, the assistant's view beside it, never mixed. */}
                 {(canonical.decision || pastTheRead) && (
                   <Badge variant={statusTone(canonical)}>{statusLabel(canonical)}</Badge>
                 )}
@@ -653,15 +654,13 @@ export default function CandidateWorkspace({
                       ? "warning"
                       : canonical.lane === "1"
                       ? "success"
-                      : canonical.lane === "3"
-                      ? "default"
-                      : canonical.lane === "4"
+                      : canonical.lane === "2" || canonical.lane === "4"
                       ? "info"
                       : "default"
                   }
                 >
-                  {/* Named the same on every screen: the list's column is "Twin's read". */}
-                  <span className="twin-label">Twin&apos;s read:</span>{" "}
+                  {/* Named the same on every screen: the list's column is "AI assessment". */}
+                  <span className="assistant-label">AI assessment:</span>{" "}
                   {app.resume_status === "unreadable" ? "Couldn't read" : displayLabel(canonical.judgment)}
                 </Badge>
                 {/* The stage, unless it only repeats the "Needs you:" line below. */}
@@ -688,7 +687,7 @@ export default function CandidateWorkspace({
                 missing={app.stage === "sourced" ? "No email yet" : "No email on the resume"}
                 onSaved={(note) => { setEmailNote(note); changed(); }}
               />}
-              {emailNote && <p role="status" className="cw-email-note" style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--color-text-secondary)" }}>{emailNote}</p>}
+              {emailNote && <p role="status" className="cw-email-note" style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--text-2)" }}>{emailNote}</p>}
               {!!app.same_person?.length && (
                 <SamePerson key={`same-${applicationId}`} applicationId={applicationId} entries={app.same_person} decided={app.recruiter_decision?.action ?? null} onChanged={changed} />
               )}
@@ -697,9 +696,9 @@ export default function CandidateWorkspace({
                 const words = candidateWords(canonical);
                 return (
                   <div className="cw-next-step" style={{ marginTop: "6px", fontSize: "14px" }}>
-                    {/* What the Twin already did, then the one thing left: the same words as Home. */}
+                    {/* What the assistant already did, then the one thing left: the same words as Home. */}
                     {canonical.needsAttention ? <NeedsYouMarker /> : !words.did && (
-                      <strong style={{ color: "var(--color-text-primary)", fontWeight: 500 }}>Next: </strong>
+                      <strong style={{ color: "var(--text)", fontWeight: 500 }}>Next: </strong>
                     )}
                     {canonical.needsAttention && " "}
                     <StepWords words={words} />
@@ -708,6 +707,21 @@ export default function CandidateWorkspace({
               })()}
             </div>
           </div>
+
+          {/* Decide beside the name, before anything else on the record. A judgment needs a reason;
+                  nothing is sent unless you press Send on the exact text shown. */}
+          <CandidateActionBar
+            applicationId={applicationId}
+            candidateName={canonical.displayName}
+            onChanged={changed}
+            onScheduleInterview={() => { setTab("Interviews"); setScheduleAsked((n) => n + 1); }}
+            onWriteEmail={() => { setTab("Messages"); setWriteAsked((n) => n + 1); }}
+            onReview={review}
+            roleClosed={goal.status === "closed" || goal.status === "achieved"}
+            refreshKey={journeyTick}
+            nextKind={app?.next_step?.kind ?? null}
+            spare={!!app?.same_person?.some((e) => e.same_role && e.going_on)}
+          />
 
           <div className="cw-profile-actions">
             {onClose && (
@@ -722,8 +736,8 @@ export default function CandidateWorkspace({
                   border: "none",
                   cursor: "pointer",
                   padding: "6px",
-                  borderRadius: "var(--radius-md)",
-                  color: "var(--color-text-tertiary)",
+                  borderRadius: "var(--round)",
+                  color: "var(--text-3)",
                   display: "flex",
                   marginLeft: "4px",
                 }}
@@ -750,7 +764,7 @@ export default function CandidateWorkspace({
               {t}
               {t === "Messages" && messageCount > 0 && " "}
               {t === "Messages" && messageCount > 0 && (
-                <span style={{ marginLeft: "2px", color: "var(--color-text-tertiary)", fontVariantNumeric: "tabular-nums" }}>
+                <span style={{ marginLeft: "2px", color: "var(--text-3)", fontVariantNumeric: "tabular-nums" }}>
                   {messageCount}
                 </span>
               )}
@@ -766,14 +780,14 @@ export default function CandidateWorkspace({
           tabIndex={0} role="group" aria-label={tab}
           className={`cw-overview-grid${tab === "Resume" ? " cw-overview-grid--single" : tab === "Requirements" && resumeBeside ? " cw-overview-grid--resume" : tab !== "Requirements" ? " cw-overview-grid--beside" : ""}`}>
           <div className="cw-overview-main" hidden={tab === "Resume"}>
-          {/* The Twin's read and the requirements, with activity or the resume beside them */}
+          {/* The assistant's read and the requirements, with activity or the resume beside them */}
           <div {...panel("Requirements")}>
             {/* D32: added by the recruiter and not yet applied: invite them */}
             {app.stage === "sourced" && (
               <InviteToApplyPanel applicationId={applicationId} onChanged={changed} />
             )}
             <ClientReplies applicationId={applicationId} refresh={journeyTick} decision={app.recruiter_decision} nextKind={app.next_step?.kind} onChanged={changed} />
-            {/* The Twin's read comes first: verdict, then why. */}
+            {/* The assistant's read comes first: verdict, then why. */}
             {(() => {
               const notMatch =
                 canonical.lane === "3" || canonical.judgment === "Not a match" || app.eligibility_status === "ineligible";
@@ -792,14 +806,14 @@ export default function CandidateWorkspace({
               return (
                 <section className={`cw-read ${notMatch ? "cw-read--muted" : ""}`} aria-labelledby="cw-read-title">
                   <div className="cw-read-head">
-                    <h3 id="cw-read-title" className="cw-read-label twin-labelled">
-                      <TwinGlyph />
-                      <span>Twin&apos;s read{notMatch ? " · not a match" : ""}</span>
+                    <h3 id="cw-read-title" className="cw-read-label assistant-labelled">
+                      <AssistantGlyph />
+                      <span>AI assessment{notMatch ? " · not a match" : ""}</span>
                     </h3>
                     {readAt && <span className="cw-read-time">Written {readAt}</span>}
                   </div>
                   {(() => {
-                    const plain = unread ? null : twinReadParagraph(story, canonical.judgment, canonical.displayName);
+                    const plain = unread ? null : assistantReadParagraph(story, canonical.judgment, canonical.displayName);
                     const recorded = judgment?.summary?.text as string | undefined;
                     return (<>
                       <p className="cw-read-text">{plain || recorded || fallback}</p>
@@ -821,7 +835,7 @@ export default function CandidateWorkspace({
             })()}
 
             {/* G-05: the recruiter has the final say, through the action bar at the foot of the page
-                (decide, reason, what the Twin missed, undo, and optionally tell the candidate). */}
+                (decide, reason, what the assistant missed, undo, and optionally tell the candidate). */}
             {/* Investigation Banner based on authoritative status */}
             {investigationReport &&
               investigationReport.turns &&
@@ -833,7 +847,7 @@ export default function CandidateWorkspace({
                   });
                   return (
                     <div className="cw-callout" role="group" aria-label="Screening question">
-                      <p className={`cw-callout-line${line.by === "twin" ? " twin-line" : ""}`}>{line.text}</p>
+                      <p className={`cw-callout-line${line.by === "twin" ? " assistant-line" : ""}`}>{line.text}</p>
                       <button
                         type="button" className="btn btn-secondary btn-sm"
                         onClick={() => (reportDelivery === "bounced" ? window.dispatchEvent(new Event(EDIT_EMAIL_EVENT)) : setTab("Screening"))}
@@ -862,7 +876,7 @@ export default function CandidateWorkspace({
               style={{
                 fontSize: "13px",
                 letterSpacing: "0",
-                color: "var(--color-text-tertiary)",
+                color: "var(--text-3)",
                 fontWeight: 500,
                 marginBottom: "14px",
                 marginTop: "24px",
@@ -887,7 +901,7 @@ export default function CandidateWorkspace({
               {(!judgment?.core || judgment.core.length === 0) && (
                 <div
                   style={{
-                    color: "var(--color-text-tertiary)",
+                    color: "var(--text-3)",
                     fontSize: "13px",
                   }}
                 >
@@ -901,7 +915,7 @@ export default function CandidateWorkspace({
               style={{
                 fontSize: "13px",
                 letterSpacing: "0",
-                color: "var(--color-text-tertiary)",
+                color: "var(--text-3)",
                 fontWeight: 500,
                 marginBottom: "14px",
                 marginTop: "36px",
@@ -927,7 +941,7 @@ export default function CandidateWorkspace({
                 judgment.good_to_have.length === 0) && (
                 <div
                   style={{
-                    color: "var(--color-text-tertiary)",
+                    color: "var(--text-3)",
                     fontSize: "13px",
                   }}
                 >
@@ -1014,7 +1028,7 @@ export default function CandidateWorkspace({
                     <span className={`cw-crit-status${f.proposed_state === "supported" ? " cw-crit-status--strong" : ""}`}>
                       {f.requirement_name ? `${f.requirement_name}: ` : ""}{ANSWER_SAYS[f.proposed_state] ?? "On record"}
                     </span>
-                    <blockquote className="cw-crit-quote">{f.verbatim_text}</blockquote>
+                    <Cited>{f.verbatim_text}</Cited>
                   </div>
                 ))}
               </div>
@@ -1050,7 +1064,7 @@ export default function CandidateWorkspace({
                         ? "cw-message-avatar--candidate"
                         : isRecruiter
                         ? "cw-message-avatar--recruiter"
-                        : "cw-message-avatar--twin"
+                        : "cw-message-avatar--assistant"
                     }`}
                   >
                     {isCandidate ? (
@@ -1068,7 +1082,7 @@ export default function CandidateWorkspace({
                         ? "cw-message-card--candidate"
                         : isRecruiter
                         ? "cw-message-card--recruiter"
-                        : "cw-message-card--twin"
+                        : "cw-message-card--assistant"
                     }`}
                   >
                     <div className="cw-message-header">
@@ -1122,7 +1136,7 @@ export default function CandidateWorkspace({
           >
             <div className="cw-timeline-header">
               <div className="cw-timeline-title-wrap">
-                <Clock size={15} color="var(--color-text-tertiary)" />
+                <Clock size={15} color="var(--text-3)" />
                 <h4 className="cw-timeline-title">Activity</h4>
               </div>
               <span className="cw-timeline-count-badge">
@@ -1134,8 +1148,8 @@ export default function CandidateWorkspace({
             <div className="cw-vtimeline">
               <div className="cw-vtimeline-line" />
               {(showAllActivity ? displayTimeline : displayTimeline.slice(0, 6)).map((item, idx) => (
-                <div key={item.id || idx} className={`cw-vtimeline-item${item.actor === "twin" ? " cw-vtimeline-item--twin" : ""}`}>
-                  {item.actor === "twin" ? <TwinGlyph className="cw-vtimeline-glyph" /> : <div className={`cw-vtimeline-dot ${item.dotClass || ""}`} />}
+                <div key={item.id || idx} className={`cw-vtimeline-item${item.actor === "twin" ? " cw-vtimeline-item--assistant" : ""}`}>
+                  {item.actor === "twin" ? <AssistantGlyph className="cw-vtimeline-glyph" /> : <div className={`cw-vtimeline-dot ${item.dotClass || ""}`} />}
                   <div className="cw-vtimeline-content">
                     <div className="cw-vtimeline-top">
                       {sectionFor(item.title) ? (
@@ -1150,7 +1164,7 @@ export default function CandidateWorkspace({
                       )}
                       <span className="cw-vtimeline-time">
                         {/* Said in words too, not by colour alone. */}
-                        {item.actor === "twin" && <span className="cw-vtimeline-twin-tag">Your Twin · </span>}
+                        {item.actor === "twin" && <span className="cw-vtimeline-assistant-tag">Assistant · </span>}
                         {item.time}
                       </span>
                     </div>
@@ -1177,21 +1191,6 @@ export default function CandidateWorkspace({
           )}
         </div>
 
-      {/* D26: decide in one key; after Not progressing, optionally tell the
-          candidate. A judgment needs a reason; nothing is sent unless you
-          press Send on the exact text shown. */}
-      <CandidateActionBar
-        applicationId={applicationId}
-        candidateName={canonical.displayName}
-        onChanged={changed}
-        onScheduleInterview={() => { setTab("Interviews"); setScheduleAsked((n) => n + 1); }}
-        onWriteEmail={() => { setTab("Messages"); setWriteAsked((n) => n + 1); }}
-        onReview={review}
-        roleClosed={goal.status === "closed" || goal.status === "achieved"}
-        refreshKey={journeyTick}
-        nextKind={app?.next_step?.kind ?? null}
-        spare={!!app?.same_person?.some((e) => e.same_role && e.going_on)}
-      />
     </div>
   );
 }

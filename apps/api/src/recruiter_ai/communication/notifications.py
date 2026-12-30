@@ -259,7 +259,7 @@ def compose(*, app_url: str, organization_name: str, news: list[RoleNews], weekl
     if weekly:
         subject = f"Your week in {organization_name}"
     elif strong:
-        subject = f"{_count(strong, 'strong match', 'strong matches')} from your Twin"
+        subject = f"{_count(strong, 'strong match', 'strong matches')} from your assistant"
     elif needs:
         subject = f"{needs} new {'item needs' if needs == 1 else 'items need'} you in Recruiter AI"
     elif any(r.applied for r in news):

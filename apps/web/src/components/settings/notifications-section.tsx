@@ -85,7 +85,7 @@ export default function NotificationsSection() {
     return (
       <div className={styles.panel} style={{ textAlign: "center", padding: "48px" }}>
         <Loader2 size={24} className={styles.navIcon} style={{ animation: "spin 1s linear infinite" }} />
-        <p style={{ marginTop: "12px", color: "var(--color-text-secondary)" }}>Loading notification settings...</p>
+        <p style={{ marginTop: "12px", color: "var(--text-2)" }}>Loading notification settings...</p>
       </div>
     );
   }
@@ -170,7 +170,7 @@ export default function NotificationsSection() {
               className={`${styles.toggleSwitch} ${prefs.email_attention_required ? styles.toggleSwitchActive : ""}`}
               onClick={() => handleToggle("email_attention_required")}
               disabled={saving}
-              aria-label="Twin attention required"
+              aria-label="Assistant attention required"
             >
               <div className={styles.toggleKnob} />
             </button>

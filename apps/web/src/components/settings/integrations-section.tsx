@@ -52,7 +52,7 @@ export default function IntegrationsSection() {
       <div className={styles.panel}>
         <div className={styles.panelHeader}>
           <h2 className={styles.panelTitle}>Always on</h2>
-          <p className={styles.panelDescription}>Two ways candidates reach your Twin that need no setup.</p>
+          <p className={styles.panelDescription}>Two ways candidates reach the assistant that need no setup.</p>
         </div>
 
         {error && (
@@ -76,7 +76,7 @@ export default function IntegrationsSection() {
             <FileText size={16} aria-hidden="true" />
             <div>
               <strong>Resume upload</strong>
-              <span>Drop PDF or DOCX resumes into a role, any number at once. Your Twin reads each one.</span>
+              <span>Drop PDF or DOCX resumes into a role, any number at once. The assistant reads each one.</span>
             </div>
             <Link href="/candidates" className={styles.plainListLink}>
               Candidates <ArrowUpRight size={13} aria-hidden="true" />

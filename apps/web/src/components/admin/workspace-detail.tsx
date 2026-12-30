@@ -72,10 +72,10 @@ export default function WorkspaceDetail({ id, isOwner, selfId }: { id: string; i
       <Loadable loading={w.loading} error={w.error} retry={w.reload}>
         {d && (
           <div className={styles.section}>
-            <header className={styles.header} style={{ marginBottom: 0 }}>
+            <header className="page-header" style={{ marginBottom: 0 }}>
               <div>
-                <h1 className={styles.title}>{d.name}</h1>
-                <p className={styles.subtitle}>
+                <h1>{d.name}</h1>
+                <p className="page-subtitle">
                   <AccountBadge row={d} /> Joined {shortDate(d.created_at)} · last active {relativeDays(d.last_active_at)}
                 </p>
               </div>

@@ -76,7 +76,7 @@ export function GreenhousePanel() {
               <span>Last attempt: {status.last_error}</span>
             </div>
           )}
-          <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
             To import: open a role → Add candidates → Greenhouse.
           </p>
           {status.can_manage && (
@@ -89,7 +89,7 @@ export function GreenhousePanel() {
         </div>
       ) : status.can_manage ? (
         <form onSubmit={connect} style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "460px" }}>
-          <ol style={{ margin: "0 0 4px", paddingLeft: "18px", fontSize: "13px", color: "var(--color-text-secondary)", lineHeight: 1.5 }}>
+          <ol style={{ margin: "0 0 4px", paddingLeft: "18px", fontSize: "13px", color: "var(--text-2)", lineHeight: 1.5 }}>
             <li>In Greenhouse, a Site Admin opens Configure → Dev Center → API Credentials.</li>
             <li>Create new API credentials and choose <strong>Harvest V3 (OAuth)</strong>.</li>
             <li>Allow listing jobs, applications, candidates and attachments.</li>
@@ -115,7 +115,7 @@ export function GreenhousePanel() {
           </div>
         </form>
       ) : (
-        <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-tertiary)" }}>
+        <p style={{ margin: 0, fontSize: "13px", color: "var(--text-3)" }}>
           Not connected. A workspace admin can connect it here.
         </p>
       )}

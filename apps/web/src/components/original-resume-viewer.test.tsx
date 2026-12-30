@@ -207,7 +207,7 @@ describe("OriginalResumeViewer", () => {
     });
   });
 
-  it("allows toggling the Twin summary drawer for cross-referencing without replacing document", async () => {
+  it("allows toggling the assistant summary drawer for cross-referencing without replacing document", async () => {
     vi.mocked(api.getApplicationResume).mockResolvedValue({
       has_resume: true,
       filename: "Resume.pdf",

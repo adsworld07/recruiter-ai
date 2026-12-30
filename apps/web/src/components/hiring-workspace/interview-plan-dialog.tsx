@@ -10,7 +10,7 @@ import { Modal } from "@/components/ui/modal";
 
 const MAX_ROUNDS = 4;
 const DURATIONS = [15, 30, 45, 60, 75, 90, 120];
-const label: React.CSSProperties = { display: "block", fontSize: "13px", color: "var(--color-text-secondary)" };
+const label: React.CSSProperties = { display: "block", fontSize: "13px", color: "var(--text-2)" };
 const field: React.CSSProperties = { ...inputStyle, marginTop: "3px" };
 
 type Round = api.PlanStep & { key: string; outside: boolean };
@@ -55,7 +55,7 @@ export function InterviewPlanDialog({ hiringGoalId, onClose }: { hiringGoalId: s
 
   return (
     <Modal title="Interview plan" onClose={onClose} width={680}>
-      <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", margin: "0 0 14px" }}>
+      <p style={{ fontSize: "14px", color: "var(--text-2)", margin: "0 0 14px" }}>
         {plan && plan.steps.length === 0
           ? "These rounds are suggested from what this role needs. Change anything, then save."
           : "When you schedule someone, their next round is filled in for you."}
@@ -66,7 +66,7 @@ export function InterviewPlanDialog({ hiringGoalId, onClose }: { hiringGoalId: s
           {rounds.map((r, i) => {
             const n = i + 1;
             return (
-              <fieldset key={r.key} style={{ border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-lg)", padding: "12px 14px", margin: "0 0 12px" }}>
+              <fieldset key={r.key} style={{ border: "1px solid var(--rule)", borderRadius: "var(--round-l)", padding: "12px 14px", margin: "0 0 12px" }}>
                 <legend style={{ fontSize: "13px", fontWeight: 500, padding: "0 4px" }}>Round {n}</legend>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "10px" }}>
                   <label style={label}>Name
@@ -126,16 +126,16 @@ export function InterviewPlanDialog({ hiringGoalId, onClose }: { hiringGoalId: s
           })}
           {rounds.length < MAX_ROUNDS && <button type="button" style={btn(false)} onClick={() => setRounds((all) => [...all, blank()])}>Add a round</button>}
           {rounds.length > 0 && uncovered.length > 0 && (
-            <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "12px 0 0" }}>No round covers {uncovered.map((q) => q.name).join(", ")}.</p>
+            <p style={{ fontSize: "13px", color: "var(--text-2)", margin: "12px 0 0" }}>No round covers {uncovered.map((q) => q.name).join(", ")}.</p>
           )}
-          {error && <p role="alert" style={{ fontSize: "13px", color: "var(--color-danger)", margin: "12px 0 0" }}>{error}</p>}
+          {error && <p role="alert" style={{ fontSize: "13px", color: "var(--danger)", margin: "12px 0 0" }}>{error}</p>}
           <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "16px" }}>
             <button type="button" style={btn(false)} onClick={onClose}>Cancel</button>
             <button type="submit" style={btn(true)} disabled={busy || rounds.some((r) => r.name.trim().length < 2)}>{busy ? "Saving…" : "Save plan"}</button>
           </div>
         </form>
       )}
-      {!plan && error && <p role="alert" style={{ fontSize: "13px", color: "var(--color-danger)" }}>{error}</p>}
+      {!plan && error && <p role="alert" style={{ fontSize: "13px", color: "var(--danger)" }}>{error}</p>}
     </Modal>
   );
 }

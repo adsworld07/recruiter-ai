@@ -4,8 +4,10 @@
 
 Bundled in `apps/web/public/email/fonts/` and `apps/extension/public/assets/`, under the SIL Open Font License 1.1 (full text below).
 
-- Geist and Geist Mono: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
-- Newsreader: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+- Schibsted Grotesk: Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+- IBM Plex Sans and IBM Plex Mono: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+The files are the unmodified web fonts Google Fonts serves (Latin and extended Latin).
 
 ## Logos
 

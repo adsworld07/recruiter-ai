@@ -16,9 +16,9 @@ export function inOrder<T extends { id: string }>(people: T[], ids: string[]): T
 }
 
 /**
- * An order, not a score (B-05), and the same one the Twin uses in chat
- * (twin/search_room/ranking.py): people the evidence rules out come last, then
- * whoever has the fewest must-haves missing, then the Twin's view, then related
+ * An order, not a score (B-05), and the same one the assistant uses in chat
+ * (assistant/search_room/ranking.py): people the evidence rules out come last, then
+ * whoever has the fewest must-haves missing, then the assistant's view, then related
  * experience, then who was added first, then the id. Someone with every must-have is never
  * below someone with none. Nice-to-haves never make up for a must-have.
  */

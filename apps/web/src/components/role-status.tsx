@@ -11,7 +11,7 @@ export function RoleStatusBadge({ role }: { role: EnrichedRole }) {
   if (role.isLive) return <span className="status-pill live">Live</span>;
   if (role.isClosed) return <span className="status-pill">{role.outcome ?? "Closed"}</span>;
   if (["clarifying_intent", "evaluation_generating"].includes(role.status)) {
-    return <span className="status-pill working">Twin drafting</span>;
+    return <span className="status-pill working">Assistant drafting</span>;
   }
   return <span className="status-pill">Draft</span>;
 }
@@ -29,7 +29,7 @@ function standing(role: EnrichedRole): string[] {
     return [DRAFT_STEP[role.status] || "Draft in progress", ...when];
   }
   if (role.isClosed && role.candidateCount === 0) return ["No longer taking applications"];
-  // D48: the role's stages in words ("4 new · 2 shortlisted · 1 interviewing"), counted by the server.
+  // The role's stages in words ("4 new · 2 shortlisted · 1 interviewing"), counted by the server.
   const stages = stageWords(role.phases);
   const parts = stages.length ? stages : [`${role.candidateCount} candidate${role.candidateCount !== 1 ? "s" : ""}`];
   if (role.notToldCount) parts.push(`${role.notToldCount} not told yet`);

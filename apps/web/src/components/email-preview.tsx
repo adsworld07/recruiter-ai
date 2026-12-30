@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The email exactly as it will arrive, header and footer included (D89). The HTML
+ * The email exactly as it will arrive, header and footer included. The HTML
  * comes from the server's own renderer, the one the sender uses, so an approval
  * screen can't show one thing while another is sent.
  */
@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as api from "@/lib/api";
 
-const box: React.CSSProperties = { border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", overflow: "hidden", background: "var(--color-surface)" };
+const box: React.CSSProperties = { border: "1px solid var(--rule)", borderRadius: "var(--round-l)", overflow: "hidden", background: "var(--panel)" };
 /** Following a link here would leave the approval screen. The frame may not open windows, so this makes links do nothing. */
 const STILL = '<base target="_blank">';
 
@@ -39,10 +39,10 @@ export function EmailPreview({ html, subject, previewLine, label = "The email th
 
   return (
     <section aria-label={label} style={box}>
-      <div style={{ padding: "10px 14px", borderBottom: "1px solid var(--color-border-subtle)", fontSize: "13px" }}>
-        <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)" }}>{label}</div>
+      <div style={{ padding: "10px 14px", borderBottom: "1px solid var(--rule)", fontSize: "13px" }}>
+        <div style={{ fontSize: "12px", color: "var(--text-3)" }}>{label}</div>
         <div style={{ fontWeight: 500, overflowWrap: "anywhere", marginTop: "2px" }}>{subject}</div>
-        {previewLine && <div style={{ color: "var(--color-text-secondary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{previewLine}</div>}
+        {previewLine && <div style={{ color: "var(--text-2)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{previewLine}</div>}
       </div>
       <div style={maxHeight ? { maxHeight, overflowY: "auto" } : undefined}>
         {/* No scripts, forms or windows: recruiter-written words can only be read here. */}
@@ -89,7 +89,7 @@ export function LiveEmailPreview({ draft, label, maxHeight, children }: {
   return (
     <>
       {children}
-      {failed && <p style={{ fontSize: "12px", color: "var(--color-text-tertiary)", margin: "6px 0 0" }}>The full preview couldn&apos;t load. The words here are the ones that will be sent.</p>}
+      {failed && <p style={{ fontSize: "12px", color: "var(--text-3)", margin: "6px 0 0" }}>The full preview couldn&apos;t load. The words here are the ones that will be sent.</p>}
     </>
   );
 }

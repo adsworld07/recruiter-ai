@@ -132,7 +132,7 @@ export default function LoginPage() {
                   background: "none",
                   border: "none",
                   cursor: "pointer",
-                  color: "var(--text-secondary)",
+                  color: "var(--text-2)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",

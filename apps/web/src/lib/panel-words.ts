@@ -1,5 +1,5 @@
 /**
- * The Twin's chat and the candidate panel name a requirement's state with the
+ * The assistant's chat and the candidate panel name a requirement's state with the
  * same words (partner-ready brief, item 7; D43 and the panel's VERDICT labels):
  * Shown · Partly shown · Not met · Not settled yet.
  *

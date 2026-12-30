@@ -124,9 +124,9 @@ describe("report a problem", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("a collapsed sidebar keeps an accessible name", () => {
-    render(<ReportProblem collapsed />);
-    expect(screen.getByRole("button", { name: "Report a problem" })).toHaveAttribute("data-tip", "Report a problem");
+  it("the icon alone keeps an accessible name, and shows it on hover", () => {
+    render(<ReportProblem />);
+    expect(screen.getByRole("button", { name: "Report a problem" })).toHaveAttribute("title", "Report a problem");
   });
 });
 

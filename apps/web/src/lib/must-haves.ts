@@ -4,7 +4,7 @@ import type * as api from "./api";
  * Must-haves in words, for the list: "Meets 4 of 4", "Shows 2 of 4", "None shown yet".
  *
  * A count of requirements, never a score: it is written as words in neutral
- * ink, not as a coloured "4/4". Only what the resume shows is counted; what is
+ * plain text, not as a coloured "4/4". Only what the resume shows is counted; what is
  * not shown yet is unknown, never "failed" (unknown is not rejection).
  */
 export function mustHaveWords(criteria: api.CriterionAssessmentOut[] | null | undefined): string | null {

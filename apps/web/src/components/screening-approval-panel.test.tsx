@@ -80,9 +80,9 @@ describe("ScreeningApprovalPanel", () => {
       message: "Approved and queued for sending.",
     });
     render(<ScreeningApprovalPanel applicationId="app-1" />);
-    // The Twin's line, led by its glyph (D59).
-    expect((await screen.findByText(/^I drafted one question that checks “Production ownership”\./)).parentElement!.querySelector(".twin-glyph")).not.toBeNull();
-    expect((screen.getByText(/^I drafted one question that checks “Production ownership”\./)).parentElement).toHaveClass("twin-line");
+    // The assistant's line, led by its glyph.
+    expect((await screen.findByText(/^I drafted one question that checks “Production ownership”\./)).parentElement!.querySelector(".assistant-glyph")).not.toBeNull();
+    expect((screen.getByText(/^I drafted one question that checks “Production ownership”\./)).parentElement).toHaveClass("assistant-line");
     fireEvent.click(screen.getByRole("button", { name: "Approve and send to asha.testcase@example.com" }));
     await waitFor(() =>
       expect(api.approveScreeningCommunication).toHaveBeenCalledWith("app-1", "comm-1", {

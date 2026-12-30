@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { expect, test, describe, vi, beforeEach } from "vitest";
 import HomePage from "./page";
 import * as api from "@/lib/api";
-import { _resetLastVisits } from "@/lib/twin-since";
+import { _resetLastVisits } from "@/lib/assistant-since";
 
 const mockPush = vi.fn();
 
@@ -36,8 +36,8 @@ vi.mock("@/lib/api", () => ({
   listHiringGoals: vi.fn(),
   getNextSteps: vi.fn(),
   getRoleSignals: vi.fn(),
-  listDoneByTwin: vi.fn(),
-  getTwinSince: vi.fn(),
+  listDoneByAssistant: vi.fn(),
+  getAssistantSince: vi.fn(),
 }));
 
 describe("HomePage Component", () => {
@@ -45,13 +45,13 @@ describe("HomePage Component", () => {
     vi.clearAllMocks();
     vi.mocked(api.getNextSteps).mockResolvedValue({ as_of: "", people: [], roles: [] });
     vi.mocked(api.getRoleSignals).mockResolvedValue({});
-    vi.mocked(api.listDoneByTwin).mockResolvedValue([]);
+    vi.mocked(api.listDoneByAssistant).mockResolvedValue([]);
   });
 
-  test("B-15, B-18: a role in trouble says so, and the Twin's own work is listed", async () => {
+  test("B-15, B-18: a role in trouble says so, and the assistant's own work is listed", async () => {
     vi.mocked(api.listHiringGoals).mockResolvedValue([{ id: "g1", title: "Backend", status: "published", requirements: [], public_job: null } as unknown as api.HiringGoalOut]);
     vi.mocked(api.getRoleSignals).mockResolvedValue({ g1: { health: { kind: "no_applicants", text: "Open for 9 days and nobody has applied yet.", action: "share" }, suggestion: null } });
-    vi.mocked(api.listDoneByTwin).mockResolvedValue([{ id: "d", title: "t", text: "Asked Harper for feedback.", at: new Date().toISOString(), application_id: "a", candidate_name: "Asha", hiring_goal_id: "g1", role_title: "Backend" }]);
+    vi.mocked(api.listDoneByAssistant).mockResolvedValue([{ id: "d", title: "t", text: "Asked Harper for feedback.", at: new Date().toISOString(), application_id: "a", candidate_name: "Asha", hiring_goal_id: "g1", role_title: "Backend" }]);
     render(<HomePage />);
     expect(await screen.findByText("Open for 9 days and nobody has applied yet.")).toBeInTheDocument();
     expect(await screen.findByText("Asked Harper for feedback.")).toBeInTheDocument();
@@ -68,23 +68,20 @@ describe("HomePage Component", () => {
   test("Home still works when the extras don't load", async () => {
     vi.mocked(api.listHiringGoals).mockResolvedValue([{ id: "g1", title: "Backend", status: "published", requirements: [], public_job: null } as unknown as api.HiringGoalOut]);
     vi.mocked(api.getRoleSignals).mockRejectedValue(new Error("x"));
-    vi.mocked(api.listDoneByTwin).mockRejectedValue(new Error("x"));
+    vi.mocked(api.listDoneByAssistant).mockRejectedValue(new Error("x"));
     render(<HomePage />);
     expect(await screen.findByText("All caught up")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  test("renders Home header and navigates to /goals/new on + New Role click", async () => {
+  test("says where you are, greets you, and New role is one press away", async () => {
     vi.mocked(api.listHiringGoals).mockResolvedValueOnce([]);
 
     render(<HomePage />);
 
-    expect(screen.getByRole("heading", { name: /^Good (morning|afternoon|evening)/, level: 1 })).toBeInTheDocument();
-    const newRoleBtn = screen.getByRole("button", { name: /^new role$/i });
-    expect(newRoleBtn).toBeInTheDocument();
-
-    fireEvent.click(newRoleBtn);
-    expect(mockPush).toHaveBeenCalledWith("/goals/new");
+    expect(screen.getByRole("heading", { name: "Overview", level: 1 })).toBeInTheDocument();
+    expect(screen.getByText(/^Good (morning|afternoon|evening), Asha/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "New role" })).toHaveAttribute("href", "/goals/new");
     // While loading the line holds its place; then it says what is true for a new workspace.
     expect(await screen.findByText(/Your workspace is ready/)).toBeInTheDocument();
   });
@@ -99,7 +96,7 @@ describe("HomePage Component", () => {
     });
     expect(screen.queryByText("Live roles")).not.toBeInTheDocument();
     // Nothing claims work a new workspace doesn't have.
-    expect(screen.queryByText(/Here is what your Twin did/)).toBeNull();
+    expect(screen.queryByText(/Here is what the assistant did/)).toBeNull();
     expect(screen.getByText(/Your workspace is ready/)).toBeInTheDocument();
     expect(screen.queryByText("All caught up")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /create your first role/i }));
@@ -283,7 +280,7 @@ describe("HomePage Component", () => {
       ],
     });
     render(<HomePage />);
-    expect(await screen.findByText("1 person needs you across 2 live roles. Waiting on 1 interviewer.")).toBeInTheDocument();
+    expect(await screen.findByText(/^Good \w+, Asha\. 1 person needs you across 2 live roles\. Waiting on 1 interviewer\.$/)).toBeInTheDocument();
     expect(screen.getByText("Waiting for feedback from Meera.").closest("a")).toHaveAttribute("href", "/goals/g1?tab=candidates&candidate=b");
     fireEvent.click(screen.getByRole("button", { name: "Decide: Asha Rao" }));
     expect(mockPush).toHaveBeenCalledWith("/goals/g1?tab=candidates&candidate=a");
@@ -294,7 +291,7 @@ describe("HomePage Component", () => {
     fireEvent.click(role);
     expect(mockPush).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Closed" }));
-    expect(screen.getByRole("heading", { name: "Role g3" }).closest("a")).toHaveAttribute("href", "/goals/g3");
+    expect(screen.getByRole("link", { name: "Role g3" })).toHaveAttribute("href", "/goals/g3");
     expect(api.getNextSteps).toHaveBeenCalledTimes(1);
   });
 
@@ -306,7 +303,7 @@ describe("HomePage Component", () => {
     expect(screen.queryByText("All caught up")).not.toBeInTheDocument();
   });
 
-  describe("the Twin-first Home (D48)", () => {
+  describe("the assistant-first Home", () => {
     const live = (id: string, title = `Role ${id}`) => ({
       id, title, description_raw: "x", status: "published", target_hires: 1, intent_version: 1, requirements_version: 1,
       policy_version: 1, role: null, requirements: [], public_job: null,
@@ -316,7 +313,7 @@ describe("HomePage Component", () => {
       next_step: { phase: "shortlisted", phase_label: "Shortlisted", who: "you", kind: "decide", label: "", action: null, since: null, ...step },
     });
 
-    test("Needs you is one count, in people; each row says what the Twin did, then the one thing left, with one ink button", async () => {
+    test("Needs you is one count, in people; each row says what the assistant did, then the one thing left, with one main button", async () => {
       vi.mocked(api.listHiringGoals).mockResolvedValueOnce([live("g1", "Backend Engineer")]);
       vi.mocked(api.getNextSteps).mockResolvedValue({
         as_of: "",
@@ -335,15 +332,15 @@ describe("HomePage Component", () => {
       const rows = Array.from(list.querySelectorAll("li"));
       expect(rows).toHaveLength(2);
       expect(rows[0].textContent).toContain("Kavya said yes.");
-      // The client's yes is theirs, not the Twin's: no Twin glyph (D59).
-      expect(rows[0].querySelector(".twin-line")).toBeNull();
-      expect(rows[0].querySelector(".twin-glyph")).toBeNull();
+      // The client's yes is theirs, not the assistant's: no Assistant glyph.
+      expect(rows[0].querySelector(".assistant-line")).toBeNull();
+      expect(rows[0].querySelector(".assistant-glyph")).toBeNull();
       expect(screen.getByText("Kavya said yes.")).toHaveClass("needs-did");
       expect(rows[0].textContent).toContain("Pick a time and I'll draft the invitation to Arjun.");
       expect(rows[0].textContent).not.toMatch(/found|free times/i); // no calendar was read here
-      expect(rows[1].querySelector(".twin-line")?.textContent).toBe("I read their resume. They meet every must-have.");
-      // The Twin's line is led by its glyph, hidden from screen readers: the words say it.
-      expect(rows[1].querySelector(".twin-line > .twin-glyph")).toHaveAttribute("aria-hidden", "true");
+      expect(rows[1].querySelector(".assistant-line")?.textContent).toBe("I read their resume. They meet every must-have.");
+      // The assistant's line is led by its glyph, hidden from screen readers: the words say it.
+      expect(rows[1].querySelector(".assistant-line > .assistant-glyph")).toHaveAttribute("aria-hidden", "true");
       for (const row of rows) {
         const buttons = row.querySelectorAll("button");
         expect(buttons).toHaveLength(1);
@@ -374,9 +371,9 @@ describe("HomePage Component", () => {
       const { unmount } = render(<HomePage />);
       const now = await screen.findByRole("status");
       expect(now.textContent).toBe("Now:I'm reading 3 resumes.");
-      expect(now.querySelector(".twin-glyph")).not.toBeNull();
-      // The working line runs while the same jobs are open (D59).
-      expect(document.querySelector(".twin-working-line")).not.toBeNull();
+      expect(now.querySelector(".assistant-glyph")).not.toBeNull();
+      // The working line runs while the same jobs are open.
+      expect(document.querySelector(".assistant-working-line")).not.toBeNull();
       unmount();
       vi.mocked(api.getNextSteps).mockResolvedValueOnce({
         as_of: "", people: [],
@@ -386,7 +383,7 @@ describe("HomePage Component", () => {
       expect(await screen.findByText("All caught up")).toBeInTheDocument();
       expect(screen.queryByText("Now:")).toBeNull();
       // Nothing being read: no working line (never on an idle screen).
-      expect(document.querySelector(".twin-working-line")).toBeNull();
+      expect(document.querySelector(".assistant-working-line")).toBeNull();
     });
 
     test("Now: looks again every 15 seconds while reading, and goes away when the reading is done", async () => {
@@ -402,17 +399,17 @@ describe("HomePage Component", () => {
         window.localStorage.setItem("recruiter-ai.lastVisit.u123.home", "2026-12-19T09:00:00.000Z");
         const counts = (read: number) => ({ since: "2026-12-19T09:00:00.000Z", clamped: false, total: read, counts: { read, questions: 0, answers: 0, feedback: 0, rejection_drafts: 0, meets_all: 0, client_replies: 0 } });
         let readingDone = false;
-        vi.mocked(api.getTwinSince).mockImplementation(async () => counts(readingDone ? 3 : 0) as api.TwinSince);
+        vi.mocked(api.getAssistantSince).mockImplementation(async () => counts(readingDone ? 3 : 0) as api.AssistantSince);
         render(<HomePage />);
         expect(await screen.findByText("Now:")).toBeInTheDocument();
         expect(await screen.findByText("Nothing new since you were last here.")).toBeInTheDocument();
-        const callsWhileReading = vi.mocked(api.getTwinSince).mock.calls.length;
+        const callsWhileReading = vi.mocked(api.getAssistantSince).mock.calls.length;
         readingDone = true;
         await vi.advanceTimersByTimeAsync(15_000);
         await waitFor(() => expect(screen.queryByText("Now:")).toBeNull());
         // What was just read joins the card, counted from the same last visit.
         expect(await screen.findByText(/^resumes read\./)).toBeInTheDocument();
-        const later = vi.mocked(api.getTwinSince).mock.calls.slice(callsWhileReading);
+        const later = vi.mocked(api.getAssistantSince).mock.calls.slice(callsWhileReading);
         expect(later.length).toBe(1);
         expect(later[0][0]).toBe("2026-12-19T09:00:00.000Z");
         expect(api.getNextSteps).toHaveBeenCalledTimes(2);

@@ -212,10 +212,10 @@ export interface RoleOut {
   id: string;
   function_label: string | null;
   function_confidence?: string;
-  /** True once the function is read by the Twin or decided by the recruiter. Publishing needs it. */
+  /** True once the function is read by the assistant or decided by the recruiter. Publishing needs it. */
   function_decided?: boolean;
   function_set_by?: "twin" | "recruiter" | null;
-  /** The closed list of functions the Twin compares backgrounds against. */
+  /** The closed list of functions the assistant compares backgrounds against. */
   function_options?: string[];
   seniority: string | null;
   location: string | null;
@@ -313,7 +313,7 @@ export interface ClarificationAnswerInput {
   custom_value?: string;
 }
 
-export function chatWithTwin(
+export function chatWithAssistant(
   hiringGoalId: string, 
   data: { content?: string; clarification_answers?: ClarificationAnswerInput[] }
 ): Promise<HiringGoalOut> {
@@ -574,7 +574,7 @@ export interface NextStep {
   client_replied?: boolean;
 }
 
-/** The recruiter's standing decision, kept apart from the Twin's view (F-02). */
+/** The recruiter's standing decision, kept apart from the assistant's view (F-02). */
 export interface StandingDecision {
   action: RecruiterAction;
   label: string;
@@ -1054,7 +1054,7 @@ export function resolveAttention(itemId: string, note: string): Promise<{ id: st
 
 /* ── Search Room confirmed actions (G-17) ─────────────── */
 
-export function executeTwinAction(
+export function executeAssistantAction(
   hiringGoalId: string,
   body: {
     candidate_id: string; application_id: string; action_type: string; action_payload: Record<string, unknown>;
@@ -1067,7 +1067,7 @@ export function executeTwinAction(
   });
 }
 
-export function dismissTwinAction(hiringGoalId: string, messageId: string, blockIndex: number): Promise<{ status: string }> {
+export function dismissAssistantAction(hiringGoalId: string, messageId: string, blockIndex: number): Promise<{ status: string }> {
   return request(`/v1/hiring-goals/${hiringGoalId}/search-room/twin/actions/dismiss`, {
     method: "POST",
     body: JSON.stringify({ message_id: messageId, block_index: blockIndex }),
@@ -2178,7 +2178,7 @@ export interface CandidateStory {
   }[];
   recommendations: { interviewer: string; recommendation: string }[];
   open: string[];
-  /** The job titles that kept the Twin from recommending them; null when that wasn't the reason. */
+  /** The job titles that kept the assistant from recommending them; null when that wasn't the reason. */
   your_call_because?: { job_titles: string[]; another_field: boolean } | null;
 }
 export const getStory = (applicationId: string) => request<CandidateStory>(`/v1/applications/${applicationId}/story`);
@@ -2281,7 +2281,7 @@ export const getPublicShortlist = (token: string) => request<PublicShortlist>(`/
 export const answerPublicShortlist = (token: string, data: { application_id: string; verdict: "yes" | "no" | "question"; note: string }) =>
   request<{ verdict: string }>(`/v1/public/reviews/${encodeURIComponent(token)}/responses`, { method: "POST", body: JSON.stringify(data) });
 
-// ── What the Twin notices and does unasked (B-13, B-15, B-18) ─────────
+// ── What the assistant notices and does unasked (B-13, B-15, B-18) ─────────
 
 export interface RoleSignals {
   health: { kind: string; text: string; action: "edit_criteria" | "share" | null } | null;
@@ -2293,18 +2293,18 @@ export const answerSuggestion = (hiringGoalId: string, requirementStableId: stri
   request<{ changed: boolean }>(`/v1/hiring-goals/${hiringGoalId}/suggestions/${requirementStableId}`, {
     method: "POST", body: JSON.stringify({ accept }) });
 
-/** Who did a timeline entry (problem 4 of the Twin-voice brief). Null on older rows the record can't prove. */
+/** Who did a timeline entry (problem 4 of the assistant-voice brief). Null on older rows the record can't prove. */
 export type TimelineActor = "twin" | "recruiter" | "client" | "candidate" | "system";
 
-export interface DoneByTwin {
+export interface DoneByAssistant {
   id: string; title: string; text: string; at: string; actor?: TimelineActor | null;
   application_id: string; candidate_name: string | null; hiring_goal_id: string; role_title: string;
 }
-export const listDoneByTwin = (hiringGoalId?: string, days = 7) =>
-  request<DoneByTwin[]>(`/v1/done-by-twin?days=${days}${hiringGoalId ? `&hiring_goal_id=${encodeURIComponent(hiringGoalId)}` : ""}`);
+export const listDoneByAssistant = (hiringGoalId?: string, days = 7) =>
+  request<DoneByAssistant[]>(`/v1/done-by-twin?days=${days}${hiringGoalId ? `&hiring_goal_id=${encodeURIComponent(hiringGoalId)}` : ""}`);
 
-/** What the Twin did since a moment, counted from the timeline (people per kind). */
-export interface TwinSince {
+/** What the assistant did since a moment, counted from the timeline (people per kind). */
+export interface AssistantSince {
   since: string;
   /** The visit was more than 90 days ago: these are the last 90 days. */
   clamped: boolean;
@@ -2326,8 +2326,8 @@ export interface TwinSince {
   /** What interviewers sent, newest first (at most three). */
   interviewer_feedback?: { interviewer: string; application_id: string; candidate_name: string | null }[];
 }
-export const getTwinSince = (since: string, hiringGoalId?: string) =>
-  request<TwinSince>(`/v1/twin-since?since=${encodeURIComponent(since)}${hiringGoalId ? `&hiring_goal_id=${encodeURIComponent(hiringGoalId)}` : ""}`);
+export const getAssistantSince = (since: string, hiringGoalId?: string) =>
+  request<AssistantSince>(`/v1/twin-since?since=${encodeURIComponent(since)}${hiringGoalId ? `&hiring_goal_id=${encodeURIComponent(hiringGoalId)}` : ""}`);
 
 export interface WorkingAgreement { key: string; sentence: string; on: boolean }
 export const getWorkingAgreements = () => request<WorkingAgreement[]>("/v1/settings/working-agreements");

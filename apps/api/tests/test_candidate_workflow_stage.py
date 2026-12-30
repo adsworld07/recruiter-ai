@@ -181,7 +181,7 @@ def test_5_and_6_successful_shortlisting_decision_updates_to_shortlisted():
     assert info.stage == "shortlisted"
     assert info.stage_label == "Ready for you"
     assert info.shortlisting_status == "shortlisted"
-    assert info.shortlisting_label == "Recommended by the Twin"
+    assert info.shortlisting_label == "Recommended by the assistant"
     assert info.investigation_status == "completed"
 
 

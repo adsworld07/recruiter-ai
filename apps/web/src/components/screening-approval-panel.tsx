@@ -19,22 +19,22 @@ import * as api from "@/lib/api";
 import { deliveryNote } from "@/lib/delivery-note";
 import { EDIT_EMAIL_EVENT } from "./journey/email-line";
 import { EmailPreview } from "@/components/email-preview";
-import { TwinGlyph } from "@/components/twin-glyph";
+import { AssistantGlyph } from "@/components/assistant-glyph";
 
 const STATE_COPY: Record<api.ScreeningDeliveryState, { label: string; tone: string }> = {
-  awaiting_approval: { label: "Waiting for your approval. Nothing has been sent.", tone: "var(--color-warning)" },
-  queued: { label: "Approved and queued for sending.", tone: "var(--color-text-secondary)" },
-  approved_not_sent: { label: "Approved, not sent yet.", tone: "var(--color-warning)" },
-  sending: { label: "Sending…", tone: "var(--color-text-secondary)" },
+  awaiting_approval: { label: "Waiting for your approval. Nothing has been sent.", tone: "var(--caution)" },
+  queued: { label: "Approved and queued for sending.", tone: "var(--text-2)" },
+  approved_not_sent: { label: "Approved, not sent yet.", tone: "var(--caution)" },
+  sending: { label: "Sending…", tone: "var(--text-2)" },
   unconfirmed: {
     label: "Delivery unconfirmed. It is not known whether the candidate received this email.",
-    tone: "var(--color-danger)",
+    tone: "var(--danger)",
   },
-  sent: { label: "Sent to the candidate.", tone: "var(--color-success)" },
-  not_sent: { label: "Not sent.", tone: "var(--color-danger)" },
-  bounced: { label: "Bounced. It never reached them.", tone: "var(--color-danger)" },
-  declined: { label: "Not used. This question was never sent.", tone: "var(--color-text-secondary)" },
-  legacy: { label: "Prepared before approvals existed. It will not be sent.", tone: "var(--color-text-secondary)" },
+  sent: { label: "Sent to the candidate.", tone: "var(--shown)" },
+  not_sent: { label: "Not sent.", tone: "var(--danger)" },
+  bounced: { label: "Bounced. It never reached them.", tone: "var(--danger)" },
+  declined: { label: "Not used. This question was never sent.", tone: "var(--text-2)" },
+  legacy: { label: "Prepared before approvals existed. It will not be sent.", tone: "var(--text-2)" },
 };
 
 function Field({ label, value }: { label: string; value: string | null }) {
@@ -45,25 +45,25 @@ function Field({ label, value }: { label: string; value: string | null }) {
           fontSize: "12px",
           fontWeight: 500,
           letterSpacing: "0",
-          color: "var(--color-text-tertiary)",
+          color: "var(--text-3)",
         }}
       >
         {label}
       </div>
-      <div style={{ fontSize: "14px", color: "var(--color-text-primary)", whiteSpace: "pre-wrap" }}>{value || "—"}</div>
+      <div style={{ fontSize: "14px", color: "var(--text)", whiteSpace: "pre-wrap" }}>{value || "—"}</div>
     </div>
   );
 }
 
 const buttonStyle = (primary: boolean): React.CSSProperties => ({
   padding: "8px 14px",
-  borderRadius: "var(--radius-md)",
+  borderRadius: "var(--round)",
   fontSize: "13px",
   fontWeight: 500,
   cursor: "pointer",
-  border: primary ? "1px solid var(--color-accent)" : "1px solid var(--color-border)",
-  background: primary ? "var(--color-accent)" : "var(--color-surface)",
-  color: primary ? "var(--color-accent-foreground)" : "var(--color-text-primary)",
+  border: primary ? "1px solid var(--action)" : "1px solid var(--rule)",
+  background: primary ? "var(--action)" : "var(--panel)",
+  color: primary ? "var(--on-action)" : "var(--text)",
 });
 
 export function ScreeningApprovalPanel({ applicationId, onChanged, refreshKey = 0 }: {
@@ -134,20 +134,20 @@ export function ScreeningApprovalPanel({ applicationId, onChanged, refreshKey = 
             key={item.communication_id}
             data-testid="screening-approval"
             style={{
-              border: "1px solid var(--color-border-subtle)",
-              borderRadius: "var(--radius-lg)",
+              border: "1px solid var(--rule)",
+              borderRadius: "var(--round-l)",
               padding: "16px 20px",
               marginBottom: "16px",
-              background: "var(--color-surface)",
+              background: "var(--panel)",
             }}
           >
-            <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--color-text-primary)", marginBottom: "4px" }}>
+            <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--text)", marginBottom: "4px" }}>
               Screening question
             </div>
             <div style={{ fontSize: "13px", color: copy.tone, marginBottom: "14px" }}>{copy.label}</div>
             {item.delivery_state === "awaiting_approval" && (
-              <p className="twin-line twin-did" style={{ fontSize: "14px", margin: "0 0 12px" }}>
-                <TwinGlyph />
+              <p className="assistant-line assistant-did" style={{ fontSize: "14px", margin: "0 0 12px" }}>
+                <AssistantGlyph />
                 <span>I drafted one question that checks {item.requirement_name ? `“${item.requirement_name}”` : "a must-have I couldn't confirm"}. Approve it and I&apos;ll send it to {item.approved_recipient_email ?? item.recipient_email ?? "the candidate"}.</span>
               </p>
             )}
@@ -272,7 +272,7 @@ export function ScreeningApprovalPanel({ applicationId, onChanged, refreshKey = 
         );
       })}
       {message && (
-        <div role="status" style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>
+        <div role="status" style={{ fontSize: "13px", color: "var(--text-2)" }}>
           {message}
         </div>
       )}

@@ -35,7 +35,7 @@ export function PublicJobClient() {
   if (loading) {
     return (
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh" }}>
-        <div style={{ color: "var(--color-text-tertiary)" }}>Loading...</div>
+        <div style={{ color: "var(--text-3)" }}>Loading...</div>
       </div>
     );
   }

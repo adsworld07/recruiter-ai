@@ -2,9 +2,10 @@
 
 import { copyText } from "@/lib/clipboard";
 import * as api from "@/lib/api";
-import { Plus } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 import { roleOutcome } from "@/lib/role-outcome";
 import { useState } from "react";
+import Link from "next/link";
 import { useToast } from "@/components/ui/toast";
 import { ActionMenu, type ActionItem } from "@/components/ui/action-menu";
 import { ClientDialog, clientLabel } from "./role-client";
@@ -12,12 +13,12 @@ import { RoleOwner } from "./role-owner";
 
 interface WorkspaceHeaderProps {
   goal: api.HiringGoalOut;
-  twinStatus: string;
+  assistantStatus: string;
   candidateCount: number;
   /** People the recruiter shortlisted: with any, "Share shortlist" is the one primary button. */
   shortlistedCount?: number;
-  activeTab: "twin" | "candidates";
-  onTabChange: (tab: "twin" | "candidates") => void;
+  activeTab: "assistant" | "candidates";
+  onTabChange: (tab: "assistant" | "candidates") => void;
   scorecardOpen: boolean;
   onToggleScorecard: () => void;
   onRequestCloseRole: () => void;
@@ -34,14 +35,14 @@ interface WorkspaceHeaderProps {
 export type RoleDialog = "plan" | "share" | "reply";
 
 /**
- * One plain phrase: is the role open, and is the Twin working? Who needs the
+ * One plain phrase: is the role open, and is the assistant working? Who needs the
  * recruiter is said once, in "Needs you" below, not again here.
  */
-function statusLabel(goalStatus: string, twin: string): string {
+function statusLabel(goalStatus: string, assistant: string): string {
   if (goalStatus === "paused") return "Paused";
-  if (twin === "waiting on you") return "Live";
-  if (twin === "working") return "Live · Twin reading";
-  if (twin === "up to date") return "Live · up to date";
+  if (assistant === "waiting on you") return "Live";
+  if (assistant === "working") return "Live · Assistant reading";
+  if (assistant === "up to date") return "Live · up to date";
   return goalStatus.replace(/_/g, " ");
 }
 
@@ -52,7 +53,7 @@ function statusLabel(goalStatus: string, twin: string): string {
  */
 export function WorkspaceHeader({
   goal,
-  twinStatus,
+  assistantStatus,
   candidateCount,
   shortlistedCount = 0,
   activeTab,
@@ -80,7 +81,7 @@ export function WorkspaceHeader({
     showToast("Job link copied", "success");
   };
 
-  const statusLower = twinStatus.toLowerCase();
+  const statusLower = assistantStatus.toLowerCase();
   const isEnded = goal.status === "closed" || goal.status === "paused";
   const dotClass = isEnded
     ? "hw-status-dot--idle"
@@ -114,6 +115,9 @@ export function WorkspaceHeader({
 
   return (
     <header className="hw-header">
+      <nav aria-label="Breadcrumb" className="crumbs">
+        <Link href="/hiring"><ArrowLeft size={13} aria-hidden="true" /> Roles</Link>
+      </nav>
       <div className="hw-header-top">
         <div className="hw-header-title-group">
           <h1 className="hw-header-title">
@@ -164,18 +168,6 @@ export function WorkspaceHeader({
         <button
           type="button"
           role="tab"
-          id="tab-twin"
-          aria-selected={activeTab === "twin"}
-          aria-controls="tabpanel-twin"
-          className={`hw-tab-btn ${activeTab === "twin" ? "hw-tab-btn--active" : ""}`}
-          onClick={() => onTabChange("twin")}
-        >
-          <span>Twin</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
           id="tab-candidates"
           aria-selected={activeTab === "candidates"}
           aria-controls="tabpanel-candidates"
@@ -187,6 +179,18 @@ export function WorkspaceHeader({
           <span className="hw-tab-count-badge">
             {candidateCount}
           </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-assistant"
+          aria-selected={activeTab === "assistant"}
+          aria-controls="tabpanel-assistant"
+          className={`hw-tab-btn ${activeTab === "assistant" ? "hw-tab-btn--active" : ""}`}
+          onClick={() => onTabChange("assistant")}
+        >
+          <span>Assistant</span>
         </button>
       </nav>
     </header>

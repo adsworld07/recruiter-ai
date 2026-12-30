@@ -76,7 +76,7 @@ async def test_hourly_digest_says_what_is_new_once(client, session_factory, sett
     assert stats["sent"] == 1
     mail = outbox.sent[0]
     assert mail["to_email"] == ws["email"]
-    assert mail["subject"] == "1 strong match from your Twin"
+    assert mail["subject"] == "1 strong match from your assistant"
     assert "1 new application through your job page" in mail["text"]
     assert "Strong match: Priya Synthetic" in mail["text"]
     assert "1 screening question to approve" in mail["text"]

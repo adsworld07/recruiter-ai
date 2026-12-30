@@ -47,21 +47,19 @@ export default function AdminView() {
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
+      <header className={`page-header ${styles.header}`}>
         <div>
-          <h1 className={styles.title}>Recruiter AI admin</h1>
-          <p className={styles.subtitle}>
+          <h1>Recruiter AI admin</h1>
+          <p className="page-subtitle">
             Workspaces, growth, reports and operations across the service. Counts only: candidate data stays with the employer.
           </p>
         </div>
         <span className={styles.roleTag}>
           Signed in as Recruiter AI {user?.platform_role} · <Link href="/admin/benchmark" className={styles.rowLink}>Hire Benchmark Lab</Link>
         </span>
-      </header>
 
       <nav className={styles.tabs} aria-label="Admin sections">
         {tabs.map((t) => {
-          const Icon = t.icon;
           const on = t.id === active;
           return (
             <button
@@ -71,13 +69,13 @@ export default function AdminView() {
               aria-current={on ? "page" : undefined}
               onClick={() => router.replace(`/admin?tab=${t.id}`)}
             >
-              <Icon size={15} aria-hidden="true" />
               {t.label}
               {t.id === "issues" && !!openReports && <span className={styles.count}>{openReports}</span>}
             </button>
           );
         })}
       </nav>
+      </header>
 
       {active === "overview" && <OverviewSection isOwner={isOwner} />}
       {active === "growth" && <GrowthSection />}

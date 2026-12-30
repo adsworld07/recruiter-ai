@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * The role's function (J2 closed list). The Twin compares every candidate's
+ * The role's function (J2 closed list). The assistant compares every candidate's
  * background with it, so a role without one can never recommend anyone. The
- * Twin proposes it while reading the role; the recruiter can always correct it,
- * and must decide it before publishing if the Twin could not.
+ * Assistant proposes it while reading the role; the recruiter can always correct it,
+ * and must decide it before publishing if the assistant could not.
  */
 
 import { useId, useState } from "react";
@@ -83,7 +83,7 @@ export function RoleFunctionPicker({
           ))}
           <option value={NO_SINGLE_FUNCTION}>No single function (I&apos;ll judge backgrounds myself)</option>
         </Select>
-        <p id={hintId} style={{ margin: 0, fontSize: "13px", color: "var(--color-text-tertiary)", lineHeight: 1.5 }}>
+        <p id={hintId} style={{ margin: 0, fontSize: "13px", color: "var(--text-3)", lineHeight: 1.5 }}>
           {decided ? who : "Choose one before publishing."} A different background never rules anyone out.
         </p>
         {dirty && (
@@ -94,7 +94,7 @@ export function RoleFunctionPicker({
           </div>
         )}
         {error && (
-          <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--color-danger)" }}>
+          <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--danger)" }}>
             {error}
           </p>
         )}
@@ -106,19 +106,19 @@ export function RoleFunctionPicker({
     <div
       role={tone === "attention" ? "alert" : undefined}
       style={{
-        border: `1px solid ${tone === "attention" ? "var(--color-warning-border)" : "var(--color-border)"}`,
-        background: tone === "attention" ? "var(--color-warning-subtle)" : "var(--color-surface)",
-        borderRadius: "var(--radius-lg)",
+        border: `1px solid ${tone === "attention" ? "var(--caution-edge)" : "var(--rule)"}`,
+        background: tone === "attention" ? "var(--caution-wash)" : "var(--panel)",
+        borderRadius: "var(--round-l)",
         padding: compact ? "10px 12px" : "14px 16px",
         display: "flex",
         flexDirection: "column",
         gap: "8px",
       }}
     >
-      <label htmlFor={selectId} style={{ fontWeight: 500, fontSize: "14px", color: "var(--color-text-primary)" }}>
+      <label htmlFor={selectId} style={{ fontWeight: 500, fontSize: "14px", color: "var(--text)" }}>
         What kind of work is this role?
       </label>
-      <p id={hintId} style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+      <p id={hintId} style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
         {decided ? who : "Choose one before publishing."} I compare each candidate&apos;s background with it. A
         different background never rules anyone out; it sends them to you to decide.
       </p>
@@ -148,7 +148,7 @@ export function RoleFunctionPicker({
         )}
       </div>
       {error && (
-        <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--color-danger)" }}>
+        <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--danger)" }}>
           {error}
         </p>
       )}

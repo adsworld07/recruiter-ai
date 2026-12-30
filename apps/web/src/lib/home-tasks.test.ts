@@ -77,7 +77,7 @@ describe("Home: what needs the recruiter (B-01)", () => {
 });
 
 describe("Home: who is waiting on whom", () => {
-  it("lists candidates and interviewers, never the Twin or the recruiter", () => {
+  it("lists candidates and interviewers, never the assistant or the recruiter", () => {
     const waiting = deriveWaitingOn(steps([
       person("a"),
       person("b", { who: "interviewer", kind: "feedback_due", label: "Waiting for feedback from Meera.", action: null }),

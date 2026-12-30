@@ -3,7 +3,6 @@
 import { PoweredBy } from "@/components/brand-mark";
 import { FormEvent, Fragment, useEffect, useRef, useState } from "react";
 import * as api from "@/lib/api";
-import { Texture } from "@/components/texture";
 
 import { deserializeJD } from "@/lib/jd-serializer";
 import { jobLabel } from "@/lib/job-labels";
@@ -167,7 +166,6 @@ export function PublicJobView({ job, previewMode = false }: PublicJobViewProps) 
 
   return (
     <>
-    {!previewMode && <div className="public-art" style={{ height: "120px" }}><Texture tone="stone" /></div>}
     <Root className={`job${previewMode ? " job--preview" : ""}`}>
       <div className="job-head">
         {/* D31: someone arriving from LinkedIn or a forwarded link sees who is hiring first. */}
@@ -301,7 +299,7 @@ export function PublicJobView({ job, previewMode = false }: PublicJobViewProps) 
                     className="form-input"
                   />
                   {shortPhone && (
-                    <span id="phoneHint" role="status" style={{ fontSize: "13px", color: "var(--color-warning)" }}>
+                    <span id="phoneHint" role="status" style={{ fontSize: "13px", color: "var(--caution)" }}>
                       This looks too short. Please check it.
                     </span>
                   )}
@@ -334,7 +332,7 @@ export function PublicJobView({ job, previewMode = false }: PublicJobViewProps) 
                           >
                             <span>
                               {field.label || `Question ${idx + 1}`}
-                              {field.required && <span style={{ color: "var(--color-danger)", marginLeft: "4px" }}>*</span>}
+                              {field.required && <span style={{ color: "var(--danger)", marginLeft: "4px" }}>*</span>}
                             </span>
                             {field.required ? (
                               <small>Required</small>
@@ -400,13 +398,13 @@ export function PublicJobView({ job, previewMode = false }: PublicJobViewProps) 
                     Resume{resumeOptional ? " (optional)" : ""}
                   </label>
                   {resumeOptional && (
-                    <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "0 0 6px" }}>
+                    <p style={{ fontSize: "13px", color: "var(--text-2)", margin: "0 0 6px" }}>
                       {file
                         ? "We'll use the resume you're uploading now instead of the one you sent before."
                         : `We'll use the resume you sent us before${onFileLabel(onFile)}. If it has changed, upload a newer one.`}
                     </p>
                   )}
-                  <div id="resume-restrictions" style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginBottom: "8px" }}>
+                  <div id="resume-restrictions" style={{ fontSize: "12px", color: "var(--text-3)", marginBottom: "8px" }}>
                     PDF or DOCX, up to 10 MB
                   </div>
                   <div 
@@ -430,14 +428,14 @@ export function PublicJobView({ job, previewMode = false }: PublicJobViewProps) 
                   >
                     {file ? (
                       <div>
-                        <div style={{ fontWeight: 500, color: "var(--color-text-primary)", fontSize: "14px" }}>{file.name}</div>
-                        <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "4px" }}>
+                        <div style={{ fontWeight: 500, color: "var(--text)", fontSize: "14px" }}>{file.name}</div>
+                        <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "4px" }}>
                           {(file.size / (1024 * 1024)).toFixed(2)} MB • Click or press Enter to change file
                         </div>
                       </div>
                     ) : (
                       <div>
-                        <div style={{ color: "var(--color-text-primary)", fontSize: "14px", fontWeight: 500 }}>
+                        <div style={{ color: "var(--text)", fontSize: "14px", fontWeight: 500 }}>
                           {resumeOptional ? "Upload a newer resume" : "Choose a resume or drop it here"}
                         </div>
                                               </div>
@@ -474,7 +472,7 @@ export function PublicJobView({ job, previewMode = false }: PublicJobViewProps) 
         )}
       </div>
     </Root>
-    {!previewMode && <div className="public-footer"><PoweredBy /></div>}
+    {!previewMode && <footer className="public-footer"><PoweredBy /></footer>}
     </>
   );
 }

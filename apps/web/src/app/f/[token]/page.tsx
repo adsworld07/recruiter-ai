@@ -3,12 +3,12 @@
 /**
  * D31: feedback from an interviewer outside the workspace. The link was emailed
  * by a recruiter; it works once and for 14 days. The interviewer sees only the
- * candidate's name, the role and its requirements: nothing the Twin concluded.
+ * candidate's name, the role and its requirements: nothing the assistant concluded.
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { PublicArt, PublicFooter, PublicHeader } from '@/components/public-frame';
+import { PublicFooter, PublicHeader } from '@/components/public-frame';
 import { PublicLinkGone } from '@/components/public-link-gone';
 import { interviewName } from '@/lib/interview-type';
 import * as sapi from '@/lib/sourcing-api';
@@ -102,13 +102,12 @@ export default function OutsideFeedbackPage() {
   return (
     <div className="public-page">
       <PublicHeader organization={data.organization_name} />
-      <PublicArt />
       <main className="public-main">
         <div>
           {closed ? (
             <div role="status">
               <h1>{done ? 'Thank you' : data.heading || 'Nothing to do here'}</h1>
-              <p style={{ color: 'var(--text-secondary)', margin: 0 }}>{done || data.message}</p>
+              <p style={{ color: 'var(--text-2)', margin: 0 }}>{done || data.message}</p>
             </div>
           ) : data.stage === 'before' ? (
             <Prepare data={data} />
@@ -136,7 +135,7 @@ export default function OutsideFeedbackPage() {
                       <div style={{ fontWeight: 500, marginBottom: '6px' }}>
                         {r.name}
                         {r.importance === 'must_have' && (
-                          <span style={{ fontWeight: 400, fontSize: '13px', color: 'var(--text-secondary)' }}> · must-have</span>
+                          <span style={{ fontWeight: 400, fontSize: '13px', color: 'var(--text-2)' }}> · must-have</span>
                         )}
                       </div>
                       <div role="radiogroup" aria-label={`Rating for ${r.name}`} style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -157,7 +156,7 @@ export default function OutsideFeedbackPage() {
                             </button>
                           );
                         })}
-                        <span style={{ alignSelf: 'center', fontSize: '13px', color: 'var(--text-secondary)' }}>
+                        <span style={{ alignSelf: 'center', fontSize: '13px', color: 'var(--text-2)' }}>
                           Leave blank if it didn&apos;t come up
                         </span>
                       </div>
@@ -201,16 +200,16 @@ export default function OutsideFeedbackPage() {
                 <textarea className="form-input" rows={2} value={comments} maxLength={5000} onChange={(e) => setComments(e.target.value)} style={{ width: '100%' }} />
               </label>
 
-              {error && <div role="alert" style={{ color: 'var(--color-danger)', margin: '8px 0' }}>{error}</div>}
+              {error && <div role="alert" style={{ color: 'var(--danger)', margin: '8px 0' }}>{error}</div>}
               {!recommendation && (
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '0 0 8px' }}>
+                <p style={{ fontSize: '13px', color: 'var(--text-2)', margin: '0 0 8px' }}>
                   Choose an overall recommendation to send.
                 </p>
               )}
               <button type="submit" className="btn btn-primary btn-lg" disabled={busy || !recommendation || !hasContent}>
                 {busy ? 'Sending…' : 'Send feedback'}
               </button>
-              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '12px 0 0' }}>
+              <p style={{ fontSize: '13px', color: 'var(--text-2)', margin: '12px 0 0' }}>
                 You can send this once. Treat what you saw about the candidate as confidential to the hiring team.
               </p>
             </form>
@@ -261,13 +260,13 @@ function Prepare({ data }: { data: sapi.PublicFeedbackView }) {
             {data.questions.map((q) => (
               <li key={q.ask} style={{ marginBottom: '10px' }}>
                 <div>{q.ask}</div>
-                <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>{q.why}</div>
+                <div style={{ fontSize: '13px', color: 'var(--text-2)' }}>{q.why}</div>
               </li>
             ))}
           </ul>
         </>
       )}
-      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '18px 0 0' }}>
+      <p style={{ fontSize: '13px', color: 'var(--text-2)', margin: '18px 0 0' }}>
         Hi {firstName(data.reviewer_name)}. After the interview, this same link is where you leave your feedback.
       </p>
     </div>

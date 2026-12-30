@@ -103,9 +103,9 @@ describe("CandidateActionBar", () => {
     fireEvent.change(screen.getByLabelText(/Why\?/), { target: { value: "Needs more Go" } });
     fireEvent.click(screen.getByRole("button", { name: /Confirm/ }));
     await screen.findByRole("dialog", { name: "Also tell Asha?" });
-    // The Twin's line, led by its glyph (D59).
-    expect((screen.getByText(/^I drafted a kind note for Asha\./)).parentElement!.querySelector(".twin-glyph")).not.toBeNull();
-    expect((screen.getByText(/^I drafted a kind note for Asha\./)).parentElement).toHaveClass("twin-line");
+    // The assistant's line, led by its glyph.
+    expect((screen.getByText(/^I drafted a kind note for Asha\./)).parentElement!.querySelector(".assistant-glyph")).not.toBeNull();
+    expect((screen.getByText(/^I drafted a kind note for Asha\./)).parentElement).toHaveClass("assistant-line");
     fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Hi Asha, thank you." } });
     fireEvent.click(screen.getByRole("button", { name: /^Send to Asha/ }));
     await waitFor(() =>

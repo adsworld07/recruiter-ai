@@ -13,7 +13,7 @@ import * as api from "@/lib/api";
 import { deliveryNote } from "@/lib/delivery-note";
 import { aroundSignOff } from "@/lib/sign-off";
 import { LiveEmailPreview } from "@/components/email-preview";
-import { TwinGlyph } from "@/components/twin-glyph";
+import { AssistantGlyph } from "@/components/assistant-glyph";
 import { BrandLabel } from "@/components/ui/brand-logo";
 import { firstName } from "@/lib/first-name";
 
@@ -34,19 +34,19 @@ const inASentence = (kind: api.MessageKind) =>
   kind === "role_closed" ? "email about the role closing" : kind === "acknowledgement" ? "reply to their application" : KIND_LABEL[kind].toLowerCase();
 
 export const DELIVERY_COPY: Record<api.MessageDeliveryState, { label: string; tone: string }> = {
-  draft: { label: "Draft. Nothing has been sent.", tone: "var(--color-warning)" },
-  scheduled: { label: "Approved. It goes out at the right time, not now.", tone: "var(--color-text-secondary)" },
-  queued: { label: "Approved and queued for sending.", tone: "var(--color-text-secondary)" },
-  approved_not_sent: { label: "Approved, not sent yet.", tone: "var(--color-warning)" },
-  sending: { label: "Sending…", tone: "var(--color-text-secondary)" },
+  draft: { label: "Draft. Nothing has been sent.", tone: "var(--caution)" },
+  scheduled: { label: "Approved. It goes out at the right time, not now.", tone: "var(--text-2)" },
+  queued: { label: "Approved and queued for sending.", tone: "var(--text-2)" },
+  approved_not_sent: { label: "Approved, not sent yet.", tone: "var(--caution)" },
+  sending: { label: "Sending…", tone: "var(--text-2)" },
   unconfirmed: {
     label: "Delivery unconfirmed. It is not known whether the candidate received this email.",
-    tone: "var(--color-danger)",
+    tone: "var(--danger)",
   },
-  sent: { label: "Sent to the candidate.", tone: "var(--color-success)" },
-  not_sent: { label: "Not sent.", tone: "var(--color-danger)" },
-  bounced: { label: "Bounced. It never reached them.", tone: "var(--color-danger)" },
-  cancelled: { label: "Cancelled. Nothing was sent.", tone: "var(--color-text-secondary)" },
+  sent: { label: "Sent to the candidate.", tone: "var(--shown)" },
+  not_sent: { label: "Not sent.", tone: "var(--danger)" },
+  bounced: { label: "Bounced. It never reached them.", tone: "var(--danger)" },
+  cancelled: { label: "Cancelled. Nothing was sent.", tone: "var(--text-2)" },
 };
 
 export const TRANSIENT: api.MessageDeliveryState[] = ["queued", "sending"];
@@ -57,29 +57,29 @@ export const btn = (primary: boolean, danger = false): React.CSSProperties => ({
   gap: "6px",
   height: "32px",
   padding: "0 12px",
-  borderRadius: "var(--radius-md)",
+  borderRadius: "var(--round)",
   fontSize: "13px",
   fontWeight: 500,
   cursor: "pointer",
   whiteSpace: "nowrap",
-  border: primary ? "1px solid var(--color-accent)" : "1px solid var(--color-border-strong)",
-  background: primary ? "var(--color-accent)" : "var(--color-surface)",
-  color: primary ? "var(--color-accent-foreground)" : danger ? "var(--color-danger)" : "var(--color-text-primary)",
+  border: primary ? "1px solid var(--action)" : "1px solid var(--rule-2)",
+  background: primary ? "var(--action)" : "var(--panel)",
+  color: primary ? "var(--on-action)" : danger ? "var(--danger)" : "var(--text)",
 });
 
 export const card: React.CSSProperties = {
-  border: "1px solid var(--color-border)",
-  borderRadius: "var(--radius-lg)",
+  border: "1px solid var(--rule)",
+  borderRadius: "var(--round-l)",
   padding: "20px",
   marginBottom: "12px",
-  background: "var(--color-surface)",
+  background: "var(--panel)",
 };
 
 const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: "13px",
   fontWeight: 500,
-  color: "var(--color-text-secondary)",
+  color: "var(--text-2)",
   marginBottom: "4px",
 };
 
@@ -87,10 +87,10 @@ export const inputStyle: React.CSSProperties = {
   width: "100%",
   fontSize: "14px",
   padding: "8px 10px",
-  borderRadius: "var(--radius-md)",
-  border: "1px solid var(--color-border-input)",
-  background: "var(--color-surface)",
-  color: "var(--color-text-primary)",
+  borderRadius: "var(--round)",
+  border: "1px solid var(--rule-field)",
+  background: "var(--panel)",
+  color: "var(--text)",
   fontFamily: "inherit",
 };
 
@@ -110,8 +110,8 @@ export function when(iso: string | null): string {
   return `${date}, ${time}`;
 }
 
-/** Kinds the Twin drafts from the role and the stage; a "general" email may be the recruiter's own words. */
-const TWIN_DRAFTS: api.MessageKind[] = [
+/** Kinds the assistant drafts from the role and the stage; a "general" email may be the recruiter's own words. */
+const ASSISTANT_DRAFTS: api.MessageKind[] = [
   "rejection", "interview_invitation", "interview_cancellation", "apply_invitation",
   "interview_confirmation", "interview_reminder", "acknowledgement", "role_closed",
 ];
@@ -197,8 +197,8 @@ export function MessageCard({
   return (
     <article aria-label={KIND_LABEL[message.kind]} data-testid="candidate-message" style={card}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
-        <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--color-text-primary)" }}>{KIND_LABEL[message.kind]}</div>
-        <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)" }}>
+        <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--text)" }}>{KIND_LABEL[message.kind]}</div>
+        <div style={{ fontSize: "12px", color: "var(--text-3)" }}>
           {message.sent_at ? `Sent ${when(message.sent_at)}` : message.created_at ? `Drafted ${when(message.created_at)}` : ""}
         </div>
       </div>
@@ -209,9 +209,9 @@ export function MessageCard({
           : ""}
       </div>
 
-      {message.delivery_state === "draft" && TWIN_DRAFTS.includes(message.kind) && (
-        <p className="twin-line twin-did" style={{ fontSize: "14px", margin: "0 0 12px" }}>
-          <TwinGlyph />
+      {message.delivery_state === "draft" && ASSISTANT_DRAFTS.includes(message.kind) && (
+        <p className="assistant-line assistant-did" style={{ fontSize: "14px", margin: "0 0 12px" }}>
+          <AssistantGlyph />
           <span>I drafted this {inASentence(message.kind)} for {recipientWord(message)}. Read it, change anything, then approve. Nothing is sent until you do.</span>
         </p>
       )}
@@ -253,7 +253,7 @@ export function MessageCard({
       {message.fixed_block && (
         <div style={{ marginTop: "10px" }}>
           <span style={labelStyle}>Added by Recruiter AI {signOff ? "above your sign-off" : "below your message"} (not editable)</span>
-          <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", color: "var(--color-text-secondary)", background: "var(--color-surface-sunken)", padding: "8px 10px", borderRadius: "var(--radius-md)" }}>
+          <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", color: "var(--text-2)", background: "var(--well)", padding: "8px 10px", borderRadius: "var(--round)" }}>
             {message.fixed_block}
             {message.kind === "interview_invitation" ? "\n[Link for the candidate to choose a time]" : ""}
             {message.kind === "apply_invitation" ? "\n[Link to view the role and apply]" : ""}
@@ -262,7 +262,7 @@ export function MessageCard({
         </div>
       )}
       {message.kind === "general" && message.delivery_state === "sent" && (
-        <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginTop: "8px" }}>
+        <div style={{ fontSize: "13px", color: "var(--text-2)", marginTop: "8px" }}>
           Their reply comes to {message.reply_to || "your own inbox"}, not to this page. To keep it here, tell me what they said, or add a note under Interviews.
         </div>
       )}
@@ -272,11 +272,11 @@ export function MessageCard({
         </div>
       )}
       {deliveryNote(message.error_detail) && (
-        <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginTop: "8px" }}>{deliveryNote(message.error_detail)}</div>
+        <div style={{ fontSize: "13px", color: "var(--text-2)", marginTop: "8px" }}>{deliveryNote(message.error_detail)}</div>
       )}
 
       {confirming && (
-        <div role="group" aria-label="Confirm sending" style={{ marginTop: "12px", padding: "10px 12px", borderRadius: "var(--radius-md)", border: "1px solid var(--color-accent)", background: "var(--color-surface-sunken)", fontSize: "13px" }}>
+        <div role="group" aria-label="Confirm sending" style={{ marginTop: "12px", padding: "10px 12px", borderRadius: "var(--round)", border: "1px solid var(--action)", background: "var(--well)", fontSize: "13px" }}>
           This sends the exact message above to <strong>{message.recipient_email}</strong>. A sent email cannot be recalled.
           <div style={{ display: "flex", gap: "8px", marginTop: "8px", flexWrap: "wrap" }}>
             <button
@@ -349,12 +349,12 @@ export function MessageCard({
         )}
       </div>
       {message.can_edit && dirty && message.approved_at && (
-        <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "6px" }}>
+        <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "6px" }}>
           Your changes clear the earlier approval.
         </div>
       )}
       {note && (
-        <div role="status" style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginTop: "8px" }}>
+        <div role="status" style={{ fontSize: "13px", color: "var(--text-2)", marginTop: "8px" }}>
           {note}
         </div>
       )}

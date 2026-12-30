@@ -3,7 +3,7 @@
 /**
  * S4 (D21): add candidates from a spreadsheet. Choose a CSV or Excel file (D31:
  * also Naukri Resdex, LinkedIn Recruiter, Greenhouse and Indeed exports), check which column
- * holds what (the Twin suggests a mapping from the header names), import. Each
+ * holds what (the assistant suggests a mapping from the header names), import. Each
  * row stands alone: bad rows come back with their row number and the reason.
  * Nobody is contacted; each person is read from what their row says.
  */
@@ -87,7 +87,7 @@ export function CsvImportPanel({
           {result.reading > 0 && `I'm reading ${result.reading === 1 ? "their profile" : "their profiles"} now.`}
         </p>
         {result.already_on_role > 0 && (
-          <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
             {result.already_on_role} {result.already_on_role === 1 ? "was" : "were"} already on this role. Nobody was added twice.
           </p>
         )}
@@ -97,7 +97,7 @@ export function CsvImportPanel({
           </ul>
         )}
         {result.truncated && (
-          <p style={{ margin: 0, fontSize: "13px", color: "var(--color-warning)" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "var(--caution)" }}>
             Only the first {preview?.max_rows ?? 1000} rows were read. Import the rest as a separate file.
           </p>
         )}
@@ -126,7 +126,7 @@ export function CsvImportPanel({
 
   const renderField = (f: api.CsvPreviewOut["fields"][number]) => (
     <label key={f.key} style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px" }}>
-      <span style={{ fontWeight: 500, color: "var(--color-text-secondary)" }}>{f.label}</span>
+      <span style={{ fontWeight: 500, color: "var(--text-2)" }}>{f.label}</span>
       <select
         className="form-input"
         value={mapping[f.key] ?? NOT_IN_FILE}
@@ -165,7 +165,7 @@ export function CsvImportPanel({
     <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
       {preview && file ? (
         <div className="hw-file-row">
-          <FileSpreadsheet size={16} aria-hidden style={{ color: "var(--color-text-tertiary)", flexShrink: 0 }} />
+          <FileSpreadsheet size={16} aria-hidden style={{ color: "var(--text-3)", flexShrink: 0 }} />
           <span className="hw-file-row-name">{file.name}</span>
           <span className="hw-file-row-meta">
             {preview.row_count} {preview.row_count === 1 ? "row" : "rows"}
@@ -176,11 +176,11 @@ export function CsvImportPanel({
         </div>
       ) : (
         <label htmlFor={inputId} className="hw-dropzone" style={{ display: "block", cursor: "pointer" }}>
-          <FileSpreadsheet size={28} style={{ margin: "0 auto 10px", color: "var(--color-text-tertiary)" }} aria-hidden />
-          <div style={{ fontWeight: 500, fontSize: "14px", color: "var(--color-text-primary)" }}>
+          <FileSpreadsheet size={28} style={{ margin: "0 auto 10px", color: "var(--text-3)" }} aria-hidden />
+          <div style={{ fontWeight: 500, fontSize: "14px", color: "var(--text)" }}>
             {file ? file.name : "Choose a spreadsheet"}
           </div>
-          <div style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginTop: "4px" }}>
+          <div style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "4px" }}>
             CSV or Excel, one person per row. Exports from Naukri, LinkedIn Recruiter, Greenhouse and Indeed work as
             they are. No one is contacted.
           </div>
@@ -200,14 +200,14 @@ export function CsvImportPanel({
 
       {busy && !preview && <p style={{ margin: 0, fontSize: "13px" }}>Reading the file…</p>}
       {error && (
-        <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--color-danger)" }}>
+        <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--danger)" }}>
           {error}
         </p>
       )}
 
       {preview && (
         <>
-          <p style={{ margin: 0, fontSize: "13px", color: "var(--color-text-secondary)" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "var(--text-2)" }}>
             {preview.detected_source_label ? (
               <>
                 {brandForSource(preview.detected_source) && (
@@ -233,7 +233,7 @@ export function CsvImportPanel({
             </details>
           )}
           {preview.sample.length > 0 && (
-            <div style={{ overflowX: "auto", border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-md)" }}>
+            <div style={{ overflowX: "auto", border: "1px solid var(--rule)", borderRadius: "var(--round)" }}>
               <table style={{ borderCollapse: "collapse", fontSize: "12px", width: "100%" }}>
                 <caption style={{ textAlign: "left", padding: "6px 8px", fontWeight: 500 }}>First rows</caption>
                 <thead>
@@ -249,7 +249,7 @@ export function CsvImportPanel({
                   {preview.sample.map((row, i) => (
                     <tr key={i}>
                       {preview.headers.map((h) => (
-                        <td key={h} style={{ padding: "4px 8px", borderTop: "1px solid var(--color-border-subtle)", whiteSpace: "nowrap" }}>
+                        <td key={h} style={{ padding: "4px 8px", borderTop: "1px solid var(--rule)", whiteSpace: "nowrap" }}>
                           {row[h]}
                         </td>
                       ))}
@@ -260,7 +260,7 @@ export function CsvImportPanel({
             </div>
           )}
           {!hasIdentity && (
-            <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--color-warning)" }}>
+            <p role="alert" style={{ margin: 0, fontSize: "13px", color: "var(--caution)" }}>
               Choose the column with each person&apos;s name or email.
             </p>
           )}

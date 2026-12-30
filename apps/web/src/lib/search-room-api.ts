@@ -1,5 +1,5 @@
 /**
- * Search Room Twin API client.
+ * Search Room Assistant API client.
  *
  * Uses the same proxy pattern as the rest of the V2 API client.
  */
@@ -9,8 +9,8 @@ import type {
   ChatResponse,
   ConversationDetail,
   ConversationSummary,
-  TwinStreamEvent,
-} from "@/components/search-room-twin/types";
+  AssistantStreamEvent,
+} from "@/components/search-room-assistant/types";
 
 import { apiFetch, failureMessage } from "./api";
 
@@ -36,7 +36,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
 /* ── Chat ──────────────────────────────────────────────── */
 
-export function sendTwinMessage(
+export function sendAssistantMessage(
   hiringGoalId: string,
   data: { content: string; conversation_id?: string; selected_candidate_id?: string }
 ): Promise<ChatResponse> {
@@ -48,10 +48,10 @@ export function sendTwinMessage(
 
 /* ── Streaming ─────────────────────────────────────────── */
 
-export async function* streamTwinMessage(
+export async function* streamAssistantMessage(
   hiringGoalId: string,
   data: { content: string; conversation_id?: string; selected_candidate_id?: string }
-): AsyncGenerator<TwinStreamEvent> {
+): AsyncGenerator<AssistantStreamEvent> {
   const path = `/v1/hiring-goals/${hiringGoalId}/search-room/twin/chat/stream`;
   const res = await apiFetch(
     path,
@@ -141,7 +141,7 @@ export async function* streamTwinMessage(
 
 /* ── Feedback on one answer (chat audit 2.2) ───────────── */
 
-export function rateTwinAnswer(
+export function rateAssistantAnswer(
   hiringGoalId: string,
   messageId: string,
   rating: AnswerRating,

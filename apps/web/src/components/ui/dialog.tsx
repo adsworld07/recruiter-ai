@@ -64,32 +64,26 @@ export function ConfirmDialog({
       <div
         ref={dialogRef}
         style={{
-          background: "var(--color-surface)",
-          border: "1px solid var(--color-border-subtle)",
-          borderRadius: "var(--radius-lg, 8px)",
+          background: "var(--panel)",
+          borderRadius: "var(--round-l, 8px)",
           padding: "24px",
           maxWidth: "440px",
           width: "100%",
-          boxShadow: "var(--shadow-lg)",
+          boxShadow: "var(--lift-3)",
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3
+        <h2
           id="confirm-dialog-title"
-          style={{
-            fontSize: "16px",
-            fontWeight: 500,
-            color: "var(--color-text-primary)",
-            marginBottom: "8px",
-          }}
+          style={{ fontSize: "17px", marginBottom: "8px" }}
         >
           {title}
-        </h3>
+        </h2>
         <p
           id="confirm-dialog-desc"
           style={{
             fontSize: "14px",
-            color: "var(--color-text-secondary)",
+            color: "var(--text-2)",
             lineHeight: 1.5,
             marginBottom: "24px",
           }}

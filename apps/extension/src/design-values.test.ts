@@ -1,4 +1,4 @@
-/** The extension is part of the product, so its colours, corners and motion are the web app's (D87). */
+/** The extension is part of the product, so its colours, corners and motion are the web app's. */
 import { readFileSync } from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
@@ -7,8 +7,9 @@ const read = (p: string) => readFileSync(path.join(__dirname, p), "utf8");
 const values = (css: string) =>
   Object.fromEntries([...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/^\s*--([\w-]+):\s*([^;]+);/gm)].map(([, name, value]) => [name, value.trim()]));
 
-const SHARED = ["paper", "paper-2", "paper-3", "card", "ink", "ink-2", "ink-mid", "ink-3", "line", "line-strong", "line-field",
-  "night", "on-night", "on-night-2", "on-night-line", "green", "amber", "amber-tint", "red", "red-tint", "r-1", "r-2", "ease-soft", "dur-1"];
+const SHARED = ["ground", "panel", "panel-hover", "well", "text", "text-2", "text-3", "text-off", "rule", "rule-2", "rule-field",
+  "action", "action-2", "action-wash", "action-edge", "on-action", "shown", "caution", "caution-wash", "danger", "danger-wash", "marker-line",
+  "field-ring", "round-s", "round", "round-l", "quick", "ease"];
 const web = read("../../web/src/app/globals.css");
 const app = values(web.slice(web.indexOf(":root")).split("\n}")[0]);
 

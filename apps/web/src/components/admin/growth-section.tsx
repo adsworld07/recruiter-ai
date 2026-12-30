@@ -10,7 +10,7 @@ import styles from "./admin.module.css";
 
 const SERIES = [
   { key: "new_workspaces", title: "New workspaces", hint: "Sign-ups that created a workspace" },
-  { key: "active_workspaces", title: "Active workspaces", hint: "Created a role, received a candidate, or the Twin worked for them" },
+  { key: "active_workspaces", title: "Active workspaces", hint: "Created a role, received a candidate, or the assistant worked for them" },
   { key: "new_people", title: "New people", hint: "Accounts created, including invited teammates" },
   { key: "roles_created", title: "Roles created", hint: "Hiring goals started" },
   { key: "candidates_added", title: "Candidates added", hint: "Applications, uploads, imports and rediscoveries" },

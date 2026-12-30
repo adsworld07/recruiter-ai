@@ -11,7 +11,7 @@ export default function SettingsPage() {
       <Suspense
         fallback={
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "100px 0" }}>
-            <Loader2 size={24} style={{ animation: "spin 1s linear infinite", color: "var(--color-text-tertiary)" }} />
+            <Loader2 size={24} style={{ animation: "spin 1s linear infinite", color: "var(--text-3)" }} />
           </div>
         }
       >

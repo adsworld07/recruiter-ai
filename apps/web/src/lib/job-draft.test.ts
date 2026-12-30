@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { PublicJobDraftResult } from "@/lib/api";
-import { describeChanges, EMPTY_DRAFT, notCheckedNote, withTwinText, type JobDraft } from "./job-draft";
+import { describeChanges, EMPTY_DRAFT, notCheckedNote, withAssistantText, type JobDraft } from "./job-draft";
 
-/** Recruiter run 2, 4 and 12: what I told the Twin about place and pay reaches
+/** Recruiter run 2, 4 and 12: what I told the assistant about place and pay reaches
  * the fields, never over something I typed there that I haven't mentioned since. */
 const written = {
   title: "Account Executive", about_role: "", why_this_role: "", company_context: "", responsibilities: [], qualifications: [],
@@ -11,20 +11,20 @@ const written = {
 const filled: JobDraft = { ...EMPTY_DRAFT, title: "Account Executive", location: "London", workMode: "onsite", pay: "60-75k plus car" };
 const said = { location: "London", workMode: "hybrid", employmentType: "", pay: "£60-75k" };
 
-describe("withTwinText", () => {
+describe("withAssistantText", () => {
   it("what the newest message says replaces the field; the rest stands", () => {
-    const after = withTwinText(filled, said, written, ["work_mode"]);
+    const after = withAssistantText(filled, said, written, ["work_mode"]);
     expect(after.workMode).toBe("hybrid");
     expect(after.pay).toBe("60-75k plus car");
-    expect(withTwinText(filled, said, written, ["pay"]).pay).toBe("£60-75k");
+    expect(withAssistantText(filled, said, written, ["pay"]).pay).toBe("£60-75k");
   });
 
   it("a fact that could not be read never empties a field", () => {
-    expect(withTwinText(filled, { ...said, pay: "" }, written, ["pay"]).pay).toBe("60-75k plus car");
+    expect(withAssistantText(filled, { ...said, pay: "" }, written, ["pay"]).pay).toBe("60-75k plus car");
   });
 
   it("the changes name the fields too", () => {
-    const after = withTwinText(filled, said, written, ["work_mode", "pay"]);
+    const after = withAssistantText(filled, said, written, ["work_mode", "pay"]);
     expect(describeChanges(filled, after)).toEqual([
       { section: "workMode", label: "Work mode", detail: "Updated" },
       { section: "pay", label: "Pay", detail: 'Changed to "£60-75k"' },

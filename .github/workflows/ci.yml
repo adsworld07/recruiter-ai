@@ -29,6 +29,16 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      # tests/test_worker_health.py checks the worker's sign of life in a real Redis.
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
       RECRUITER_AI_TEST_DATABASE_URL: postgresql+asyncpg://recruiter_ai:recruiter_ai_ci@127.0.0.1:5432/recruiter_ai_test
       # Code paths that read settings directly must also resolve to the CI database.

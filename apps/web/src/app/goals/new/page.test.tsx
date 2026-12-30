@@ -12,7 +12,7 @@ vi.mock("@/components/app-shell", () => ({ default: ({ children }: { children: R
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ showToast: vi.fn() }) }));
 vi.mock("@/lib/api", async (original) => ({
   ...(await original<typeof import("@/lib/api")>()),
-  getHiringGoal: vi.fn(), getMessages: vi.fn(), getIdealCandidate: vi.fn(), generatePublicJobDraft: vi.fn(), savePublicJobDraft: vi.fn(), chatWithTwin: vi.fn(),
+  getHiringGoal: vi.fn(), getMessages: vi.fn(), getIdealCandidate: vi.fn(), generatePublicJobDraft: vi.fn(), savePublicJobDraft: vi.fn(), chatWithAssistant: vi.fn(),
   editCharacteristic: vi.fn(), confirmIdealCandidate: vi.fn(), publishPublicJob: vi.fn(), editPublicJob: vi.fn(), getAcknowledgement: vi.fn(),
 }));
 
@@ -113,7 +113,7 @@ describe("Opening a role", () => {
     vi.mocked(api.getIdealCandidate).mockResolvedValue({ id: "i1", version: 1, status: "draft", narrative: null, characteristics: [
       { id: "c1", stable_id: "s1", name: "Python", description: "Python services", importance: "must_have", why_it_matters: null, source: "explicit" },
     ] } as never);
-    vi.mocked(api.chatWithTwin).mockResolvedValue(confirmed);
+    vi.mocked(api.chatWithAssistant).mockResolvedValue(confirmed);
     vi.mocked(api.generatePublicJobDraft).mockResolvedValue({
       title: "Platform lead", about_role: "Run the platform for our client.", why_this_role: "", company_context: "",
       responsibilities: [], qualifications: [], skills: [], nice_to_have: [], changed_sections: ["about_role"],
@@ -122,8 +122,8 @@ describe("Opening a role", () => {
     render(<NewGoalPage />);
     await screen.findByText("Read the job description");
     expect(api.generatePublicJobDraft).not.toHaveBeenCalled(); // opening the page changes nothing
-    fireEvent.change(screen.getByLabelText("Message your Twin"), { target: { value: "Say our client, not the name" } });
-    fireEvent.keyDown(screen.getByLabelText("Message your Twin"), { key: "Enter" });
+    fireEvent.change(screen.getByLabelText("Message the assistant"), { target: { value: "Say our client, not the name" } });
+    fireEvent.keyDown(screen.getByLabelText("Message the assistant"), { key: "Enter" });
     expect(await screen.findByText(/Run the platform for our client\./)).toBeInTheDocument();
     expect(api.editPublicJob).toHaveBeenCalledTimes(1);
     expect(api.savePublicJobDraft).not.toHaveBeenCalled(); // that one is only for a page not confirmed yet
@@ -194,7 +194,7 @@ describe("Opening a role", () => {
     const { container } = render(<NewGoalPage />);
     await screen.findByLabelText("Location");
     // Opened on an existing role, the composer does not steal focus.
-    expect(screen.getByLabelText("Message your Twin")).not.toHaveFocus();
+    expect(screen.getByLabelText("Message the assistant")).not.toHaveFocus();
     // The draft was written on this visit, so the phone view switches to it.
     await waitFor(() => expect(container.querySelector(".workspace-preview-pane")).not.toHaveClass("mobile-hidden"));
   });
@@ -203,7 +203,7 @@ describe("Opening a role", () => {
     params.delete("id");
     try {
       render(<NewGoalPage />);
-      expect(await screen.findByLabelText("Message your Twin")).toHaveFocus();
+      expect(await screen.findByLabelText("Message the assistant")).toHaveFocus();
     } finally {
       params.set("id", "g1");
     }

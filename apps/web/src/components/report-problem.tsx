@@ -2,19 +2,13 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LifeBuoy } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 import { useDialogFocus } from "@/lib/use-dialog-focus";
 import * as api from "@/lib/api";
 
 /** "Report a problem": a recruiter tells the Recruiter AI team what went wrong
  * without leaving the page. The page they were on is attached (path only). */
-export function ReportProblem({
-  className = "sidebar-nav-item",
-  collapsed = false,
-}: {
-  className?: string;
-  collapsed?: boolean;
-}) {
+export function ReportProblem({ className }: { /** A labelled button in this style; without it, an icon in the top bar. */ className?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -55,13 +49,13 @@ export function ReportProblem({
     <>
       <button
         type="button"
-        className={className}
+        className={className ?? "icon-button"}
         onClick={() => setOpen(true)}
-        aria-label={collapsed ? "Report a problem" : undefined}
-        data-tip={collapsed ? "Report a problem" : undefined}
+        aria-label={className ? undefined : "Report a problem"}
+        title={className ? undefined : "Report a problem"}
       >
-        <LifeBuoy aria-hidden="true" />
-        {!collapsed && <span>Report a problem</span>}
+        <CircleHelp size={18} aria-hidden="true" />
+        {className && <span>Report a problem</span>}
       </button>
       {open && (
         <div className="modal-backdrop report-problem-backdrop" onMouseDown={(e) => e.target === e.currentTarget && close()}>

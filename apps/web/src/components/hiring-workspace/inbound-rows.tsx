@@ -30,7 +30,7 @@ export function ForwardResumesRow({ hiringGoalId }: { hiringGoalId: string }) {
       </Row>
       {inbox.recent.length > 0 && (
         <li>
-          <ul aria-label="Recently forwarded" style={{ listStyle: "none", margin: 0, padding: "0 0 8px", fontSize: "12px", color: "var(--color-text-secondary)" }}>
+          <ul aria-label="Recently forwarded" style={{ listStyle: "none", margin: 0, padding: "0 0 8px", fontSize: "12px", color: "var(--text-2)" }}>
             {inbox.recent.slice(0, 5).map((r) => <li key={r.id}>{`${r.sender}, ${when(r.at)}: ${happened(r)}`}</li>)}
           </ul>
         </li>

@@ -1,5 +1,5 @@
 /**
- * D60 (proposed): the one way an external product's logo appears in Recruiter AI.
+ * The one way an external product's logo appears in Recruiter AI.
  *
  *   <BrandLabel brand="github" />                    logo + "GitHub" (the usual case)
  *   <BrandLogo brand="github" />                     logo only, beside a name printed elsewhere: aria-hidden

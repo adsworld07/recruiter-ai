@@ -7,8 +7,8 @@ import {
   hasNonterminalCandidates,
 } from "./use-candidate-status-polling";
 import { CandidatesTab } from "@/components/hiring-workspace/candidates-tab";
-import { SourcingRunSummaryBlock } from "@/components/search-room-twin/blocks/sourcing-run-summary-block";
-import type { SourcingRunSummaryBlock as SourcingRunSummaryBlockType } from "@/components/search-room-twin/types";
+import { SourcingRunSummaryBlock } from "@/components/search-room-assistant/blocks/sourcing-run-summary-block";
+import type { SourcingRunSummaryBlock as SourcingRunSummaryBlockType } from "@/components/search-room-assistant/types";
 import { toCanonical, CanonicalCandidate } from "@/lib/canonical-state";
 import * as api from "@/lib/api";
 

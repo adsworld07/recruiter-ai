@@ -1,12 +1,12 @@
 "use client";
 
 import AppShell from "@/components/app-shell";
-import { AttentionPill, RoleStatusBadge, roleMeta } from "@/components/role-status";
+import { RolesTable } from "@/components/roles-table";
 import * as api from "@/lib/api";
 import { deriveRolesList } from "@/lib/home-tasks";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, ChevronRight, Plus, RefreshCw, Search } from "lucide-react";
+import { AlertCircle, Plus, RefreshCw, Search } from "lucide-react";
 
 type Filter = "all" | "live" | "draft" | "closed";
 
@@ -15,10 +15,10 @@ function relativeDate(iso?: string | null): string | null {
   const then = new Date(iso).getTime();
   if (Number.isNaN(then)) return null;
   const days = Math.floor((Date.now() - then) / 86_400_000);
-  if (days <= 0) return "Updated today";
-  if (days === 1) return "Updated yesterday";
-  if (days < 30) return `Updated ${days} days ago`;
-  return `Updated ${new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
+  if (days <= 0) return "Today";
+  if (days === 1) return "Yesterday";
+  if (days < 30) return `${days} days ago`;
+  return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
 export default function RolesPage() {
@@ -76,12 +76,6 @@ export default function RolesPage() {
             <h1>Roles</h1>
             <p className="page-subtitle">Every role you are hiring for. Roles that need you are listed first.</p>
           </div>
-          <div className="page-header-actions new-role-action" hidden={!loading && !error && roles.length === 0}>
-            <Link href="/goals/new" className="btn btn-primary">
-              <Plus size={16} aria-hidden="true" />
-              New role
-            </Link>
-          </div>
         </header>
 
         {error && (
@@ -104,7 +98,7 @@ export default function RolesPage() {
         ) : error ? null : roles.length === 0 ? (
           <div className="empty-panel">
             <h2>No roles yet</h2>
-            <p>Describe who you are hiring and your Twin drafts the job description and what to look for.</p>
+            <p>Describe who you are hiring and the assistant drafts the job description and what to look for.</p>
             <Link href="/goals/new" className="btn btn-primary">
               <Plus size={16} aria-hidden="true" /> Create your first role
             </Link>
@@ -138,32 +132,7 @@ export default function RolesPage() {
                 <p>Try a different search, or another filter.</p>
               </div>
             ) : (
-              <div className="list-card">
-                {visible.map((role) => {
-                  const updated = relativeDate(role.updatedAt);
-                  return (
-                    <Link key={role.id} href={role.actionHref} className="list-row">
-                      <div className="list-row-main">
-                        <h2 className="list-row-title">{role.title}</h2>
-                        <span className="list-row-meta">
-                          {roleMeta(role).map((part, i) => (
-                            <span key={part} className={i > 0 ? "dot" : undefined}>{part}</span>
-                          ))}
-                          {updated && <span className="dot">{updated}</span>}
-                        </span>
-                        {(signals[role.id]?.health ?? signals[role.id]?.suggestion) && (
-                          <span className="list-row-meta">{(signals[role.id].health ?? signals[role.id].suggestion)!.text}</span>
-                        )}
-                      </div>
-                      <div className="list-row-side">
-                        <AttentionPill count={role.attentionCount} />
-                        <RoleStatusBadge role={role} />
-                        <ChevronRight size={16} className="list-row-chevron" aria-hidden="true" />
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
+              <RolesTable roles={visible} signals={signals} heading="h2" updated={(r) => relativeDate(r.updatedAt)} />
             )}
           </>
         )}

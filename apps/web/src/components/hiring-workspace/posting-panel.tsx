@@ -63,7 +63,7 @@ function Draft({
           <button
             type="button"
             onClick={() => onChange(original)}
-            style={{ background: "none", border: "none", padding: 0, fontSize: "12px", color: "var(--color-text-secondary)", cursor: "pointer", textDecoration: "underline" }}
+            style={{ background: "none", border: "none", padding: 0, fontSize: "12px", color: "var(--text-2)", cursor: "pointer", textDecoration: "underline" }}
           >
             Undo my edits
           </button>
@@ -194,7 +194,7 @@ export function PostingPanel({ hiringGoalId, defaultOpen = false, people }: {
       {open && data.published && data.links && (
         <>
           <ul style={{ listStyle: "none", margin: "10px 0 0", padding: 0 }}>
-            <Row name="Your job link" state="Anyone with the link can apply. Your Twin reads each application.">
+            <Row name="Your job link" state="Anyone with the link can apply. The assistant reads each application.">
               <a className="hw-btn-secondary" style={linkBtn} href={data.links.direct} target="_blank" rel="noreferrer">
                 Open the page
               </a>
@@ -225,7 +225,7 @@ export function PostingPanel({ hiringGoalId, defaultOpen = false, people }: {
               <CopyButton text={data.links.linkedin} label="Copy tracked link" />
             </Row>
             {copiedFor === "linkedin" && (
-              <li role="status" style={{ fontSize: "12px", color: "var(--color-text-secondary)", padding: "0 0 8px" }}>
+              <li role="status" style={{ fontSize: "12px", color: "var(--text-2)", padding: "0 0 8px" }}>
                 The post is also copied. If LinkedIn opens with an empty box, paste it there (Ctrl+V or ⌘V).
               </li>
             )}
@@ -375,15 +375,15 @@ export function PostingPanel({ hiringGoalId, defaultOpen = false, people }: {
 
       {open && data.sources.length > 0 && (
         <div style={{ marginTop: "10px" }}>
-          <div style={{ fontSize: "12px", fontWeight: 500, color: "var(--color-text-secondary)", marginBottom: "4px" }}>
+          <div style={{ fontSize: "12px", fontWeight: 500, color: "var(--text-2)", marginBottom: "4px" }}>
             Where candidates came from
           </div>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: "6px" }}>
             {data.sources.map((s) => (
-              <li key={s.key} style={{ fontSize: "13px", color: "var(--color-text-secondary)", background: "var(--color-surface-sunken)", borderRadius: "var(--radius-full)", padding: "2px 10px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <li key={s.key} style={{ fontSize: "13px", color: "var(--text-2)", background: "var(--well)", borderRadius: "var(--round-full)", padding: "2px 10px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
                 {brandForSource(s.key) && <BrandLogo brand={brandForSource(s.key)!} />}
                 <span>
-                  <strong style={{ fontWeight: 500, color: "var(--color-text-primary)" }}>{s.count}</strong> {shortLabel(s.label)}
+                  <strong style={{ fontWeight: 500, color: "var(--text)" }}>{s.count}</strong> {shortLabel(s.label)}
                 </span>
               </li>
             ))}

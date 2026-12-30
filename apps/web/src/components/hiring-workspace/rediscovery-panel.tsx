@@ -5,6 +5,7 @@ import { useDialogFocus } from "@/lib/use-dialog-focus";
 import { X } from "lucide-react";
 import * as api from "@/lib/api";
 import { LiveEmailPreview } from "@/components/email-preview";
+import { Cited } from "@/components/cited";
 
 /**
  * S1 / D19, amended by D35: people this workspace already holds, from other
@@ -156,22 +157,22 @@ export function RediscoveryPanel({
           {loading && <p>Reading resumes already in your workspace…</p>}
 
           {error && (
-            <div role="alert" style={{ padding: "10px 12px", background: "var(--color-danger-subtle)", color: "var(--color-danger)", borderRadius: "var(--radius-md)" }}>
+            <div role="alert" style={{ padding: "10px 12px", background: "var(--danger-wash)", color: "var(--danger)", borderRadius: "var(--round)" }}>
               {error}
             </div>
           )}
 
           {result && sent !== null && (
             <div role="status">
-              <p style={{ fontWeight: 500, color: "var(--color-text-primary)" }}>
+              <p style={{ fontWeight: 500, color: "var(--text)" }}>
                 {plural(sent, "invitation", "invitations")} approved and on the way.
               </p>
-              <p style={{ color: "var(--color-text-secondary)", marginTop: 4 }}>
+              <p style={{ color: "var(--text-2)", marginTop: 4 }}>
                 When someone applies, with the resume you have or a newer one, I read it against this role and
-                the Twin carries on from there. Anyone who doesn&apos;t apply isn&apos;t contacted again about this role.
+                the assistant carries on from there. Anyone who doesn&apos;t apply isn&apos;t contacted again about this role.
               </p>
               {needEmail.length > 0 && (
-                <p style={{ color: "var(--color-text-tertiary)", marginTop: 8 }}>
+                <p style={{ color: "var(--text-3)", marginTop: 8 }}>
                   Still to invite: {needEmail.map((s) => nameOfApplication(s.application_id)).join(", ")}. Add their
                   email on their page and send from there.
                 </p>
@@ -187,55 +188,55 @@ export function RediscoveryPanel({
                 apply. Next, invite them.
               </p>
               {result.skipped.map((s) => (
-                <p key={s.candidate_id} style={{ color: "var(--color-text-tertiary)" }}>
+                <p key={s.candidate_id} style={{ color: "var(--text-3)" }}>
                   {nameOf(s.candidate_id)} was not added: {SKIP_REASONS[s.reason] ?? s.reason}.
                 </p>
               ))}
 
               {drafts && drafts.length > 0 && sample && (
                 <>
-                  <div style={{ fontWeight: 500, color: "var(--color-text-primary)", marginTop: 4 }}>
+                  <div style={{ fontWeight: 500, color: "var(--text)", marginTop: 4 }}>
                     {drafts.length === 1 ? "Invitation to send" : `Invitations to send (${drafts.length})`}
                   </div>
                   <ul aria-label="Recipients" style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 4 }}>
                     {drafts.map((d) => (
                       <li key={d.id} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
                         <span>{d.candidate_name || nameOfApplication(d.application_id)}</span>
-                        <span style={{ color: "var(--color-text-secondary)" }}>{d.recipient_email}</span>
+                        <span style={{ color: "var(--text-2)" }}>{d.recipient_email}</span>
                       </li>
                     ))}
                   </ul>
-                  <div style={{ border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-lg)", padding: 10 }}>
-                    <div style={{ fontSize: 12, color: "var(--color-text-tertiary)" }}>
+                  <div style={{ border: "1px solid var(--rule)", borderRadius: "var(--round-l)", padding: 10 }}>
+                    <div style={{ fontSize: 12, color: "var(--text-3)" }}>
                       {drafts.length === 1 ? "The email" : "Each person gets this, with their own name"}
                       {sample.from_label ? ` · From ${sample.from_label}` : ""}
                     </div>
                     <div style={{ marginTop: 6 }}>
                       <LiveEmailPreview draft={{ kind: sample.kind, subject: sample.subject, body: sample.body, message_id: sample.id }}>
                         <div style={{ fontWeight: 500 }}>{sample.subject}</div>
-                        <p style={{ whiteSpace: "pre-wrap", margin: "6px 0 0", color: "var(--color-text-secondary)" }}>{sample.body}</p>
+                        <p style={{ whiteSpace: "pre-wrap", margin: "6px 0 0", color: "var(--text-2)" }}>{sample.body}</p>
                         {sample.fixed_block && (
-                          <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--color-text-tertiary)" }}>{sample.fixed_block}</p>
+                          <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--text-3)" }}>{sample.fixed_block}</p>
                         )}
                       </LiveEmailPreview>
                     </div>
-                    <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--color-text-tertiary)" }}>
+                    <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--text-3)" }}>
                       Each person gets their own private link to view the role and apply. To change the wording for one person, open their page.
                     </p>
                   </div>
                 </>
               )}
               {drafts && drafts.length === 0 && otherSkips.length === 0 && needEmail.length === 0 && result.added.length > 0 && (
-                <p style={{ color: "var(--color-text-secondary)" }}>No invitations are ready to send.</p>
+                <p style={{ color: "var(--text-2)" }}>No invitations are ready to send.</p>
               )}
               {needEmail.length > 0 && (
-                <p style={{ color: "var(--color-text-tertiary)" }}>
+                <p style={{ color: "var(--text-3)" }}>
                   No email on file for {needEmail.map((s) => nameOfApplication(s.application_id)).join(", ")}. Add it on
                   their page to invite them.
                 </p>
               )}
               {otherSkips.map((s) => (
-                <p key={s.application_id} style={{ color: "var(--color-text-tertiary)" }}>
+                <p key={s.application_id} style={{ color: "var(--text-3)" }}>
                   {nameOfApplication(s.application_id)} can&apos;t be invited yet: {s.reason}
                 </p>
               ))}
@@ -250,7 +251,7 @@ export function RediscoveryPanel({
           {preview && !result && (
             <>
               {preview.people.length > 0 && (
-                <p style={{ color: "var(--color-text-secondary)", marginBottom: 12 }}>
+                <p style={{ color: "var(--text-2)", marginBottom: 12 }}>
                   {preview.people.length} {preview.people.length === 1 ? "person" : "people"} from your other roles
                   {preview.people.length === 1 ? " matches" : " match"}, with the lines that matched. Adding them doesn&apos;t
                   contact anyone: next you&apos;ll see an invitation to apply for this role, and nothing is sent until you
@@ -259,11 +260,11 @@ export function RediscoveryPanel({
               )}
               {preview.people.length === 0 ? (
                 <div>
-                  <p style={{ fontWeight: 500, color: "var(--color-text-primary)" }}>
+                  <p style={{ fontWeight: 500, color: "var(--text)" }}>
                     No one in your workspace matches this role yet.
                   </p>
-                  <p style={{ color: "var(--color-text-secondary)", marginTop: 2 }}>
-                    Add resumes, or share the job link and your Twin reads everyone who applies.
+                  <p style={{ color: "var(--text-2)", marginTop: 2 }}>
+                    Add resumes, or share the job link and the assistant reads everyone who applies.
                   </p>
                   <button type="button" className="hw-btn-secondary" onClick={onOpenUpload} style={{ marginTop: 12 }}>
                     Add resumes
@@ -275,7 +276,7 @@ export function RediscoveryPanel({
                     const checked = selected.has(p.candidate_id);
                     const disabled = !checked && selected.size >= maxAdd;
                     return (
-                      <li key={p.candidate_id} style={{ border: "1px solid var(--color-border-subtle)", borderRadius: "var(--radius-lg)", padding: 10 }}>
+                      <li key={p.candidate_id} style={{ border: "1px solid var(--rule)", borderRadius: "var(--round-l)", padding: 10 }}>
                         <label style={{ display: "flex", gap: 8, alignItems: "flex-start", cursor: "pointer" }}>
                           <input
                             type="checkbox"
@@ -286,7 +287,7 @@ export function RediscoveryPanel({
                           />
                           <div style={{ flex: 1 }}>
                             <div style={{ fontWeight: 500 }}>{p.name || "Name not on file"}</div>
-                            <div style={{ color: "var(--color-text-tertiary)", fontSize: 12 }}>
+                            <div style={{ color: "var(--text-3)", fontSize: 12 }}>
                               Resume from {monthYear(p.resume_date)}
                               {p.other_searches.length > 0 && (
                                 <> · Also on: {p.other_searches.map((o) => o.title).join(", ")}</>
@@ -294,10 +295,10 @@ export function RediscoveryPanel({
                             </div>
                             {p.matches.map((m) => (
                               <div key={m.requirement_id} style={{ marginTop: 6 }}>
-                                <div style={{ fontSize: 12, color: "var(--color-text-secondary)" }}>{m.requirement_name}</div>
-                                <blockquote style={{ margin: "2px 0 0", paddingLeft: 8, borderLeft: "2px solid var(--color-border)", color: "var(--color-text-secondary)" }}>
+                                <div style={{ fontSize: 12, color: "var(--text-2)" }}>{m.requirement_name}</div>
+                                <Cited>
                                   <Highlighted quote={m.quote} term={m.term} />
-                                </blockquote>
+                                </Cited>
                               </div>
                             ))}
                           </div>
@@ -309,7 +310,7 @@ export function RediscoveryPanel({
               )}
 
               {preview.unreadable_count > 0 && (
-                <p style={{ color: "var(--color-text-tertiary)", marginTop: 12 }}>
+                <p style={{ color: "var(--text-3)", marginTop: 12 }}>
                   {preview.unreadable_count} {preview.unreadable_count === 1 ? "person" : "people"} in your workspace{" "}
                   {preview.unreadable_count === 1 ? "has" : "have"} no readable resume on file, so{" "}
                   they couldn&apos;t be searched.
@@ -318,11 +319,11 @@ export function RediscoveryPanel({
 
               {preview.terms.length > 0 && (
                 <details className="hw-more-fields" style={{ marginTop: 12 }}>
-                  <summary>What your Twin searched for</summary>
-                  <ul style={{ margin: "8px 0 0", paddingLeft: 18, color: "var(--color-text-secondary)" }}>
+                  <summary>What the assistant searched for</summary>
+                  <ul style={{ margin: "8px 0 0", paddingLeft: 18, color: "var(--text-2)" }}>
                     {preview.terms.map((t) => (
                       <li key={t.requirement_id}>
-                        <strong style={{ fontWeight: 500, color: "var(--color-text-primary)" }}>{t.requirement_name}</strong>:{" "}
+                        <strong style={{ fontWeight: 500, color: "var(--text)" }}>{t.requirement_name}</strong>:{" "}
                         {t.terms.length ? t.terms.join(", ") : "nothing to search for"}
                       </li>
                     ))}

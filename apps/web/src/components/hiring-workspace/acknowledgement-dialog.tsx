@@ -39,30 +39,30 @@ export function AcknowledgementDialog({ hiringGoalId, onClose }: { hiringGoalId:
 
   return (
     <Modal title="Reply to everyone who applies" onClose={onClose}>
-      <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", margin: "0 0 12px" }}>
+      <p style={{ fontSize: "14px", color: "var(--text-2)", margin: "0 0 12px" }}>
         {saved?.enabled
           ? `On. Approved by ${saved.approved_by ?? "your team"}${saved.approved_at ? ` (${when(saved.approved_at)})` : ""}.`
           : "Off. Approve these words once and each person who applies on the job page gets them."}
       </p>
       {saved?.enabled && saved.names_role === false && (
-        <p style={{ fontSize: "13px", color: "var(--color-warning)" }}>This email doesn&apos;t mention the role&apos;s current title. Check it still fits.</p>
+        <p style={{ fontSize: "13px", color: "var(--caution)" }}>This email doesn&apos;t mention the role&apos;s current title. Check it still fits.</p>
       )}
       {!saved && !error && <p role="status" style={{ fontSize: "13px" }}>Loading…</p>}
       {saved && (
         <form onSubmit={(e) => { e.preventDefault(); void save(true); }}>
-          <label style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>Subject
+          <label style={{ fontSize: "13px", color: "var(--text-2)" }}>Subject
             <input value={subject} maxLength={200} onChange={(e) => setSubject(e.target.value)} style={{ ...inputStyle, margin: "3px 0 10px" }} />
           </label>
-          <label style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>Message
+          <label style={{ fontSize: "13px", color: "var(--text-2)" }}>Message
             <textarea value={body} rows={9} maxLength={5000} onChange={(e) => setBody(e.target.value)} style={{ ...inputStyle, marginTop: "3px" }} />
           </label>
-          <div style={{ fontSize: "12px", fontWeight: 500, color: "var(--color-text-tertiary)", margin: "12px 0 4px" }}>What someone called Asha would read</div>
+          <div style={{ fontSize: "12px", fontWeight: 500, color: "var(--text-3)", margin: "12px 0 4px" }}>What someone called Asha would read</div>
           <LiveEmailPreview draft={{ kind: "acknowledgement", subject, body: body.replaceAll("[first name]", "Asha") }}>
-            <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", background: "var(--color-surface-sunken)", padding: "10px 12px", borderRadius: "var(--radius-md)" }}>
+            <div style={{ fontSize: "13px", whiteSpace: "pre-wrap", background: "var(--well)", padding: "10px 12px", borderRadius: "var(--round)" }}>
               {body.replaceAll("[first name]", "Asha")}
             </div>
           </LiveEmailPreview>
-          {error && <p role="alert" style={{ fontSize: "13px", color: "var(--color-danger)" }}>{error}</p>}
+          {error && <p role="alert" style={{ fontSize: "13px", color: "var(--danger)" }}>{error}</p>}
           <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px", marginTop: "16px", flexWrap: "wrap" }}>
             {saved.enabled && <button type="button" style={btn(false, true)} disabled={busy} onClick={() => void save(false)}>Stop sending</button>}
             <button type="submit" style={btn(true)} disabled={busy || !subject.trim() || !body.trim() || (saved.enabled && !changed)}>
@@ -71,7 +71,7 @@ export function AcknowledgementDialog({ hiringGoalId, onClose }: { hiringGoalId:
           </div>
         </form>
       )}
-      {!saved && error && <p role="alert" style={{ fontSize: "13px", color: "var(--color-danger)" }}>{error}</p>}
+      {!saved && error && <p role="alert" style={{ fontSize: "13px", color: "var(--danger)" }}>{error}</p>}
     </Modal>
   );
 }

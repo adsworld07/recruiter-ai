@@ -138,18 +138,18 @@ export function OriginalResumeViewer({
           justifyContent: "center",
           minHeight: "560px",
           padding: "48px 24px",
-          color: "var(--color-text-tertiary)",
+          color: "var(--text-3)",
         }}
       >
         <Loader2
           size={36}
           className="animate-spin"
-          style={{ color: "var(--color-text-tertiary)", marginBottom: "16px" }}
+          style={{ color: "var(--text-3)", marginBottom: "16px" }}
         />
-        <div style={{ fontSize: "16px", fontWeight: 500, color: "var(--color-text-primary)" }}>
+        <div style={{ fontSize: "16px", fontWeight: 500, color: "var(--text)" }}>
           Loading the resume…
         </div>
-        <div style={{ fontSize: "13px", color: "var(--color-text-tertiary)", marginTop: "4px" }}>
+        <div style={{ fontSize: "13px", color: "var(--text-3)", marginTop: "4px" }}>
           Accessing verified file from secure storage...
         </div>
       </div>
@@ -165,10 +165,10 @@ export function OriginalResumeViewer({
           maxWidth: "680px",
           margin: "48px auto",
           padding: "32px",
-          background: "var(--color-surface)",
-          borderRadius: "var(--radius-lg)",
-          border: "1px solid var(--color-danger-subtle)",
-          boxShadow: "var(--shadow-sm)",
+          background: "var(--panel)",
+          borderRadius: "var(--round-l)",
+          border: "1px solid var(--danger-wash)",
+          boxShadow: "var(--lift-1)",
           textAlign: "center",
         }}
       >
@@ -177,12 +177,12 @@ export function OriginalResumeViewer({
             width: "48px",
             height: "48px",
             borderRadius: "50%",
-            background: "var(--color-danger-subtle)",
+            background: "var(--danger-wash)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             margin: "0 auto 16px auto",
-            color: "var(--color-danger)",
+            color: "var(--danger)",
           }}
         >
           <AlertCircle size={24} />
@@ -191,13 +191,13 @@ export function OriginalResumeViewer({
           style={{
             fontSize: "16px",
             fontWeight: 600,
-            color: "var(--color-danger)",
+            color: "var(--danger)",
             margin: "0 0 8px 0",
           }}
         >
           Couldn't load the resume
         </h3>
-        <p style={{ color: "var(--color-text-tertiary)", fontSize: "14px", margin: "0 0 20px 0" }}>
+        <p style={{ color: "var(--text-3)", fontSize: "14px", margin: "0 0 20px 0" }}>
           {error}
         </p>
         <button
@@ -210,9 +210,9 @@ export function OriginalResumeViewer({
             padding: "8px 16px",
             fontSize: "14px",
             fontWeight: 500,
-            borderRadius: "var(--radius-md)",
-            background: "var(--color-accent)",
-            color: "var(--color-accent-foreground)",
+            borderRadius: "var(--round)",
+            background: "var(--action)",
+            color: "var(--on-action)",
             border: "none",
             cursor: "pointer",
           }}
@@ -232,10 +232,10 @@ export function OriginalResumeViewer({
           maxWidth: "680px",
           margin: "48px auto",
           padding: "40px 32px",
-          background: "var(--color-surface)",
-          borderRadius: "var(--radius-lg)",
-          border: "1px solid var(--color-border-subtle)",
-          boxShadow: "var(--shadow-sm)",
+          background: "var(--panel)",
+          borderRadius: "var(--round-l)",
+          border: "1px solid var(--rule)",
+          boxShadow: "var(--lift-1)",
           textAlign: "center",
         }}
       >
@@ -244,12 +244,12 @@ export function OriginalResumeViewer({
             width: "52px",
             height: "52px",
             borderRadius: "50%",
-            background: "var(--color-surface-sunken)",
+            background: "var(--well)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             margin: "0 auto 16px auto",
-            color: "var(--color-text-tertiary)",
+            color: "var(--text-3)",
           }}
         >
           <FileWarning size={28} />
@@ -258,7 +258,7 @@ export function OriginalResumeViewer({
           style={{
             fontSize: "16px",
             fontWeight: 600,
-            color: "var(--color-text-primary)",
+            color: "var(--text)",
             margin: "0 0 8px 0",
           }}
         >
@@ -266,7 +266,7 @@ export function OriginalResumeViewer({
         </h3>
         <p
           style={{
-            color: "var(--color-text-tertiary)",
+            color: "var(--text-3)",
             fontSize: "14px",
             maxWidth: "460px",
             margin: "0 auto 20px auto",
@@ -286,12 +286,12 @@ export function OriginalResumeViewer({
             display: "inline-flex",
             alignItems: "center",
             gap: "8px",
-            background: "var(--color-surface-muted)",
-            border: "1px solid var(--color-border-subtle)",
+            background: "var(--well)",
+            border: "1px solid var(--rule)",
             padding: "6px 14px",
             borderRadius: "9999px",
             fontSize: "13px",
-            color: "var(--color-text-secondary)",
+            color: "var(--text-2)",
           }}
         >
           <span>Candidate: {candidateName || "Candidate"}</span>
@@ -324,9 +324,9 @@ export function OriginalResumeViewer({
         flexDirection: "column",
         height: "100%",
         minHeight: "720px",
-        background: "var(--color-surface-muted)",
-        border: "1px solid var(--color-border)",
-        borderRadius: "var(--radius-lg)",
+        background: "var(--well)",
+        border: "1px solid var(--rule)",
+        borderRadius: "var(--round-l)",
         overflow: "hidden",
       }}
     >
@@ -340,8 +340,8 @@ export function OriginalResumeViewer({
           flexWrap: "wrap",
           gap: "12px",
           padding: "12px 16px",
-          background: "var(--color-surface)",
-          borderBottom: "1px solid var(--color-border-subtle)",
+          background: "var(--panel)",
+          borderBottom: "1px solid var(--rule)",
           position: "sticky",
           top: 0,
           zIndex: 10,
@@ -353,12 +353,12 @@ export function OriginalResumeViewer({
             style={{
               width: "36px",
               height: "36px",
-              borderRadius: "var(--radius-lg)",
-              background: "var(--paper-2)",
+              borderRadius: "var(--round-l)",
+              background: "var(--well)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "var(--color-text-secondary)",
+              color: "var(--text-2)",
             }}
           >
             <FileText size={20} />
@@ -369,7 +369,7 @@ export function OriginalResumeViewer({
               style={{
                 fontSize: "15px",
                 fontWeight: 500,
-                color: "var(--color-text-primary)",
+                color: "var(--text)",
                 lineHeight: 1.2,
                 display: "flex",
                 alignItems: "center",
@@ -384,7 +384,7 @@ export function OriginalResumeViewer({
                 alignItems: "center",
                 gap: "8px",
                 fontSize: "12px",
-                color: "var(--color-text-tertiary)",
+                color: "var(--text-3)",
                 marginTop: "2px",
               }}
             >
@@ -394,9 +394,9 @@ export function OriginalResumeViewer({
                   fontSize: "12px",
                   letterSpacing: "0",
                   padding: "1px 6px",
-                  borderRadius: "var(--radius-md)",
-                  background: "var(--paper-2)",
-                  color: "var(--color-text-secondary)",
+                  borderRadius: "var(--round)",
+                  background: "var(--well)",
+                  color: "var(--text-2)",
                 }}
               >
                 {isPdf ? "PDF" : isDocx ? "DOCX" : isText ? "Self-reported profile" : isOldWord ? "Older Word file" : "File"}
@@ -423,7 +423,7 @@ export function OriginalResumeViewer({
 
         {/* Right: Actions */}
         <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-          {/* Collapsible Twin Parsed Summary cross-reference toggle */}
+          {/* Collapsible Assistant Parsed Summary cross-reference toggle */}
           {parsedSummary && (
             <button
               type="button"
@@ -436,17 +436,17 @@ export function OriginalResumeViewer({
                 minHeight: "32px",
                 fontSize: "14px",
                 fontWeight: 500,
-                borderRadius: "var(--radius-md)",
-                background: showSummaryDrawer ? "var(--color-accent-subtle)" : "var(--color-surface-muted)",
-                color: showSummaryDrawer ? "var(--color-text-primary)" : "var(--color-text-secondary)",
+                borderRadius: "var(--round)",
+                background: showSummaryDrawer ? "var(--action-wash)" : "var(--well)",
+                color: showSummaryDrawer ? "var(--text)" : "var(--text-2)",
                 border: "1px solid",
-                borderColor: showSummaryDrawer ? "var(--color-accent-border)" : "var(--color-border-subtle)",
+                borderColor: showSummaryDrawer ? "var(--action-edge)" : "var(--rule)",
                 cursor: "pointer",
                               }}
               title="Show my summary alongside"
             >
-              <Sparkles size={14} className="twin-icon" aria-hidden="true" />
-              <span>Twin's summary</span>
+              <Sparkles size={14} className="assistant-icon" aria-hidden="true" />
+              <span>AI summary</span>
               {showSummaryDrawer ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </button>
           )}
@@ -457,10 +457,10 @@ export function OriginalResumeViewer({
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                background: "var(--color-surface-sunken)",
-                borderRadius: "var(--radius-md)",
+                background: "var(--well)",
+                borderRadius: "var(--round)",
                 padding: "2px",
-                border: "1px solid var(--color-border-subtle)",
+                border: "1px solid var(--rule)",
               }}
             >
               <button
@@ -473,9 +473,9 @@ export function OriginalResumeViewer({
                   background: "transparent",
                   border: "none",
                   padding: "4px 8px",
-                  borderRadius: "var(--radius-md)",
+                  borderRadius: "var(--round)",
                   cursor: zoom <= 50 ? "not-allowed" : "pointer",
-                  color: zoom <= 50 ? "var(--color-text-disabled)" : "var(--color-text-secondary)",
+                  color: zoom <= 50 ? "var(--text-off)" : "var(--text-2)",
                   display: "flex",
                   alignItems: "center",
                 }}
@@ -489,7 +489,7 @@ export function OriginalResumeViewer({
                   fontWeight: 500,
                   minWidth: "42px",
                   textAlign: "center",
-                  color: "var(--color-text-secondary)",
+                  color: "var(--text-2)",
                 }}
               >
                 {zoom}%
@@ -504,9 +504,9 @@ export function OriginalResumeViewer({
                   background: "transparent",
                   border: "none",
                   padding: "4px 8px",
-                  borderRadius: "var(--radius-md)",
+                  borderRadius: "var(--round)",
                   cursor: zoom >= 175 ? "not-allowed" : "pointer",
-                  color: zoom >= 175 ? "var(--color-text-disabled)" : "var(--color-text-secondary)",
+                  color: zoom >= 175 ? "var(--text-off)" : "var(--text-2)",
                   display: "flex",
                   alignItems: "center",
                 }}
@@ -524,9 +524,9 @@ export function OriginalResumeViewer({
                     background: "transparent",
                     border: "none",
                     padding: "4px 6px",
-                    borderRadius: "var(--radius-md)",
+                    borderRadius: "var(--round)",
                     cursor: "pointer",
-                    color: "var(--color-text-tertiary)",
+                    color: "var(--text-3)",
                     display: "flex",
                     alignItems: "center",
                   }}
@@ -551,10 +551,10 @@ export function OriginalResumeViewer({
                 minHeight: "32px",
                 fontSize: "14px",
                 fontWeight: 500,
-                borderRadius: "var(--radius-md)",
-                background: "var(--color-surface)",
-                color: "var(--color-text-secondary)",
-                border: "1px solid var(--color-border)",
+                borderRadius: "var(--round)",
+                background: "var(--panel)",
+                color: "var(--text-2)",
+                border: "1px solid var(--rule)",
                 cursor: "pointer",
               }}
               title="Open document in a separate browser tab"
@@ -578,10 +578,10 @@ export function OriginalResumeViewer({
               padding: "6px 14px",
               fontSize: "13px",
               fontWeight: 500,
-              borderRadius: "var(--radius-md)",
-              background: "var(--color-surface)",
-              color: "var(--color-text-primary)",
-              border: "1px solid var(--color-border)",
+              borderRadius: "var(--round)",
+              background: "var(--panel)",
+              color: "var(--text)",
+              border: "1px solid var(--rule)",
               cursor: downloading ? "wait" : "pointer",
             }}
             title="Download original uploaded file"
@@ -600,8 +600,8 @@ export function OriginalResumeViewer({
       {showSummaryDrawer && parsedSummary && (
         <div
           style={{
-            background: "var(--color-success-subtle)",
-            borderBottom: "1px solid var(--color-success-border)",
+            background: "var(--shown-wash)",
+            borderBottom: "1px solid var(--shown-edge)",
             padding: "16px 24px",
             animation: "fadeIn 0.2s ease-out",
           }}
@@ -613,18 +613,18 @@ export function OriginalResumeViewer({
               gap: "8px",
               fontSize: "12px",
               fontWeight: 600,
-              color: "var(--color-success)",
+              color: "var(--shown)",
               letterSpacing: "0",
               marginBottom: "4px",
             }}
           >
-            <Sparkles size={14} color="var(--color-success)" />
+            <Sparkles size={14} color="var(--shown)" />
             <span>My summary of this resume</span>
           </div>
           <p
             style={{
               margin: 0,
-              color: "var(--color-success)",
+              color: "var(--shown)",
               fontSize: "14px",
               lineHeight: 1.5,
               maxWidth: "1000px",
@@ -702,7 +702,7 @@ export function OriginalResumeViewer({
               justifyContent: "center",
               alignItems: "flex-start",
               minHeight: "100%",
-              background: "var(--color-surface-sunken)",
+              background: "var(--well)",
             }}
           >
             <div
@@ -710,10 +710,10 @@ export function OriginalResumeViewer({
               style={{
                 width: "100%",
                 maxWidth: "840px",
-                background: "var(--color-surface)",
-                borderRadius: "var(--radius-lg)",
-                border: "1px solid var(--color-border-subtle)",
-                boxShadow: "var(--shadow-lg)",
+                background: "var(--panel)",
+                borderRadius: "var(--round-l)",
+                border: "1px solid var(--rule)",
+                boxShadow: "var(--lift-2)",
                 padding: "52px 64px",
                 transform: zoom !== 100 ? `scale(${zoom / 100})` : undefined,
                 transformOrigin: "top center",
@@ -725,23 +725,23 @@ export function OriginalResumeViewer({
         )}
 
         {isText && (
-          <div style={{ padding: "36px 20px 80px 20px", display: "flex", justifyContent: "center", background: "var(--color-surface-sunken)" }}>
+          <div style={{ padding: "36px 20px 80px 20px", display: "flex", justifyContent: "center", background: "var(--well)" }}>
             <div
               className="cw-resume-sheet"
               style={{
                 width: "100%",
                 maxWidth: "840px",
-                background: "var(--color-surface)",
-                borderRadius: "var(--radius-lg)",
-                border: "1px solid var(--color-border-subtle)",
+                background: "var(--panel)",
+                borderRadius: "var(--round-l)",
+                border: "1px solid var(--rule)",
                 padding: "40px 48px",
               }}
             >
-              <p style={{ margin: "0 0 16px", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+              <p style={{ margin: "0 0 16px", fontSize: "13px", color: "var(--text-2)" }}>
                 No resume was attached. This is the profile as imported: the candidate&apos;s own description, which
                 I read in place of a resume.
               </p>
-              <pre style={{ whiteSpace: "pre-wrap", fontFamily: "var(--font-sans)", fontSize: "14px", lineHeight: 1.6, margin: 0 }}>
+              <pre style={{ whiteSpace: "pre-wrap", fontFamily: "var(--face)", fontSize: "14px", lineHeight: 1.6, margin: 0 }}>
                 {metadata.text_content}
               </pre>
             </div>
@@ -755,10 +755,10 @@ export function OriginalResumeViewer({
               maxWidth: "680px",
               margin: "64px auto",
               padding: "40px",
-              background: "var(--color-surface)",
-              borderRadius: "var(--radius-lg)",
-              border: "1px solid var(--color-border-subtle)",
-              boxShadow: "var(--shadow-sm)",
+              background: "var(--panel)",
+              borderRadius: "var(--round-l)",
+              border: "1px solid var(--rule)",
+              boxShadow: "var(--lift-1)",
               textAlign: "center",
             }}
           >
@@ -766,13 +766,13 @@ export function OriginalResumeViewer({
               style={{
                 width: "60px",
                 height: "60px",
-                borderRadius: "var(--radius-lg)",
-                background: "var(--color-surface-sunken)",
+                borderRadius: "var(--round-l)",
+                background: "var(--well)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 margin: "0 auto 20px auto",
-                color: "var(--color-text-secondary)",
+                color: "var(--text-2)",
               }}
             >
               <FileText size={32} />
@@ -782,7 +782,7 @@ export function OriginalResumeViewer({
               style={{
                 fontSize: "16px",
                 fontWeight: 600,
-                color: "var(--color-text-primary)",
+                color: "var(--text)",
                 margin: "0 0 8px 0",
               }}
             >
@@ -803,15 +803,15 @@ export function OriginalResumeViewer({
                   fontSize: "12px",
                   fontWeight: 500,
                   padding: "2px 8px",
-                  borderRadius: "var(--radius-md)",
-                  background: "var(--color-border-subtle)",
-                  color: "var(--color-text-secondary)",
+                  borderRadius: "var(--round)",
+                  background: "var(--rule)",
+                  color: "var(--text-2)",
                 }}
               >
                 {isOldWord ? "Older Word file" : "Can't be shown here"}
               </span>
               {metadata.file_size && (
-                <span style={{ fontSize: "13px", color: "var(--color-text-tertiary)" }}>
+                <span style={{ fontSize: "13px", color: "var(--text-3)" }}>
                   {formatFileSize(metadata.file_size)}
                 </span>
               )}
@@ -819,7 +819,7 @@ export function OriginalResumeViewer({
 
             <p
               style={{
-                color: "var(--color-text-tertiary)",
+                color: "var(--text-3)",
                 fontSize: "14px",
                 lineHeight: 1.6,
                 maxWidth: "480px",
@@ -843,12 +843,12 @@ export function OriginalResumeViewer({
                 padding: "10px 22px",
                 fontSize: "14px",
                 fontWeight: 500,
-                borderRadius: "var(--radius-lg)",
-                background: "var(--color-accent)",
-                color: "var(--color-accent-foreground)",
+                borderRadius: "var(--round-l)",
+                background: "var(--action)",
+                color: "var(--on-action)",
                 border: "none",
                 cursor: "pointer",
-                boxShadow: "var(--shadow-sm)",
+                boxShadow: "var(--lift-1)",
               }}
             >
               <Download size={16} />

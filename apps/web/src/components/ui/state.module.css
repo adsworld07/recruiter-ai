@@ -1,52 +1,8 @@
-.stateContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: var(--space-8) var(--space-5);
-  color: var(--color-text-tertiary);
-}
-
-.stateIcon {
-  font-size: 2.5rem;
-  margin-bottom: var(--space-4);
-  opacity: 0.5;
-}
-
-.stateTitle {
-  font-size: 16px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
-  margin: 0 0 var(--space-2) 0;
-}
-
-.stateDescription {
-  font-size: 14px;
-  max-width: 360px;
-  margin: 0 0 var(--space-5) 0;
-  color: var(--color-text-secondary);
-}
-
-/* Loading */
-.spinner {
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--color-border);
-  border-top-color: var(--color-accent);
-  border-radius: var(--radius-full);
-  animation: spin 0.7s linear infinite;
-  margin-bottom: var(--space-4);
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Error */
-.errorIcon {
-  color: var(--color-danger);
-  opacity: 1;
-}
+/* Empty, loading and error, one shape: a hairline frame, a heading, a line, an action. */
+.stateContainer { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; text-align: center; }
+.stateIcon { display: flex; margin-bottom: 14px; color: var(--text-3); }
+.errorIcon { color: var(--danger); }
+.stateTitle { margin: 0 0 6px; font: 600 var(--size-lg)/24px var(--face-head); }
+.stateDescription { max-width: 380px; margin: 0 0 18px; color: var(--text-2); }
+.spinner { width: 24px; height: 24px; margin-bottom: 14px; border: 2.5px solid var(--well-2); border-top-color: var(--action); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

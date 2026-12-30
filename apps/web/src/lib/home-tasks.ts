@@ -18,7 +18,7 @@ export interface ActionRequiredItem {
   explanation: string;
   actionLabel: string;
   actionHref: string;
-  /** People only: the server's step, and how many people share it (D48). */
+  /** People only: the server's step, and how many people share it. */
   kind?: string;
   count?: number;
   personName?: string;
@@ -47,7 +47,7 @@ export interface EnrichedRole {
   attentionCount: number;
   /** People per stage, counted by the server (`/v1/next-steps`). */
   phases?: Partial<Record<string, number>>;
-  /** Résumés the Twin is reading right now (open jobs). */
+  /** Résumés the assistant is reading right now (open jobs). */
   readingCount?: number;
   location?: string | null;
   clientName?: string | null;
@@ -119,7 +119,7 @@ export function deriveActionRequiredTasks(goals: api.HiringGoalOut[], steps: Ste
   return [...people, ...setup];
 }
 
-/** Who owes the next move, when it isn't the recruiter or the Twin. */
+/** Who owes the next move, when it isn't the recruiter or the assistant. */
 export function deriveWaitingOn(steps: Steps): WaitingItem[] {
   return (steps?.people ?? [])
     .filter((p) => p.next_step.who === "candidate" || p.next_step.who === "interviewer")
@@ -156,7 +156,7 @@ function plural(n: number, one: string, many = `${one}s`) {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-/** One sentence in the Twin's voice instead of a wall of counters. */
+/** One sentence in the assistant's voice instead of a wall of counters. */
 export function briefing(goals: api.HiringGoalOut[], steps: Steps): string {
   const live = goals.filter((g) => g.status === "published").length;
   const count = (who: api.NextStep["who"]) => (steps?.people ?? []).filter((p) => p.next_step.who === who).length;
@@ -177,7 +177,7 @@ export function needsYouPeople(steps: Steps): number {
   return (steps?.people ?? []).filter((p) => p.next_step.who === "you").length;
 }
 
-/** Résumés the Twin is reading right now, across every role (open processing jobs). */
+/** Résumés the assistant is reading right now, across every role (open processing jobs). */
 export function readingNow(steps: Steps): number {
   return (steps?.roles ?? []).reduce((n, r) => n + (r.reading ?? 0), 0);
 }

@@ -118,12 +118,12 @@ export function BulkDecide({ hiringGoalId, people, onDone, onFinished }: {
                   <span>Draft their emails to review</span>
                 </label>
               )}
-              <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: "8px 0 14px" }}>
+              <p style={{ fontSize: "13px", color: "var(--text-2)", margin: "8px 0 14px" }}>
                 {action === "reject" && alsoDraft
                   ? "Nobody is emailed until you approve the drafts. You can undo it for anyone on their page."
                   : "Nobody is emailed. You can undo it for anyone on their page."}
               </p>
-              {error && <p role="alert" style={{ color: "var(--color-danger)", fontSize: "13px" }}>{error}</p>}
+              {error && <p role="alert" style={{ color: "var(--danger)", fontSize: "13px" }}>{error}</p>}
               <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 <Button type="submit" disabled={busy || reason.trim().length < 3}>{busy ? "Saving…" : copy.confirm(asked.length)}</Button>
                 <Button type="button" variant="ghost" onClick={() => setAction(null)}>Cancel</Button>
@@ -136,7 +136,7 @@ export function BulkDecide({ hiringGoalId, people, onDone, onFinished }: {
                 {action === "reject" && result.decided.length > 0 && !sent && " They haven't been told."}
               </p>
               {result.skipped.length > 0 && (
-                <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", marginBottom: "10px" }}>
+                <div style={{ fontSize: "13px", color: "var(--text-2)", marginBottom: "10px" }}>
                   Not changed:
                   <ul style={{ margin: "4px 0 0", paddingLeft: "18px" }}>
                     {result.skipped.map((s) => <li key={s.application_id}>{s.candidate_name}: {s.reason}</li>)}
@@ -154,7 +154,7 @@ export function BulkDecide({ hiringGoalId, people, onDone, onFinished }: {
                       <li key={m.id} style={{ marginBottom: "8px" }}>
                         <strong>{m.candidate_name}</strong> &lt;{m.recipient_email}&gt;: “{m.subject}”
                         <details style={{ marginTop: "2px" }} onToggle={(e) => { if (e.currentTarget.open) setRead((s) => new Set(s).add(m.id)); }}>
-                          <summary style={{ cursor: "pointer", color: "var(--color-text-secondary)" }}>Read the email</summary>
+                          <summary style={{ cursor: "pointer", color: "var(--text-2)" }}>Read the email</summary>
                           <div style={{ marginTop: "6px" }}>
                             {read.has(m.id) ? (
                               <LiveEmailPreview draft={{ kind: m.kind, subject: m.subject, body: m.body, message_id: m.id }}>
@@ -168,13 +168,13 @@ export function BulkDecide({ hiringGoalId, people, onDone, onFinished }: {
                       </li>
                     ))}
                   </ol>
-                  <p style={{ fontSize: "12px", color: "var(--color-text-secondary)", margin: "6px 0 0" }}>
+                  <p style={{ fontSize: "12px", color: "var(--text-2)", margin: "6px 0 0" }}>
                     Sent emails can&apos;t be recalled. To change one first, choose Not yet and edit it under “Not progressing” on this page.
                   </p>
                 </section>
               )}
               {sent && <p style={{ fontSize: "14px", margin: "0 0 14px" }}>{sent}</p>}
-              {error && <p role="alert" style={{ color: "var(--color-danger)", fontSize: "13px" }}>{error}</p>}
+              {error && <p role="alert" style={{ color: "var(--danger)", fontSize: "13px" }}>{error}</p>}
               <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 {action === "reject" && result.decided.length > 0 && drafted === null && (
                   <Button type="button" disabled={busy} onClick={() => void draft()}>

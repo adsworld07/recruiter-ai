@@ -29,7 +29,10 @@ members of the workspace; there are no public links to them.
 after the model: a quote must be found word for word in the résumé, rules decide the lane, and the model has no tool that
 sends, rejects or deletes anything.
 
-**Outgoing messages.** Each needs a recorded approval of its exact text and address, which the send step checks again.
+**Outgoing messages.** Each needs a recorded approval of its exact text and address, which the send step checks again. The
+exception is the "application received" email: its wording is approved once per role, then it is sent to each applicant.
+
+Each safeguard with its tests, and what is missing: [RELIABILITY_AND_SAFETY.md](RELIABILITY_AND_SAFETY.md).
 
 **Abuse.** Public forms, sign-in and links are rate-limited, and model calls have daily limits per workspace and in total.
 

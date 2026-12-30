@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "@/lib/api";
 import { RoleSignalsBanner } from "./role-signals-banner";
-import { DoneByTwin } from "./done-by-twin";
+import { DoneByAssistant } from "./done-by-assistant";
 import { RoleOwner } from "./role-owner";
 import { ApplicantReplyRow, ForwardResumesRow } from "./inbound-rows";
 
@@ -50,13 +50,13 @@ describe("what a role needs said about it (B-13, B-18)", () => {
   });
 });
 
-describe("what the Twin did unasked (B-15)", () => {
+describe("what the assistant did unasked (B-15)", () => {
   beforeEach(() => vi.restoreAllMocks());
-  const row = (i: number): api.DoneByTwin => ({ id: `d${i}`, title: "Feedback Requested", text: `Asked Harper for feedback ${i}.`, at: new Date().toISOString(), application_id: `a${i}`, candidate_name: "Asha", hiring_goal_id: "g1", role_title: "Backend" });
+  const row = (i: number): api.DoneByAssistant => ({ id: `d${i}`, title: "Feedback Requested", text: `Asked Harper for feedback ${i}.`, at: new Date().toISOString(), application_id: `a${i}`, candidate_name: "Asha", hiring_goal_id: "g1", role_title: "Backend" });
 
   it("lists each thing with the person it was about", async () => {
-    vi.spyOn(api, "listDoneByTwin").mockResolvedValue([1, 2, 3, 4, 5, 6].map(row));
-    render(<DoneByTwin />);
+    vi.spyOn(api, "listDoneByAssistant").mockResolvedValue([1, 2, 3, 4, 5, 6].map(row));
+    render(<DoneByAssistant />);
     expect(await screen.findByText("Asked Harper for feedback 1.")).toBeInTheDocument();
     expect(screen.getAllByRole("link")[0]).toHaveAttribute("href", "/goals/g1?tab=candidates&candidate=a1");
     expect(screen.queryByText("Asked Harper for feedback 6.")).toBeNull();
@@ -65,8 +65,8 @@ describe("what the Twin did unasked (B-15)", () => {
   });
 
   it("takes no space when there is nothing to say", async () => {
-    const get = vi.spyOn(api, "listDoneByTwin").mockResolvedValue([]);
-    const { container } = render(<DoneByTwin hiringGoalId="g1" />);
+    const get = vi.spyOn(api, "listDoneByAssistant").mockResolvedValue([]);
+    const { container } = render(<DoneByAssistant hiringGoalId="g1" />);
     await waitFor(() => expect(get).toHaveBeenCalledWith("g1"));
     expect(container).toBeEmptyDOMElement();
   });

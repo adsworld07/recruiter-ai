@@ -74,7 +74,7 @@ export default function ProfileSection() {
     return (
       <div className={styles.panel} style={{ textAlign: "center", padding: "48px" }}>
         <Loader2 size={24} className={styles.navIcon} style={{ animation: "spin 1s linear infinite" }} />
-        <p style={{ marginTop: "12px", color: "var(--color-text-secondary)" }}>Loading profile...</p>
+        <p style={{ marginTop: "12px", color: "var(--text-2)" }}>Loading profile...</p>
       </div>
     );
   }

@@ -38,14 +38,14 @@ describe("NeedsYouPanel", () => {
     expect(screen.getByRole("heading", { name: "Needs you 2 people" })).toBeInTheDocument();
     const rows = screen.getAllByTestId("needs-you-item").map((r) => r.textContent);
     expect(rows[0]).toContain("Asha");
-    // In the Twin's voice, the same words as Home (lib/needs-you-words.ts).
+    // In the assistant's voice, the same words as Home (lib/needs-you-words.ts).
     expect(rows[0]).toContain("I read their resume. They meet every must-have.");
     expect(rows[0]).toContain("Shortlist Asha, or decide otherwise.");
     expect(rows[1]).toContain("Shortlisted. Pick a time and I'll draft the invitation to Bala.");
-    // What the Twin did is led by the Twin glyph (twin-line); the one action is ink.
-    expect(screen.getAllByTestId("needs-you-item")[0].querySelector(".twin-line")!.textContent).toBe("I read their resume. They meet every must-have.");
-    expect(screen.getAllByTestId("needs-you-item")[0].querySelector(".twin-line > .twin-glyph")).not.toBeNull();
-    expect(screen.getAllByTestId("needs-you-item")[1].querySelector(".twin-line, .twin-glyph")).toBeNull();
+    // What the assistant did is led by the assistant glyph (assistant-line); the one action is ink.
+    expect(screen.getAllByTestId("needs-you-item")[0].querySelector(".assistant-line")!.textContent).toBe("I read their resume. They meet every must-have.");
+    expect(screen.getAllByTestId("needs-you-item")[0].querySelector(".assistant-line > .assistant-glyph")).not.toBeNull();
+    expect(screen.getAllByTestId("needs-you-item")[1].querySelector(".assistant-line, .assistant-glyph")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Decide: Asha" }));
     expect(onOpen).toHaveBeenCalledWith("a");
   });

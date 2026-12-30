@@ -75,7 +75,7 @@ export function PersonActions({
         )}
       </div>
       {link && (
-        <div className={styles.secret} style={{ marginTop: 8, fontSize: "var(--text-xs)" }}>
+        <div className={styles.secret} style={{ marginTop: 8, fontSize: "var(--size-xs)" }}>
           <span>{link}</span>
           <span className={styles.actions}>
             <Button size="small" variant="ghost" onClick={async () => showToast((await copyText(link)) ? "Copied" : "Copy it manually", "info")}>Copy</Button>

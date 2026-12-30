@@ -11,7 +11,7 @@ const TASK_LABELS: Record<string, string> = {
   understand: "Understand a new role",
   extract: "Read a resume",
   judge: "Judge against requirements",
-  synthesize: "Write the Twin's read",
+  synthesize: "Write the assistant's read",
   plan_screening: "Plan screening questions",
   plan_investigation: "Plan an investigation",
   extract_screening_evidence: "Read screening answers",
@@ -65,7 +65,7 @@ export default function OperationsSection() {
             </div>
             <div className={styles.grid2}>
               <Panel title="Resume reading" hint="Processing jobs by state, and why any failed in the last 24 hours">
-                <p style={{ fontSize: "var(--text-sm)", marginBottom: 12 }}><KeyCounts counts={d.processing.jobs_by_status} /></p>
+                <p style={{ fontSize: "var(--size-sm)", marginBottom: 12 }}><KeyCounts counts={d.processing.jobs_by_status} /></p>
                 {d.processing.failures_24h.length === 0 ? (
                   <p className={styles.muted}>No failures in the last 24 hours.</p>
                 ) : (
@@ -108,11 +108,11 @@ export default function OperationsSection() {
                 )}
               </Panel>
             </div>
-            <Panel title="AI by task (24 h)" hint="Where the Twin spends its calls">
+            <Panel title="AI by task (24 h)" hint="Where the assistant spends its calls">
               {d.ai.by_task_24h.length === 0 ? <p className={styles.muted}>No calls.</p> : (
                 <table className={styles.table}>
                   <thead><tr><th>Task</th><th className={styles.num}>Calls</th><th className={styles.num}>Failed</th><th className={styles.num}>Median latency</th></tr></thead>
-                  <tbody>{d.ai.by_task_24h.map((t) => <tr key={t.task}><td>{TASK_LABELS[t.task] ?? t.task} <span style={{ color: "var(--color-text-tertiary)", fontSize: "12px" }}>{t.task}</span></td><td className={styles.num}>{t.calls}</td><td className={styles.num}>{t.failed}</td><td className={styles.num}>{(t.p50_ms / 1000).toFixed(1)} s</td></tr>)}</tbody>
+                  <tbody>{d.ai.by_task_24h.map((t) => <tr key={t.task}><td>{TASK_LABELS[t.task] ?? t.task} <span style={{ color: "var(--text-3)", fontSize: "12px" }}>{t.task}</span></td><td className={styles.num}>{t.calls}</td><td className={styles.num}>{t.failed}</td><td className={styles.num}>{(t.p50_ms / 1000).toFixed(1)} s</td></tr>)}</tbody>
                 </table>
               )}
             </Panel>

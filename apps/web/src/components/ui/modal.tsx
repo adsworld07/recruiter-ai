@@ -17,17 +17,17 @@ export function Modal({ title, onClose, children, footer, width = 560 }: { title
     >
       <div
         ref={ref} tabIndex={-1}
-        style={{ background: "var(--color-surface)", borderRadius: "var(--radius-lg)", width: "100%", maxWidth: `${width}px`, maxHeight: "90vh", overflow: "auto", padding: footer ? "20px 20px 0" : "20px", color: "var(--color-text-primary)", textAlign: "left" }}
+        style={{ background: "var(--panel)", borderRadius: "var(--round-l)", width: "100%", maxWidth: `${width}px`, maxHeight: "90vh", boxShadow: "var(--lift-3)", overflow: "auto", padding: footer ? "20px 20px 0" : "20px", color: "var(--text)", textAlign: "left" }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", marginBottom: "12px" }}>
-          <h2 id={id} style={{ fontSize: "16px", fontWeight: 500, margin: 0 }}>{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-tertiary)", padding: "2px", display: "flex" }}>
+          <h2 id={id} style={{ fontSize: "17px", margin: 0 }}>{title}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-3)", padding: "2px", display: "flex" }}>
             <X size={18} />
           </button>
         </div>
         {children}
         {footer && (
-          <div data-modal-footer style={{ position: "sticky", bottom: 0, background: "var(--color-surface)", borderTop: "1px solid var(--color-border-subtle)", margin: "14px -20px 0", padding: "12px 20px" }}>
+          <div data-modal-footer style={{ position: "sticky", bottom: 0, background: "var(--panel)", borderTop: "1px solid var(--rule)", margin: "14px -20px 0", padding: "12px 20px" }}>
             {footer}
           </div>
         )}
