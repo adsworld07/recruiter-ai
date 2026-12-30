@@ -1,7 +1,7 @@
 # Recruiter AI
 
 **An evidence-grounded AI hiring workspace that helps recruiters evaluate candidates, inspect supporting evidence and make
-consistent hiring decisions.**
+better-informed hiring decisions.**
 
 Recruiter AI explores how agentic AI systems can support complex hiring workflows through evidence-grounded candidate
 evaluation, structured workflows and human oversight. The model reads and quotes. Code checks every quote and applies the
@@ -11,8 +11,10 @@ rules. A recruiter decides.
 ![Two-minute demo: a candidate's findings beside the résumé they quote](docs/demo/recruiter-ai-demo.jpg)
 <!-- demo:end -->
 
-<sub>From the demo, recorded in the running application with invented people and live model calls:
-[what it shows, step by step](docs/demo/README.md).</sub>
+**[Watch the 2:17-minute demo](https://github.com/adsworld07/recruiter-ai/raw/main/docs/demo/recruiter-ai-demo.mp4)** ·
+[Step-by-step demo walkthrough](docs/demo/README.md)
+
+The video downloads (7 MB, no sound). It was recorded in the running application, with invented people and live model calls.
 
 **Python · FastAPI · PostgreSQL/pgvector · Redis · Gemini · Next.js · TypeScript · Chrome extension**
 
@@ -32,16 +34,28 @@ let the model do language, and give verification, rules, state and permission to
 ## What it does
 
 - **Creates a role from a conversation.** The model drafts requirements; the recruiter edits and confirms them.
-- **Reads résumés in the background**, from uploads, spreadsheets, a public job page, email, Greenhouse or the extension.
+- **Reads résumés in the background**, from uploads, a public job page, forwarded email or the extension. It also imports
+  people from spreadsheets and Greenhouse.
 - **Shows the evidence.** Each requirement is shown, partly shown, not established or contradicted, with the exact words.
 - **Asks when it doesn't know.** A gap becomes one drafted question for a recruiter to approve, not a mark against someone.
 - **Answers questions and compares people**, from what is on record.
-- **Supports the steps after that**: screening answers, interviews, feedback, client shortlists and offers.
+- **Workflow support for the steps after that**: screening answers, interview scheduling and notes, interviewer feedback, a
+  shortlist a client can review by link, and tracking an offer's status. It doesn't create offer letters.
 
 | | |
 |---|---|
 | ![Candidates sorted into groups, without scores](docs/screenshots/role.png) | ![A drafted question waiting for the recruiter's approval](docs/screenshots/approval.png) |
 | Groups, not scores | Nothing is sent before approval |
+
+**Integrations.** Only Gemini has been used live here. The others are implemented against each provider's API, but have been
+tested only against simulated replies, not with real accounts.
+
+| Integration | What it does | In the local setup |
+|---|---|---|
+| Google Gemini | All language-model calls, by default | Needs your key |
+| Email (Resend) | Sends approved messages; receives forwarded résumés | Off until you add a key: nothing is sent |
+| Google Calendar, Microsoft 365 | Reads busy times; adds confirmed interviews | Simulated by a built-in calendar |
+| Greenhouse | Imports candidates and résumés, read-only | Off until you connect an account |
 
 ## System architecture
 
@@ -126,7 +140,8 @@ workspace, and an ARQ worker with leases, bounded retries and recovery sweeps.
 **Frontend.** Next.js App Router and React with typed API access through a same-origin proxy, so the session stays in an
 HTTP-only cookie. Chat streams over server-sent events, and lists update while résumés are read.
 
-**Extension.** A Manifest V3 popup with one permission, `storage`. It is a form that adds a person; it reads no web page.
+**Extension.** A Manifest V3 popup with one permission, `storage`, and network access only to the app's own addresses. It is a
+form that adds a person; it reads no web page.
 
 | Path | What |
 |---|---|
@@ -148,20 +163,28 @@ HTTP-only cookie. Chat streams over server-sent events, and lists update while r
 
 ## Tests and evaluation
 
-**Code:** 3,204 API tests (972 of them against a real PostgreSQL), 914 web and 73 extension tests. They use a scripted model.
+Two separate questions: does the code work, and is the AI's judgment good?
 
-**AI judgment**, measured with the real model on the invented examples in this repository, 29 December 2026:
+### Software tests
 
-| | Result |
+3,204 API tests (972 of them against a real PostgreSQL), 914 web and 73 extension tests. No test calls a real model, so these
+say nothing about the quality of the AI's judgment.
+
+### AI evaluation
+
+**These are not measurements of real-world hiring accuracy.** They come from the real model on the small synthetic datasets
+in this repository, run on 29 December 2026. Every person is invented. An AI model drafted the expected answers ("draft
+labels"), and no person has reviewed them.
+
+| What was measured | Result |
 |---|---|
-| Quotes marked as verified that are in the source | 302 of 302 |
-| Outcome matches the draft label, Benchmark Lab | 14/15 résumé only, 15/16 with interview |
-| Outcome matches the draft label, Twin Lab (6 cases, 3 runs each) | 11/18 |
-| Suitable people wrongly ruled out | 1 of 38 reads |
+| **Verified evidence quotes** that really are in the source, all runs | 302 of 302 |
+| **Benchmark Lab:** outcome matches the draft label | 14/15 résumé only (a 16th read failed), 15/16 with interview |
+| **Twin Lab:** outcome matches the draft label (6 cases, 3 runs each) | 11/18 |
+| **Suitable candidates incorrectly ruled out**, both labs | 1 of 38 reads |
 
-**This is not an accuracy claim.** The sets are tiny, the people are invented, and an AI model drafted the labels, which
-no person has reviewed. A quote being real doesn't mean it was read correctly: the one wrong rejection rests on a real
-quote. [Method, intervals and every miss explained](docs/EVALUATION.md)
+A quote being real doesn't mean it was read correctly: the one wrong rejection rests on a real quote.
+[Method, intervals and every miss explained](docs/EVALUATION.md)
 
 ## Technology
 
@@ -190,7 +213,7 @@ Open <http://localhost:3000> and create a workspace, or load the sample data bel
 tables until the last command has run.
 
 Already running PostgreSQL on this machine? Set `POSTGRES_HOST_PORT=5442` in `.env` before starting, and use that port in the
-sample-data command below. Docker may not warn you about the clash.
+sample-data command below. For Redis, set `REDIS_HOST_PORT=6380`. Docker may not warn you about the clash.
 
 ### Add a Gemini key
 
@@ -205,8 +228,9 @@ Résumé text is sent to Google. Use invented résumés unless your Gemini plan'
 
 ### Load the sample data
 
-Invented workspaces, roles and a few hundred invented candidates. This runs outside Docker and needs
-[uv](https://docs.astral.sh/uv/). It refuses any database that is not on your machine.
+Invented workspaces, roles and a few hundred invented candidates, to show lists and decisions. They have no résumés or
+evidence; for those, follow [Try it](#try-it). This runs outside Docker and needs [uv](https://docs.astral.sh/uv/). It
+refuses any database that is not on your machine.
 
 ```bash
 cd apps/api
@@ -226,9 +250,9 @@ These accounts exist only in a database you seed. Never seed one that others can
 ### Try it
 
 1. Choose **New role**, describe a backend engineer, and confirm the requirements.
-2. Choose **Add candidates** and upload the invented résumés in
-   [`evals/benchmark/dataset/example/pdf/`](evals/benchmark/dataset/example/pdf). Reading takes under a minute.
-3. Open a candidate to see the quotes, then **Ask the assistant**: "Who has on-call experience?"
+2. Choose **Add candidates** and upload an invented résumé,
+   [`BE-X001.pdf`](evals/benchmark/dataset/example/pdf/BE-X001.pdf). Reading takes under a minute.
+3. Open the candidate to see the quotes, then **Ask the assistant**: "Who has on-call experience?"
 
 Running without Docker, the tests, migrations and the extension: [local development](docs/LOCAL_DEVELOPMENT.md).
 
@@ -251,9 +275,10 @@ hiring tools and candidate data differ by country, and using this lawfully is fo
 
 ## About this project
 
-An independent engineering project by **Aditya Bastawad**, who owns its problem definition, system design, technical
-decisions and implementation. AI coding tools were used along the way. The reasoning behind the main choices is in the
-[decision records](docs/ADR), and the early plans, including what changed, in [design history](docs/design-history/README.md).
+Built by **Aditya Bastawad** as an engineering project on evidence-grounded AI hiring workflows. It grew out of an earlier
+private codebase by the same developer, so the Git history here starts with an import. AI coding tools were used extensively
+throughout development. The reasoning behind the main choices is in the [decision records](docs/ADR), and the early plans,
+including what changed, in [design history](docs/design-history/README.md).
 
 Issues and questions are welcome: [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems
 [privately](docs/SECURITY.md#reporting-a-vulnerability).
