@@ -14,10 +14,12 @@ rules. A recruiter decides.
 ![Two-minute demo: a candidate's findings beside the résumé they quote](docs/demo/recruiter-ai-demo.jpg)
 <!-- demo:end -->
 
-**[Watch the 2:17-minute demo](https://github.com/adsworld07/recruiter-ai/raw/main/docs/demo/recruiter-ai-demo.mp4)** ·
-[Step-by-step demo walkthrough](docs/demo/README.md)
 
-The video downloads (7 MB, no sound). It was recorded in the running application, with invented people and live model calls.
+
+https://github.com/user-attachments/assets/385f2826-3263-415a-82e9-7b4ab4a252ab
+
+
+
 
 **Python · FastAPI · PostgreSQL/pgvector · Redis · Gemini · Next.js · TypeScript · Chrome extension**
 
