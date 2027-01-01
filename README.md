@@ -10,9 +10,7 @@ Recruiter AI explores how agentic AI systems can support complex hiring workflow
 evaluation, structured workflows and human oversight. The model reads and quotes. Code checks every quote and applies the
 rules. A recruiter decides.
 
-<!-- demo:start -->
-![Two-minute demo: a candidate's findings beside the résumé they quote](docs/demo/recruiter-ai-demo.jpg)
-<!-- demo:end -->
+
 
 
 
